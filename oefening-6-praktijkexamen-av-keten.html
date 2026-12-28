@@ -20,7 +20,7 @@
   --brand-primary-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
 
-  /* Vaktechnische & statuskleuren (gescheiden van huisstijlrood) */
+  /* Vaktechnische & statuskleuren (strikt gescheiden van huisstijlrood) */
   --av-v1: #2563EB;
   --av-v1-bg: #EFF6FF;
   --av-v2: #0D9488;
@@ -50,7 +50,7 @@
   --radius: 12px;
   --radius-sm: 8px;
   --shadow-sm: 0 1px 3px rgba(24, 34, 48, 0.08);
-  --shadow-md: 0 6px 20px rgba(24, 34, 48, 0.08);
+  --shadow-md: 0 8px 24px rgba(24, 34, 48, 0.09);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,8 +61,8 @@ html, body {
   background: var(--brand-bg);
   color: var(--brand-text);
   font-family: 'Figtree', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -83,7 +83,51 @@ html, body {
   border: 0;
 }
 
-/* Header met ongewijzigd collegelogo op wit met vrije ruimte */
+/* Animaties */
+@keyframes fbSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes errShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes recBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+@keyframes waveFloat {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.76); }
+}
+
+.svg-pulse { animation: pulseGlow 1.6s ease-in-out infinite; }
+.svg-rec-dot { animation: recBlink 1.1s steps(1) infinite; }
+.svg-wave-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waveFloat 1.4s ease-in-out infinite;
+}
+.svg-clickable { cursor: pointer; transition: filter 0.15s ease, opacity 0.15s ease; }
+.svg-clickable:hover { filter: brightness(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-pulse, .svg-rec-dot, .svg-wave-bar, .feedback-box, .feedback-box.err {
+    animation: none !important;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Header met ongewijzigd collegelogo op wit met ruime vrije ruimte */
 .site-header {
   background: var(--brand-surface);
   border-bottom: 1px solid var(--brand-border);
@@ -91,14 +135,14 @@ html, body {
 }
 
 .header-inner {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 12px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 20px;
+  gap: 10px 18px;
 }
 
 .logo-wrap {
@@ -112,7 +156,7 @@ html, body {
 
 .college-logo {
   display: block;
-  height: 44px;
+  height: 42px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -127,7 +171,7 @@ html, body {
 }
 
 .header-kicker {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -136,61 +180,49 @@ html, body {
 
 .header-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--brand-text);
   line-height: 1.25;
 }
 
-.header-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 /* Main container */
 .app-shell {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 16px 20px 24px;
 }
 
-/* Buttons — grote aanraakdoelen (>= 44px) */
+/* Buttons — grote aanraakdoelen (>= 44px) & strikte knop-hiërarchie */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--brand-border);
   background: var(--brand-surface);
   color: var(--brand-text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
   user-select: none;
 }
 
 .btn:hover:not(:disabled) {
   background: #ECEFF3;
-  border-color: #B8C4D2;
+  border-color: #B4C0CE;
 }
 
-.btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+/* #E4002B uitsluitend voor de ene primaire hoofdactie per scherm */
 .btn-primary {
   background: var(--brand-primary);
   border-color: var(--brand-primary);
@@ -210,8 +242,8 @@ html, body {
 
 .btn-sm {
   min-height: 40px;
-  padding: 7px 12px;
-  font-size: 0.875rem;
+  padding: 6px 12px;
+  font-size: 0.86rem;
 }
 
 .btn-tech {
@@ -225,74 +257,99 @@ html, body {
   border-color: #475569;
 }
 
+.btn-warn {
+  background: #B45309;
+  border-color: #92400E;
+  color: #FFFFFF;
+}
+
+.btn-warn:hover:not(:disabled) {
+  background: #92400E;
+  border-color: #78350F;
+}
+
 .btn-ok {
   background: var(--status-ok);
   border-color: var(--status-ok);
   color: #FFFFFF;
 }
 
-.btn-ok:hover:not(:disabled) {
-  background: #166534;
-}
+.btn-ok:hover:not(:disabled) { background: #166534; }
 
 /* Cards & panels */
 .card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 16px 18px;
   box-shadow: var(--shadow-sm);
 }
 
-.card + .card { margin-top: 16px; }
+.card + .card { margin-top: 14px; }
 
 .card-title {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.08rem;
   font-weight: 700;
-}
-
-.card-sub {
-  margin: 0 0 14px;
-  color: var(--brand-muted);
-  font-size: 0.95rem;
-}
-
-/* Statusbalk per oefening */
-.exercise-bar {
-  background: var(--brand-surface);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  margin-bottom: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
-}
-
-.ex-bar-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1 1 280px;
-}
-
-.ex-badge-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
+.card-sub {
+  margin: 0 0 12px;
+  color: var(--brand-muted);
+  font-size: 0.92rem;
+}
+
+.card.highlight-focus {
+  border-color: var(--av-v1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* Compacte statusbalk (geen dubbele titel meer!) */
+.exercise-bar {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.ex-bar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 260px;
+}
+
+.ex-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ex-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   background: #EDF1F6;
   color: var(--brand-text);
@@ -304,76 +361,72 @@ html, body {
 .pill-err { background: var(--status-err-bg); color: var(--status-err); border-color: var(--status-err-border); }
 .pill-info { background: var(--status-info-bg); color: var(--status-info); border-color: var(--status-info-border); }
 
-.ex-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
 .ex-stats {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stat-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 6px 11px;
   border-radius: var(--radius-sm);
   background: var(--brand-bg);
   border: 1px solid var(--brand-border);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
 }
 
 .progress-track {
   width: 100%;
-  height: 10px;
+  height: 8px;
   background: #E2E8F0;
   border-radius: 999px;
   overflow: hidden;
-  margin-top: 6px;
 }
 
 .progress-fill {
   height: 100%;
   background: var(--av-v1);
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Feedback banner — altijd symbool + tekst */
+/* Feedback banner — altijd symbool + tekst; animeert alleen bij nieuwe boodschap (.is-fresh) */
 .feedback-box {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 11px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--status-info-border);
   background: var(--status-info-bg);
   color: var(--brand-text);
-  margin: 14px 0;
+  margin: 0 0 14px;
 }
 
+.feedback-box.is-fresh { animation: fbSlideIn 0.2s ease-out; }
 .feedback-box.ok { border-color: var(--status-ok-border); background: var(--status-ok-bg); }
 .feedback-box.warn { border-color: var(--status-warn-border); background: var(--status-warn-bg); }
 .feedback-box.err { border-color: var(--status-err-border); background: var(--status-err-bg); }
+.feedback-box.err.is-fresh { animation: errShake 0.28s ease-in-out; }
 
 .feedback-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.92rem;
   flex-shrink: 0;
   color: #FFFFFF;
   background: var(--status-info);
+  margin-top: 1px;
 }
 
 .feedback-box.ok .feedback-icon { background: var(--status-ok); }
@@ -381,28 +434,55 @@ html, body {
 .feedback-box.err .feedback-icon { background: var(--status-err); }
 
 .feedback-body { flex: 1; min-width: 0; }
-.feedback-body strong { display: block; margin-bottom: 2px; }
-.feedback-body p { margin: 0; font-size: 0.95rem; }
+.feedback-body strong { display: block; margin-bottom: 1px; font-size: 0.95rem; }
+.feedback-body p { margin: 0; font-size: 0.91rem; }
 
-/* Klanteisen / casuskader */
+/* Compact klanteis-kader */
 .client-spec {
   background: #F8FAFC;
   border: 1px solid #CBD5E1;
   border-left: 4px solid var(--av-v1);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  font-size: 0.92rem;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  font-size: 0.89rem;
 }
 
-.client-spec strong { color: var(--brand-text); }
+/* Compacte takenlijst (Oefening 4) */
+.task-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  min-height: 36px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-item:hover { border-color: var(--av-v1); background: var(--av-v1-bg); }
+.task-item.done { border-color: var(--status-ok-border); background: var(--status-ok-bg); color: var(--status-ok); }
 
 /* Glossary / Vaktermen (klik/tap, nooit alleen hover) */
 .glossary-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .term-btn {
@@ -413,7 +493,7 @@ html, body {
   background: #FFFFFF;
   color: var(--brand-text);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -430,27 +510,33 @@ html, body {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.89rem;
+  animation: fbSlideIn 0.18s ease-out;
 }
 
-/* Grid layouts */
+/* Grid & 2-koloms studio-split (monitor links sticky, bediening rechts) */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .studio-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+.studio-sticky {
+  position: sticky;
+  top: 12px;
 }
 
 /* Keuzemenu kaarten */
@@ -458,58 +544,55 @@ html, body {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 22px;
-  margin-bottom: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
   box-shadow: var(--shadow-sm);
 }
 
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .menu-card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.menu-card h3 {
-  margin: 0;
-  font-size: 1.08rem;
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-.menu-card p {
-  margin: 0;
-  color: var(--brand-muted);
-  font-size: 0.92rem;
-  flex: 1;
-}
+.menu-card h3 { margin: 0; font-size: 1.05rem; }
+.menu-card p { margin: 0; color: var(--brand-muted); font-size: 0.9rem; flex: 1; }
 
 /* Interactive choice cards */
 .choice-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .choice-btn {
   width: 100%;
   text-align: left;
-  padding: 12px 14px;
-  min-height: 48px;
+  padding: 10px 13px;
+  min-height: 46px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--brand-border);
   background: #FFFFFF;
   color: var(--brand-text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   cursor: pointer;
   display: flex;
   align-items: flex-start;
@@ -522,20 +605,9 @@ html, body {
   background: #F8FAFC;
 }
 
-.choice-btn.selected {
-  border-color: var(--av-v1);
-  background: var(--av-v1-bg);
-}
-
-.choice-btn.correct {
-  border-color: var(--status-ok);
-  background: var(--status-ok-bg);
-}
-
-.choice-btn.wrong {
-  border-color: var(--status-err);
-  background: var(--status-err-bg);
-}
+.choice-btn.selected { border-color: var(--av-v1); background: var(--av-v1-bg); }
+.choice-btn.correct { border-color: var(--status-ok); background: var(--status-ok-bg); }
+.choice-btn.wrong { border-color: var(--status-err); background: var(--status-err-bg); }
 
 .choice-marker {
   display: inline-flex;
@@ -558,6 +630,7 @@ html, body {
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid #334155;
+  box-shadow: var(--shadow-sm);
 }
 
 .svg-frame.light {
@@ -576,7 +649,7 @@ html, body {
   background: #111827;
   color: #F1F5F9;
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 14px;
   border: 1px solid #334155;
 }
 
@@ -585,31 +658,31 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 1px solid #263244;
 }
 
 .timecode-readout {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   background: #020617;
   color: #38BDF8;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 6px;
   border: 1px solid #1E293B;
 }
 
 .timeline-scroll {
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
 }
 
 .timeline-board {
   position: relative;
-  min-width: 640px;
+  min-width: 680px;
   background: #0B1220;
   border: 1px solid #263244;
   border-radius: 8px;
@@ -620,11 +693,11 @@ html, body {
   display: flex;
   align-items: center;
   margin-left: 72px;
-  height: 24px;
+  height: 22px;
   position: relative;
   border-bottom: 1px solid #263244;
   margin-bottom: 8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   color: #94A3B8;
 }
@@ -646,7 +719,7 @@ html, body {
 .track-label {
   width: 68px;
   flex-shrink: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #CBD5E1;
   padding-right: 8px;
@@ -668,10 +741,10 @@ html, body {
   height: 42px;
   border-radius: 6px;
   border: 2px solid transparent;
-  padding: 4px 8px;
+  padding: 3px 6px;
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   display: flex;
   flex-direction: column;
@@ -681,14 +754,11 @@ html, body {
   white-space: nowrap;
   cursor: pointer;
   text-align: left;
-  transition: box-shadow 0.12s ease, filter 0.12s ease;
+  transition: left 0.16s ease, width 0.16s ease, box-shadow 0.12s ease;
 }
 
 .tl-clip.v1 { background: var(--av-v1); }
 .tl-clip.v2 { background: var(--av-v2); }
-.tl-clip.a1 { background: var(--av-a1); }
-.tl-clip.a2 { background: var(--av-a2); }
-.tl-clip.a3 { background: var(--av-a3); color: #1E293B; }
 .tl-clip.bad { background: #B91C1C; border-style: dashed; border-color: #FCA5A5; }
 .tl-clip.cold { background: #3B82F6; border-color: #93C5FD; }
 .tl-clip.gap {
@@ -726,19 +796,19 @@ html, body {
 .marker-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: 10px;
 }
 
 .marker-chip {
   min-height: 36px;
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid #FCA5A5;
   background: #450A0A;
   color: #FEE2E2;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -752,9 +822,10 @@ html, body {
 .nle-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid #263244;
 }
 
@@ -763,7 +834,7 @@ html, body {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 10px 12px;
   margin-bottom: 10px;
 }
 
@@ -772,8 +843,8 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
-  font-size: 0.92rem;
+  margin-bottom: 5px;
+  font-size: 0.89rem;
   font-weight: 700;
 }
 
@@ -787,11 +858,11 @@ input[type="range"] {
 .input-text {
   width: 100%;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: var(--radius-sm);
   border: 2px solid #BCC7D4;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--brand-text);
   background: #FFFFFF;
 }
@@ -801,7 +872,7 @@ input[type="range"] {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .exam-step-dot {
@@ -810,22 +881,24 @@ input[type="range"] {
   border: 1px solid var(--brand-border);
   background: #FFFFFF;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--brand-muted);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .exam-step-dot.active { border-color: var(--av-v1); background: var(--av-v1-bg); color: var(--av-v1); }
 .exam-step-dot.done-full { border-color: var(--status-ok); background: var(--status-ok-bg); color: var(--status-ok); }
 .exam-step-dot.done-fixed { border-color: var(--status-warn); background: var(--status-warn-bg); color: var(--status-warn); }
 
-/* Certificaat */
+/* Verfijnd Oefencertificaat in MBO College Hilversum huisstijl */
 .certificate-card {
   background: #FFFFFF;
-  border: 3px solid var(--brand-text);
+  border: 1px solid #CBD5E1;
+  border-top: 6px solid var(--brand-primary);
   border-radius: var(--radius);
-  padding: 28px;
-  margin-top: 16px;
+  padding: 28px 30px;
+  margin-top: 14px;
   box-shadow: var(--shadow-md);
 }
 
@@ -835,9 +908,18 @@ input[type="range"] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 2px solid var(--brand-border);
+  border-bottom: 1px solid var(--brand-border);
   padding-bottom: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+
+.cert-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+  margin-bottom: 4px;
 }
 
 .cert-grid {
@@ -851,48 +933,93 @@ input[type="range"] {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 10px 13px;
 }
 
 .cert-field small {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--brand-muted);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   font-weight: 700;
+  margin-bottom: 2px;
 }
 
 .cert-field strong {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--brand-text);
+}
+
+.cert-sign-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed #CBD5E1;
+  font-size: 0.84rem;
+  color: var(--brand-muted);
+}
+
+.cert-sign-line {
+  border-bottom: 1px solid #94A3B8;
+  height: 22px;
+  margin-bottom: 4px;
 }
 
 /* Footer */
 .site-footer {
-  max-width: 1180px;
-  margin: 24px auto 0;
-  padding: 14px 20px 28px;
+  max-width: 1220px;
+  margin: 20px auto 0;
+  padding: 12px 20px 24px;
   color: var(--brand-muted);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   border-top: 1px solid var(--brand-border);
 }
 
-/* Embed-modus (?embed=true of in iframe) */
+/* Compacte Embed-modus (?embed=true of in iframe) */
 .is-embed .site-footer,
 .is-embed .hide-in-embed {
   display: none !important;
 }
 
 .is-embed .header-inner {
-  padding: 8px 14px;
+  padding: 7px 14px;
 }
 
 .is-embed .college-logo {
-  height: 36px;
+  height: 34px;
+}
+
+.is-embed .header-kicker {
+  font-size: 10.5px;
+}
+
+.is-embed .header-title {
+  font-size: 1rem;
 }
 
 .is-embed .app-shell {
-  padding: 12px 14px;
+  padding: 10px 14px 14px;
+}
+
+.is-embed .exercise-bar {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.is-embed .feedback-box {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.is-embed .task-checklist {
+  margin-bottom: 8px;
+}
+
+.is-embed [data-live="ex4-monitor"] svg {
+  max-height: 210px;
 }
 
 /* Responsive tablet & mobiel */
@@ -900,16 +1027,56 @@ input[type="range"] {
   .studio-split, .grid-2, .grid-3, .cert-grid {
     grid-template-columns: 1fr;
   }
+  .studio-sticky {
+    position: static;
+  }
   .exam-steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
-  .header-inner { padding: 10px 14px; }
-  .college-logo { height: 36px; }
-  .app-shell { padding: 12px; }
+  .header-inner { padding: 8px 12px; }
+  .college-logo { height: 34px; }
+  .app-shell { padding: 10px 12px; }
   .card { padding: 14px; }
+  .cert-sign-row { grid-template-columns: 1fr; }
+}
+
+.ruler-row.clickable {
+  cursor: pointer;
+}
+.ruler-row.clickable:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.jc-splice {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #EF4444;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.jc-splice-tag {
+  position: absolute;
+  top: 2px;
+  left: -18px;
+  background: #991B1B;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.card-resolved {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  padding: 11px 14px;
 }
 
 /* Afdrukweergave voor Oefencertificaat (Canvas PDF-inlevering) */
@@ -921,18 +1088,20 @@ input[type="range"] {
   }
   .app-shell { max-width: 100%; padding: 0; margin: 0; }
   .certificate-card {
-    border: 2px solid #36404D !important;
+    border: 1px solid #94A3B8 !important;
+    border-top: 6px solid #E4002B !important;
     box-shadow: none !important;
     margin: 0 !important;
-    padding: 20px !important;
+    padding: 22px 24px !important;
     page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .cert-print-name-input {
-    border: none !important;
-    border-bottom: 1px solid #36404D !important;
-    padding: 2px 0 !important;
-    font-weight: 700 !important;
-    font-size: 1.15rem !important;
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .cert-sign-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
   .college-logo {
     height: 48px !important;
@@ -981,25 +1150,31 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   var audioCtx = null;
   var soundEnabled = true;
 
+  function ensureAudio() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
   function playTone(kind) {
     if (!soundEnabled) return;
     try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var now = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       gain.gain.setValueAtTime(0.001, now);
 
       if (kind === 'ok') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(523.25, now);
         osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
         osc.start(now);
         osc.stop(now + 0.24);
@@ -1007,7 +1182,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(220, now);
         osc.frequency.exponentialRampToValueAtTime(165, now + 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
         osc.start(now);
         osc.stop(now + 0.26);
@@ -1016,21 +1191,62 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         osc.frequency.setValueAtTime(523.25, now);
         osc.frequency.setValueAtTime(659.25, now + 0.1);
         osc.frequency.setValueAtTime(783.99, now + 0.2);
-        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
         osc.start(now);
         osc.stop(now + 0.44);
       } else {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(420, now);
-        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.03, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
         osc.start(now);
-        osc.stop(now + 0.08);
+        osc.stop(now + 0.075);
       }
-    } catch (e) {
-      /* Veilig negeren als browser audio blokkeert */
-    }
+    } catch (e) {}
+  }
+
+  /* Gesimuleerde testmix (Web Audio spraakpuls + muziekpuls op basis van faderstanden, 0 audiobestanden) */
+  function playTestMix(a1GainDb, a2GainDb) {
+    if (!soundEnabled) return;
+    try {
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var speechAmp = Math.max(0.015, Math.min(0.11, 0.06 * Math.pow(10, a1GainDb / 20)));
+      var musicAmp = Math.max(0.006, Math.min(0.12, 0.08 * Math.pow(10, a2GainDb / 20)));
+
+      /* 3 korte gesimuleerde spraak-silben op A1 */
+      [0.05, 0.42, 0.78].forEach(function (offset, idx) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(285 + idx * 24, now + offset);
+        o.frequency.linearRampToValueAtTime(250 + idx * 18, now + offset + 0.22);
+        g.gain.setValueAtTime(0.0001, now + offset);
+        g.gain.exponentialRampToValueAtTime(speechAmp, now + offset + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.25);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(now + offset);
+        o.stop(now + offset + 0.27);
+      });
+
+      /* 4 gesimuleerde muziek-beats op A2 */
+      [0.0, 0.3, 0.6, 0.9].forEach(function (offset) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(110, now + offset);
+        g.gain.setValueAtTime(0.0001, now + offset);
+        g.gain.exponentialRampToValueAtTime(musicAmp, now + offset + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.24);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(now + offset);
+        o.stop(now + offset + 0.26);
+      });
+    } catch (e) {}
   }
 
   function esc(str) {
@@ -1042,11 +1258,16 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       .replace(/'/g, '&#39;');
   }
 
+  /* Voorkomt onnodig geflikker: .is-fresh alleen als de melding daadwerkelijk is veranderd */
+  var lastFbSig = '';
   function feedbackHtml(type, title, text) {
+    var sig = type + '|' + title + '|' + text;
+    var fresh = sig !== lastFbSig;
+    lastFbSig = sig;
     var icon = type === 'ok' ? '✓' : (type === 'err' ? '✕' : (type === 'warn' ? '!' : 'i'));
     var label = type === 'ok' ? 'Geslaagd' : (type === 'err' ? 'Fout' : (type === 'warn' ? 'Let op' : 'Tip'));
     return (
-      '<div class="feedback-box ' + esc(type) + '" role="status" aria-live="polite">' +
+      '<div class="feedback-box ' + esc(type) + (fresh ? ' is-fresh' : '') + '" role="status" aria-live="polite">' +
         '<span class="feedback-icon" aria-hidden="true">' + icon + '</span>' +
         '<div class="feedback-body">' +
           '<strong><span class="sr-only">' + label + ': </span>' + esc(title) + '</strong>' +
@@ -1075,10 +1296,13 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   }
 
   function formatTC(sec) {
-    var s = Math.max(0, Math.round(sec));
-    var mm = String(Math.floor(s / 60)).padStart(2, '0');
-    var ss = String(s % 60).padStart(2, '0');
-    return '00:' + mm + ':' + ss + ':00';
+    var total = Math.max(0, sec);
+    var whole = Math.floor(total);
+    var frames = Math.min(24, Math.floor((total - whole) * 25));
+    var mm = String(Math.floor(whole / 60)).padStart(2, '0');
+    var ss = String(whole % 60).padStart(2, '0');
+    var ff = String(frames).padStart(2, '0');
+    return '00:' + mm + ':' + ss + ':' + ff;
   }
 
   function renderChrome(opts) {
@@ -1086,21 +1310,27 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     var backBtn = opts.onBack
       ? '<button type="button" class="btn btn-secondary btn-sm" data-action="back-menu">← Spelmenu</button>'
       : '';
+    var titleLine = opts.onBack
+      ? '<h2 class="ex-subtitle">' + esc(opts.title) + '</h2>'
+      : '';
+    var extraChip = opts.extraChip
+      ? '<span class="stat-chip" data-testid="extra-stat">' + esc(opts.extraChip) + '</span>'
+      : '';
     return (
       '<div class="exercise-bar">' +
         '<div class="ex-bar-left">' +
           '<div class="ex-badge-row">' +
             '<span class="pill">' + esc(opts.code) + '</span>' +
             '<span class="pill">KD 23294 · ' + esc(opts.pdfPage) + '</span>' +
-            '<span class="pill">P4 AV-specialist (25717) niv. 4</span>' +
           '</div>' +
-          '<h2 class="ex-title">' + esc(opts.title) + '</h2>' +
+          titleLine +
           '<div class="progress-track" role="progressbar" aria-label="Voortgang" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
-            '<div class="progress-fill" style="width:' + pct + '%"></div>' +
+            '<div class="progress-fill" data-role="progress-fill" style="width:' + pct + '%"></div>' +
           '</div>' +
         '</div>' +
         '<div class="ex-stats">' +
           '<span class="stat-chip" data-testid="progress-stat">Voortgang: ' + opts.done + '/' + opts.total + '</span>' +
+          extraChip +
           '<span class="stat-chip" data-testid="error-stat">Fouten: ' + opts.errors + '</span>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-sound" aria-pressed="' + (soundEnabled ? 'true' : 'false') + '">' +
             (soundEnabled ? 'Geluid: Aan' : 'Geluid: Uit') +
@@ -1122,6 +1352,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     });
     root.querySelectorAll('[data-action="reset-ex"]').forEach(function (rst) {
       rst.addEventListener('click', function () {
+        lastFbSig = '';
         playTone('click');
         opts.onReset();
       });
@@ -1129,6 +1360,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     if (opts.onBack) {
       root.querySelectorAll('[data-action="back-menu"]').forEach(function (back) {
         back.addEventListener('click', function () {
+          lastFbSig = '';
           playTone('click');
           opts.onBack();
         });
@@ -1136,13 +1368,10 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     }
   }
 
-  /* Eenvoudige voortgangsopslag in sessionStorage voor het keuzemenu */
   var completedMap = {};
   function markCompleted(id, meta) {
     completedMap[id] = meta || { passed: true };
-    try {
-      sessionStorage.setItem('kd23294_progress', JSON.stringify(completedMap));
-    } catch (e) {}
+    try { sessionStorage.setItem('kd23294_progress', JSON.stringify(completedMap)); } catch (e) {}
   }
   function getCompleted() {
     try {
@@ -1155,6 +1384,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   window.AVCore = {
     isEmbed: isEmbed,
     playTone: playTone,
+    playTestMix: playTestMix,
     esc: esc,
     feedbackHtml: feedbackHtml,
     renderGlossary: renderGlossary,
@@ -1173,52 +1403,53 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   'use strict';
   var C = window.AVCore;
 
+  var TERMS = [
+    { k: 'flicker', label: '50 Hz-flicker', desc: 'Zichtbare knipperende lichtbanden bij Europese netspanning (50 Hz) wanneer je sluitertijd niet aansluit. Bij 25 fps voorkomt 1/50 s of 1/100 s meestal lichtflicker.' },
+    { k: 'quitclaim', label: 'Portret- & beeldrecht', desc: 'Herkenbare bezoekers in een commerciële promo vragen om AVG-toestemming (quitclaim/melding) en beschermde kunstwerken om toestemming van museum/rechthebbende.' },
+    { k: 'lufs', label: 'LUFS & ducking', desc: 'Online fictieve klanteis: -14 LUFS (±1 LU) met muziek zachter onder spraak. Broadcast gebruikt vaak -23 LUFS (EBU R128).' }
+  ];
+
   var STEPS = [
     {
       num: 1, code: 'P4-K1-W1', label: 'Debriefing',
       title: 'Stap 1/8 — Debriefing Museum Gooiland (P4-K1-W1 · p. 20–21)',
-      prompt: 'Fictieve opdrachtgever Karin Bakker (Museum Gooiland) wil een 30s-promo voor de Nachtopenstelling gericht op jonge cultuurliefhebbers (18–30 jr) op Instagram Reels (9:16) en de website (16:9). Welke debriefing-aanpak klopt?',
+      prompt: 'Fictieve opdrachtgever Karin Bakker (Museum Gooiland) wil een 30s-promo voor de Nachtopenstelling gericht op jonge cultuurliefhebbers (18–30 jr) op Instagram Reels (9:16) en de website (16:9). Welke debriefing klopt?',
       choices: [
-        { id: 'ok', ok: true, text: 'Doelgroep 18–30 jr, doel bezoek/kaartverkoop Nachtopenstelling, multi-platform 9:16 + 16:9 én eerst uitvragen hoe museum-beeldrechten en bezoekers-quitclaims geregeld zijn.' },
-        { id: 'b1', ok: false, text: 'Direct starten met filmen zonder kaders over rechten of budget te vragen; dat zien we bij montage wel.', err: 'Zonder vooraf kaders en rechten scherp te hebben riskeer je onbruikbare opnames. Herstel door de volledige debriefing te kiezen.' },
-        { id: 'b2', ok: false, text: 'Een 6 minuten durende lezing van de conservator opnemen alleen in 16:9 voor YouTube.', err: 'Dit past niet bij jonge cultuurliefhebbers op 9:16 Reels en wijkt af van de 30s-briefing.' }
+        { id: 'b1', ok: false, text: 'Doelgroep 18–30 jr en 30s-promo vastleggen, maar rechten en budget pas tijdens de montage afstemmen met het museum.', err: 'Zonder vooraf kaders over museum-beeldrechten en quitclaims riskeer je onbruikbare opnames. Kies de volledige debriefing.' },
+        { id: 'ok', ok: true, text: 'Doelgroep 18–30 jr, doel bezoek/kaartverkoop Nachtopenstelling, multi-platform 9:16 + 16:9 én vooraf uitvragen hoe beeldrechten en bezoekers-quitclaims zijn geregeld.' },
+        { id: 'b2', ok: false, text: 'Een 4 minuten durend verdiepend interview met de conservator in 16:9 voor YouTube voorstellen.', err: 'Dat wijkt af van de 30s-briefing en de 9:16 Reels-strategie voor jonge cultuurliefhebbers.' }
       ]
     },
     {
       num: 2, code: 'P4-K1-W2', label: 'AV-concept',
       title: 'Stap 2/8 — AV-concept & openingshook (P4-K1-W2 · p. 21)',
-      prompt: 'Welk AV-concept en welke openingshook (00:00–00:03) laten het nachtelijke museum direct opvallen op Reels?',
+      prompt: 'Welk AV-concept en welke openingshook (00:00–00:03) laten de Nachtopenstelling direct opvallen op Reels?',
       choices: [
-        { id: 'ok', ok: true, text: 'Visuele hook: zaallichten springen aan in het donker met mysterieuze sfeergeluiden, gevolgd door dynamische gimbalshots langs kunst en bezoekers + duidelijke ticket-CTA.' },
-        { id: 'b1', ok: false, text: '8 seconden zwart scherm met witte tekst "Welkom bij de nieuwsbrief van Museum Gooiland".', err: 'Een trage tekststart verliest de kijker in de eerste 3 seconden. Kies de visuele hook die het nachtconcept direct voelbaar maakt.' }
+        { id: 'ok', ok: true, text: 'Visuele hook: zaalspots springen één voor één aan in het donker met sfeergeluid, gevolgd door vloeiende gimbalshots langs kunst en bezoekers + ticket-CTA.' },
+        { id: 'b1', ok: false, text: 'Eerst 6 seconden rustige buitenopname van de gevel met het logo van Museum Gooiland en openingstijden in beeld.', err: 'Een statische gevel- en logostart verliest kijkers in de eerste 3 seconden op Reels. Kies een prikkelende visuele hook.' }
       ]
     },
     {
       num: 3, code: 'B1-K1-W1', label: 'Veiligheid', gate: 'safety',
-      title: 'Stap 3/8 — Setveiligheid & museumnorm (B1-K1-W1 · p. 8–9) [VERPLICHTE VEILIGHEIDSGATE]',
-      prompt: 'In Zaal 2 staan kwetsbare schilderijen en een smalle nooduitgang. De lampenkabels kruisen de vloer. Wat vereist de veiligheid op set?',
+      title: 'Stap 3/8 — Setveiligheid & museumnorm (B1-K1-W1 · p. 8–9) [VEILIGHEIDSGATE]',
+      prompt: 'In Zaal 2 staan kwetsbare schilderijen en een smalle nooduitgang. De stroomkabels kruisen de vloer. Wat vereist de veiligheid op set?',
       choices: [
-        { id: 'ok', ok: true, text: 'Koele LED-lampen op veilige afstand van kunstwerken, zandzakken op statieven, kabels langs de wand met kabelbrug en de nooduitgang 100% vrijhouden.' },
-        { id: 'b1', ok: false, text: 'Hete halogeenlampen dicht bij het doek zetten en statieven voor de nooduitgang plaatsen voor het beste kader.', err: 'VEILIGHEIDSBLOKKADE: hitte beschadigt kunstwerken en een geblokkeerde nooduitgang is verboden (Arbo/brandveiligheid). Herstel deze fout verplicht!' }
+        { id: 'b1', ok: false, text: 'Lampstatieven strak voor de nooduitgang zetten zodat ze uit beeld blijven en halogeenlampen dicht op het schilderij plaatsen voor warm licht.', err: 'VEILIGHEIDSBLOKKADE: een geblokkeerde nooduitgang is verboden (Arbo/brandveiligheid) en hete halogeenlampen beschadigen schilderijen. Herstel verplicht!' },
+        { id: 'ok', ok: true, text: 'Koele LED-lampen op veilige afstand van kunstwerken, zandzakken op statieven, kabels langs de wand met kabelbrug en de nooduitgang 100% vrijhouden.' }
       ]
     },
     {
       num: 4, code: 'B1-K1-W1', label: 'Portretrecht', gate: 'rights',
-      title: 'Stap 4/8 — Portretrecht & kunstwerkrechten (B1-K1-W1 · p. 7–9) [VERPLICHTE RECHTENGATE]',
-      prompt: 'Tijdens de preview-avond komen bezoekers én moderne kunstwerken herkenbaar in beeld. Wat regel je vóór de opnames?',
+      title: 'Stap 4/8 — Portretrecht & kunstwerkrechten (B1-K1-W1 · p. 7–9) [RECHTENGATE]',
+      prompt: 'Tijdens de preview-avond komen bezoekers én hedendaagse kunstwerken herkenbaar in beeld. Wat regel je vóór opname?',
       choices: [
-        { id: 'ok', ok: true, text: 'AVG-quitclaims met herkenbare bezoekers, duidelijke opnamemelding bij de entree én schriftelijke toestemming van het museum voor het tonen van de werken.' },
-        { id: 'b1', ok: false, text: 'Niets vooraf regelen; een museum is een openbare plek dus alles mag online gebruikt worden.', err: 'RECHTENBLOKKADE: herkenbare personen in commerciële promo vallen onder portretrecht/AVG en moderne kunst onder auteursrecht. Herstel verplicht!' }
+        { id: 'b1', ok: false, text: 'Alleen mondeling toestemming vragen aan de conservator; bezoekers die een kaartje kopen geven automatisch toestemming voor reclame.', err: 'RECHTENBLOKKADE: herkenbare personen in een promotievideo vragen om AVG-toestemming/quitclaim + opnamemelding, en moderne kunst om schriftelijke beeldrechttoestemming. Herstel verplicht!' },
+        { id: 'ok', ok: true, text: 'AVG-quitclaims met herkenbare bezoekers, duidelijke opnamemelding bij de entree én schriftelijke toestemming van het museum voor het tonen van de kunstwerken.' }
       ]
     },
     {
-      num: 5, code: 'B1-K1-W2/W5', label: 'Opname & Team',
-      title: 'Stap 5/8 — Opnameprobleem & teamafstemming (B1-K1-W2 & B1-K1-W5 · p. 9–11)',
-      prompt: 'In de zaal flikkert de LED-verlichting bij 1/125 s én de gastspreker is 20 minuten vertraagd. Hoe handel je als AV-specialist (25 fps, fictieve klanteis)?',
-      choices: [
-        { id: 'ok', ok: true, text: 'Sluitertijd op 1/50 s zetten tegen 50 Hz-flicker, dubbele kaart/SSD-back-up aanzetten en direct met regisseur Daan & geluidstechnicus Laila afstemmen om eerst zaal-B-roll te draaien.' },
-        { id: 'b1', ok: false, text: 'Gewoon op 1/125 s blijven draaien op één SD-kaart en 20 minuten stil wachten zonder het team te informeren.', err: '1/125 s veroorzaakt hinderlijke lichtstrepen (flicker) op 50 Hz-netspanning en wachten zonder overleg kost kostbare draaitijd.' }
-      ]
+      num: 5, code: 'B1-K1-W2/W5', label: 'Opname & Team', interactive: 'shoot_flicker',
+      title: 'Stap 5/8 — 50 Hz-flicker oplossen & teamafstemming (B1-K1-W2 & B1-K1-W5 · p. 9–11)'
     },
     {
       num: 6, code: 'B1-K1-W3', label: 'Tijdlijn Beeld', interactive: 'timeline_video',
@@ -1238,33 +1469,39 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     var state;
     function resetState() {
       state = {
-        idx: 0, // 0..7, 8 = resultaat
+        idx: 0,
         errors: 0,
+        term: null,
         stepHadError: [false, false, false, false, false, false, false, false],
         stepDone: [false, false, false, false, false, false, false, false],
         mistakesLog: [],
         safetyResolved: false,
         rightsStep4Resolved: false,
         rightsStep7Resolved: false,
+        // Stap 5: interactieve sluitertijd tegen 50Hz flicker + back-up + teamplan
+        shutter: '1/125',
+        backupOn: false,
+        crewPlan: '',
         // Stap 6: bewerkbare tijdlijn beeld
         v1HasGap: true,
-        v2Start: 2, // moet op 10..12 staan (over jump cut op 12s)
+        v2Start: 2,
         selectedClip: 'gap',
         // Stap 7: gesimuleerde audio & rechten
         musicOk: false,
         a1Gain: 0,
-        a2Gain: -5, // te hard -> moet ducking naar -16 tot -13 (LUFS -14 +-1)
-        // Stap 8: aflevering
+        a2Gain: -5,
+        // Stap 8: echte afleverkeuzes met realistische afleiders
+        p169: '',
+        p916: '',
         safeZoneOk: false,
         srtOk: false,
-        exportOk: false,
-        archiveOk: false,
-        // Certificaat
+        archChoice: '',
         studentName: '',
+        sessionCode: 'MG-' + String(Math.floor(1000 + Math.random() * 9000)),
         fb: {
           type: 'info',
           title: 'Praktijkexamen — Museum Gooiland: Nachtopenstelling',
-          text: 'Doorloop alle 8 schakels van de AV-keten. Veiligheids- en rechtenfouten moeten verplicht worden hersteld vóór oplevering. Vanaf 80% ontvang je het printbare oefencertificaat.'
+          text: 'Weging: 8 schakels (12,5% bij 1e keer goed · 6,25% na fout + herstel · ≥ 80% = printbaar oefencertificaat). Veiligheids- en rechtenfouten moeten verplicht worden hersteld vóór oplevering.'
         }
       };
     }
@@ -1273,9 +1510,15 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     function calcScore() {
       var pts = 0;
       for (var i = 0; i < 8; i++) {
-        if (state.stepDone[i]) {
-          pts += state.stepHadError[i] ? 6.25 : 12.5;
-        }
+        if (state.stepDone[i]) pts += state.stepHadError[i] ? 6.25 : 12.5;
+      }
+      return Math.round(pts);
+    }
+
+    function maxPossibleScore() {
+      var pts = 0;
+      for (var i = 0; i < 8; i++) {
+        pts += state.stepHadError[i] ? 6.25 : 12.5;
       }
       return Math.round(pts);
     }
@@ -1297,6 +1540,176 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       return Math.round(val * 10) / 10;
     }
 
+    /* Rijke Museum Gooiland SVG-scènes voor alle 8 stappen */
+    function renderMuseumSceneSvg(stepIdx) {
+      if (stepIdx === 0 || stepIdx === 1) {
+        return (
+          '<svg viewBox="0 0 640 156" role="img" aria-label="Museum Gooiland Nachtopenstelling conceptscène">' +
+            '<rect width="640" height="156" fill="#0B1220"/>' +
+            '<polygon points="140,8 80,142 200,142" fill="#F59E0B" opacity="0.16"/>' +
+            '<polygon points="310,8 250,142 370,142" fill="#38BDF8" opacity="0.14"/>' +
+            '<rect x="108" y="34" width="64" height="52" rx="4" fill="#1E293B" stroke="#F59E0B" stroke-width="2"/>' +
+            '<circle cx="140" cy="58" r="14" fill="#F59E0B" opacity="0.45"/>' +
+            '<rect x="278" y="34" width="64" height="52" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>' +
+            '<polygon points="292,76 310,48 328,76" fill="#38BDF8" opacity="0.45"/>' +
+            '<rect x="424" y="16" width="198" height="124" rx="6" fill="#111827" stroke="#334155"/>' +
+            '<text x="438" y="40" fill="#FDE047" font-size="10.5" font-weight="700">MUSEUM GOOILAND (FICTIEF)</text>' +
+            '<text x="438" y="60" fill="#E2E8F0" font-size="9.5">• Nachtopenstelling · 30s promo</text>' +
+            '<text x="438" y="78" fill="#E2E8F0" font-size="9.5">• Doelgroep: 18–30 jr cultuur</text>' +
+            '<text x="438" y="96" fill="#E2E8F0" font-size="9.5">• Platforms: 9:16 Reels + 16:9 Web</text>' +
+            '<text x="438" y="114" fill="#93C5FD" font-size="9.5">• Contact: Karin Bakker</text>' +
+            '<text x="225" y="136" fill="#94A3B8" font-size="9.5" text-anchor="middle">ZAAL 2 · NACHTVERLICHTING</text>' +
+          '</svg>'
+        );
+      }
+      if (stepIdx === 2) {
+        /* Herkenbare museumzaal met schilderij, vitrine, lampstatief, kabel op vloer en groene nooduitgang-deur */
+        return (
+          '<svg viewBox="0 0 640 166" role="img" aria-label="Museum Zaal 2 plattegrond met kunstwerk, statief, kabel en nooduitgang">' +
+            '<rect width="640" height="166" fill="#0F172A"/>' +
+            '<rect x="18" y="14" width="604" height="138" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
+            /* Schilderij op wand links */
+            '<rect x="34" y="28" width="110" height="68" rx="4" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5"/>' +
+            '<circle cx="89" cy="58" r="16" fill="#F59E0B" opacity="0.4"/>' +
+            '<text x="89" y="112" fill="#FDE047" font-size="9.5" font-weight="700" text-anchor="middle">KWETSBAAR DOEK</text>' +
+            '<text x="89" y="126" fill="#CBD5E1" font-size="8.5" text-anchor="middle">Geen hitte / veilige afstand</text>' +
+            /* Lampstatief & rode kabel op vloer */
+            '<circle cx="242" cy="54" r="12" fill="#FACC15" stroke="#FFFFFF"/>' +
+            '<line x1="242" y1="66" x2="226" y2="118" stroke="#CBD5E1" stroke-width="2.5"/>' +
+            '<line x1="242" y1="66" x2="258" y2="118" stroke="#CBD5E1" stroke-width="2.5"/>' +
+            '<path class="svg-pulse" d="M242 114 Q320 132 410 116" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-dasharray="6 4"/>' +
+            '<rect x="278" y="124" width="112" height="18" rx="4" fill="#7F1D1D"/><text x="334" y="136" fill="#FEE2E2" font-size="8.5" font-weight="700" text-anchor="middle">! KABEL &amp; STATIEF</text>' +
+            '<text x="242" y="34" fill="#E2E8F0" font-size="9" font-weight="700" text-anchor="middle">LED + ZANDZAK</text>' +
+            /* Groene nooduitgang-deur rechts */
+            '<rect x="464" y="26" width="138" height="114" rx="6" fill="#052E16" stroke="#22C55E" stroke-width="2"/>' +
+            '<rect x="488" y="38" width="90" height="24" rx="4" fill="#16A34A"/><text x="533" y="54" fill="#FFFFFF" font-size="9.5" font-weight="800" text-anchor="middle">NOODUITGANG →</text>' +
+            '<text x="533" y="88" fill="#DCFCE7" font-size="9.5" font-weight="700" text-anchor="middle">100% vrijhouden</text>' +
+            '<text x="533" y="106" fill="#86EFAC" font-size="8.5" text-anchor="middle">Arbo &amp; brandveiligheid</text>' +
+          '</svg>'
+        );
+      }
+      if (stepIdx === 3) {
+        return (
+          '<svg viewBox="0 0 640 156" role="img" aria-label="Portretrecht en kunstwerkrechten in Museum Gooiland">' +
+            '<rect width="640" height="156" fill="#0F172A"/>' +
+            '<rect x="24" y="20" width="276" height="116" rx="8" fill="#1E293B" stroke="#38BDF8"/>' +
+            '<circle cx="96" cy="64" r="16" fill="#F3C9A6"/><circle cx="156" cy="64" r="16" fill="#E2B08A"/><circle cx="216" cy="64" r="16" fill="#D4A373"/>' +
+            '<text x="162" y="116" fill="#E2E8F0" font-size="9.8" font-weight="700" text-anchor="middle">HERKENBARE BEZOEKERS (AVG / PORTRETRECHT)</text>' +
+            '<rect x="336" y="20" width="280" height="116" rx="8" fill="#450A0A" stroke="#FCA5A5"/>' +
+            '<text class="svg-pulse" x="476" y="64" fill="#FECACA" font-size="11" font-weight="700" text-anchor="middle">! RECHTENGATE ACTIEF</text>' +
+            '<text x="476" y="86" fill="#FEE2E2" font-size="9.5" text-anchor="middle">Quitclaims + opnamemelding + museum-beeldrecht</text>' +
+          '</svg>'
+        );
+      }
+      if (stepIdx === 4) {
+        /* Interactieve museumzoeker: 50 Hz flickerbanden verdwijnen LIVE zodra student 1/50 s kiest! */
+        var flick = state.shutter !== '1/50';
+        return (
+          '<svg viewBox="0 0 640 164" role="img" aria-label="Camera-zoeker Museum Gooiland met live 50 Hz flicker controle">' +
+            '<rect width="640" height="164" fill="#020617"/>' +
+            '<rect x="18" y="14" width="374" height="136" rx="6" fill="#1E293B" stroke="' + (flick ? '#F59E0B' : '#22C55E') + '" stroke-width="2"/>' +
+            /* Museumscène achter de zoeker */
+            '<polygon points="130,22 86,142 174,142" fill="#F59E0B" opacity="0.16"/>' +
+            '<rect x="100" y="42" width="60" height="48" rx="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>' +
+            '<rect x="236" y="42" width="70" height="48" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>' +
+            /* 50 Hz knipperende strepen zolang shutter != 1/50 */
+            (flick
+              ? '<rect class="svg-pulse" x="18" y="34" width="374" height="16" fill="#000000" opacity="0.55"/>' +
+                '<rect class="svg-pulse" x="18" y="74" width="374" height="16" fill="#000000" opacity="0.55"/>' +
+                '<rect class="svg-pulse" x="18" y="114" width="374" height="16" fill="#000000" opacity="0.55"/>' +
+                '<rect x="78" y="64" width="254" height="24" rx="4" fill="#991B1B"/><text x="205" y="80" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">! 50 Hz LED-FLICKER BIJ ' + state.shutter + ' s</text>'
+              : '<rect x="86" y="114" width="238" height="24" rx="4" fill="#15803D"/><text x="205" y="130" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">✓ FLICKERVRIJ BEELD OP 1/50 s (25 FPS)</text>') +
+            /* Rechter HUD */
+            '<rect x="408" y="14" width="214" height="136" rx="6" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="422" y="36" fill="#94A3B8" font-size="9.5" font-weight="700">OPNAME &amp; CREW (B1-K1-W2/W5)</text>' +
+            '<text x="422" y="58" fill="' + (flick ? '#FCD34D' : '#4ADE80') + '" font-size="10" font-weight="700">' + (flick ? '! Sluitertijd: ' + state.shutter + ' s' : '✓ Sluitertijd: 1/50 s') + '</text>' +
+            '<text x="422" y="80" fill="' + (state.backupOn ? '#4ADE80' : '#FCA5A5') + '" font-size="10" font-weight="700">' + (state.backupOn ? '✓ Dual-slot + SSD aan' : '✕ Back-up nog uit') + '</text>' +
+            '<text x="422" y="102" fill="#FCD34D" font-size="9.5">• Gastspreker: +20 min vertraagd</text>' +
+            '<text x="422" y="122" fill="' + (state.crewPlan === 'broll' ? '#4ADE80' : '#CBD5E1') + '" font-size="9.5">' + (state.crewPlan === 'broll' ? '✓ Overleg Daan/Laila: eerst B-roll' : '• Stem af met Daan &amp; Laila') + '</text>' +
+          '</svg>'
+        );
+      }
+      if (stepIdx === 7) {
+        var expOk = state.p169 === '1080p' && state.p916 === '1080x1920';
+        var archOk = state.archChoice === 'full';
+        return (
+          '<svg viewBox="0 0 640 150" role="img" aria-label="Multi-platform aflevering 16:9 en 9:16 plus projectarchief">' +
+            '<rect width="640" height="150" fill="#0F172A"/>' +
+            '<rect x="22" y="20" width="190" height="110" rx="6" fill="#1E293B" stroke="' + (state.p169 === '1080p' ? '#22C55E' : '#475569') + '" stroke-width="2"/>' +
+            '<text x="117" y="66" fill="#F8FAFC" font-size="11" font-weight="700" text-anchor="middle">16:9 WEB MASTER</text>' +
+            '<text x="117" y="86" fill="' + (state.p169 === '1080p' ? '#4ADE80' : '#94A3B8') + '" font-size="9.5" text-anchor="middle">' + (state.p169 === '1080p' ? '✓ 1920×1080 H.264 25fps' : 'Kies 16:9 preset') + '</text>' +
+            '<rect x="236" y="14" width="92" height="122" rx="8" fill="#1E293B" stroke="' + (state.p916 === '1080x1920' && state.safeZoneOk && state.srtOk ? '#22C55E' : '#F59E0B') + '" stroke-width="2"/>' +
+            '<text x="282" y="48" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">9:16 REELS</text>' +
+            '<text x="282" y="70" fill="' + (state.p916 === '1080x1920' ? '#4ADE80' : '#FCA5A5') + '" font-size="8.5" text-anchor="middle">' + (state.p916 === '1080x1920' ? '✓ 1080×1920' : '! Formaat') + '</text>' +
+            '<text x="282" y="90" fill="' + (state.safeZoneOk ? '#4ADE80' : '#FCA5A5') + '" font-size="8.5" text-anchor="middle">' + (state.safeZoneOk ? '✓ Safe zone' : '! Safe zone') + '</text>' +
+            '<text x="282" y="110" fill="' + (state.srtOk ? '#4ADE80' : '#FCA5A5') + '" font-size="8.5" text-anchor="middle">' + (state.srtOk ? '✓ SRT NL' : '! SRT') + '</text>' +
+            '<rect x="352" y="20" width="266" height="110" rx="6" fill="#111827" stroke="' + (archOk ? '#22C55E' : '#475569') + '" stroke-width="2"/>' +
+            '<text x="368" y="46" fill="#94A3B8" font-size="10" font-weight="700">PROJECTARCHIEF MUSEUM GOOILAND</text>' +
+            '<text x="368" y="70" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="10">' + (archOk ? '✓' : '•') + ' Bronmedia + Montageproject</text>' +
+            '<text x="368" y="90" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="10">' + (archOk ? '✓' : '•') + ' Quitclaims + Kunstwerkrechten</text>' +
+            '<text x="368" y="110" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="10">' + (archOk ? '✓' : '•') + ' Muzieklicentie #MG-2026</text>' +
+          '</svg>'
+        );
+      }
+      return '';
+    }
+
+    function renderStep7AudioSvg() {
+      var lufs = examLufs();
+      var okLufs = lufs >= -15 && lufs <= -13;
+      var lufsPct = Math.max(6, Math.min(100, Math.round(((lufs + 26) / 18) * 100)));
+      var lufsCol = okLufs ? '#22C55E' : (lufs > -13 ? '#EF4444' : '#F59E0B');
+      var a1Amp = Math.max(0.3, Math.min(1, (state.a1Gain + 8) / 11));
+      var a2Amp = Math.max(0.16, Math.min(1, (state.a2Gain + 22) / 18));
+
+      function bars(y, amp, col, count) {
+        var s = '';
+        for (var i = 0; i < count; i++) {
+          var bh = Math.max(4, Math.min(28, Math.round((Math.sin(i * 1.2) * 0.45 + 0.55) * 28 * amp)));
+          s += '<rect class="svg-wave-bar" style="animation-delay:' + ((i % 7) * 0.12).toFixed(2) + 's" x="' + (130 + i * 11) + '" y="' + (y + Math.round((28 - bh) / 2)) + '" width="7" height="' + bh + '" rx="2" fill="' + col + '"/>';
+        }
+        return s;
+      }
+
+      return (
+        '<svg viewBox="0 0 640 162" role="img" aria-label="Gesimuleerde audiosporen Museum Gooiland en LUFS-meter">' +
+          '<rect width="640" height="162" fill="#0B1220"/>' +
+          '<rect x="14" y="12" width="612" height="42" rx="6" fill="#111827" stroke="#16A34A"/>' +
+          '<text x="24" y="31" fill="#4ADE80" font-size="10" font-weight="700">A1 DIALOOG</text>' +
+          '<text x="24" y="45" fill="#CBD5E1" font-size="9.5">' + state.a1Gain + ' dB</text>' +
+          bars(19, a1Amp, '#22C55E', 44) +
+
+          '<rect x="14" y="62" width="612" height="42" rx="6" fill="' + (state.musicOk ? '#111827' : '#450A0A') + '" stroke="' + (state.musicOk ? '#0284C7' : '#EF4444') + '" stroke-width="1.8"/>' +
+          '<text x="24" y="81" fill="' + (state.musicOk ? '#38BDF8' : '#FCA5A5') + '" font-size="10" font-weight="700">A2 MUZIEK</text>' +
+          '<text x="24" y="95" fill="#E2E8F0" font-size="9">' + (state.musicOk ? '✓ Licentie' : '✕ GEEN RECHT') + ' · ' + state.a2Gain + ' dB</text>' +
+          bars(69, a2Amp, state.musicOk ? '#38BDF8' : '#F87171', 44) +
+
+          '<rect x="14" y="112" width="612" height="38" rx="6" fill="#020617" stroke="#334155"/>' +
+          '<text x="24" y="128" fill="#94A3B8" font-size="9.5" font-weight="700">MASTER LOUDNESS (FICTIEVE ONLINE KLANTEIS: -14 LUFS ±1 LU)</text>' +
+          '<rect x="24" y="134" width="470" height="9" rx="4" fill="#1E293B"/>' +
+          '<rect x="24" y="134" width="' + Math.round(4.7 * lufsPct) + '" height="9" rx="4" fill="' + lufsCol + '"/>' +
+          '<text x="614" y="142" fill="' + lufsCol + '" font-size="12" font-weight="700" text-anchor="end">' + lufs.toFixed(1) + ' LUFS</text>' +
+        '</svg>'
+      );
+    }
+
+    function updateLiveStep7Audio() {
+      var lufs = examLufs();
+      var okLufs = lufs >= -15 && lufs <= -13;
+      var okSp = (state.a1Gain - state.a2Gain) >= 12;
+      var box = root.querySelector('[data-live="ex6-audio-svg"]');
+      if (box) box.innerHTML = renderStep7AudioSvg();
+      var v1 = root.querySelector('[data-live="ex6-a1-val"]');
+      if (v1) v1.textContent = state.a1Gain + ' dB';
+      var v2 = root.querySelector('[data-live="ex6-a2-val"]');
+      if (v2) v2.textContent = state.a2Gain + ' dB';
+      var pill = root.querySelector('[data-live="ex6-lufs-pill"]');
+      if (pill) {
+        pill.className = 'pill ' + (okLufs && okSp ? 'pill-ok' : 'pill-warn');
+        pill.textContent = lufs.toFixed(1) + ' LUFS' + (okLufs && okSp ? ' ✓' : '');
+      }
+    }
+
     function renderStepBar() {
       return (
         '<div class="exam-steps" aria-label="Examenstappen 1 tot en met 8">' +
@@ -1311,22 +1724,80 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       );
     }
 
+    function renderStep5Interactive() {
+      return (
+        '<div class="card">' +
+          '<div class="svg-frame" style="margin-bottom:12px;">' + renderMuseumSceneSvg(4) + '</div>' +
+          '<h3 class="card-title">' + C.esc(STEPS[4].title) + '</h3>' +
+          '<p class="card-sub">De zaalverlichting knippert zichtbaar op <code>1/125 s</code> (50 Hz-flicker) én de gastspreker is 20 minuten vertraagd. Los de instelling live op en stem af met de crew.</p>' +
+          '<div class="grid-2">' +
+            '<div class="control-group" style="margin-bottom:0;">' +
+              '<div class="control-header">1. Sluitertijd (25 fps) &amp; opslag</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+                '<button type="button" class="btn btn-sm ' + (state.shutter === '1/125' ? 'btn-tech' : 'btn-secondary') + '" data-ex6-shutter="1/125">1/125 s (flicker)</button>' +
+                '<button type="button" class="btn btn-sm ' + (state.shutter === '1/50' ? 'btn-ok' : 'btn-secondary') + '" data-ex6-shutter="1/50" data-testid="ex6-s5-shutter50">1/50 s (50 Hz-vrij)</button>' +
+              '</div>' +
+              '<button type="button" class="btn btn-sm ' + (state.backupOn ? 'btn-ok' : 'btn-secondary') + '" data-ex6-action="toggle-backup" data-testid="ex6-s5-backup">' +
+                (state.backupOn ? '✓ Dual-slot SD + SSD-back-up aan' : 'Dual-slot SD + SSD-back-up inschakelen') +
+              '</button>' +
+            '</div>' +
+            '<div class="control-group" style="margin-bottom:0;">' +
+              '<div class="control-header">2. Teamafstemming bij vertraging spreker (B1-K1-W5)</div>' +
+              '<div class="choice-list">' +
+                '<button type="button" class="choice-btn' + (state.crewPlan === 'wait' ? ' selected' : '') + '" data-ex6-crew="wait" data-testid="ex6-s5-b1"><span class="choice-marker">A</span><span>20 min wachten tot de spreker er is zonder het draaischema aan te passen.</span></button>' +
+                '<button type="button" class="choice-btn' + (state.crewPlan === 'broll' ? ' selected' : '') + '" data-ex6-crew="broll" data-testid="ex6-s5-crew-ok"><span class="choice-marker">B</span><span>Direct schakelen met Daan &amp; Laila om eerst zaal-B-roll van de kunstwerken te draaien.</span></button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="margin-top:12px;">' +
+            '<button type="button" class="btn btn-primary" data-ex6-action="check-step5" data-testid="ex6-s5-ok">Opname-instelling &amp; crewplan bevestigen →</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
     function renderStep6Timeline() {
       var jcTime = state.v1HasGap ? 14 : 12;
       var jcCovered = state.v2Start <= jcTime - 1 && (state.v2Start + 4) >= jcTime + 1;
       var pct = 100 / 26;
+      var ticks = [0, 6, 12, 18, 24];
+      var jcSplice = !jcCovered
+        ? '<div class="jc-splice svg-pulse" style="left:' + (jcTime * pct).toFixed(2) + '%;"><span class="jc-splice-tag">! JC</span></div>'
+        : '';
+
+      var monSvg =
+        '<div class="svg-frame" style="margin-bottom:10px;">' +
+          '<svg viewBox="0 0 640 132" role="img" aria-label="Preview-monitor Museum Gooiland eindtijdlijn">' +
+            '<rect width="640" height="132" fill="#020617"/>' +
+            '<rect x="14" y="10" width="360" height="112" rx="6" fill="' + (state.v1HasGap ? '#1E293B' : '#0F766E') + '" stroke="' + (!state.v1HasGap && jcCovered ? '#22C55E' : '#F59E0B') + '" stroke-width="2"/>' +
+            '<text x="194" y="58" fill="#F8FAFC" font-size="12" font-weight="700" text-anchor="middle">' +
+              (state.v1HasGap ? '! ZWART GAT (2s) OP SPOOR V1' : (jcCovered ? '✓ VLOEIENDE MONTAGE MET V2 VITRINE' : '! JUMP CUT OPEN OP ' + jcTime + 's')) +
+            '</text>' +
+            '<text x="194" y="80" fill="#CBD5E1" font-size="10" text-anchor="middle">Museum Gooiland · 25 fps · Rec.709</text>' +
+            '<rect x="390" y="10" width="236" height="112" rx="6" fill="#0F172A" stroke="#334155"/>' +
+            '<text x="404" y="34" fill="#94A3B8" font-size="9.5" font-weight="700">CONTROLE EINDTIJDLIJN</text>' +
+            '<text x="404" y="60" fill="' + (!state.v1HasGap ? '#4ADE80' : '#FCA5A5') + '" font-size="10.5" font-weight="700">' + (!state.v1HasGap ? '✓' : '✕') + ' Zwart gat verwijderd (ripple)</text>' +
+            '<text x="404" y="84" fill="' + (jcCovered ? '#4ADE80' : '#FCA5A5') + '" font-size="10.5" font-weight="700">' + (jcCovered ? '✓' : '✕') + ' Jump cut (' + jcTime + 's) afgedekt op V2</text>' +
+            '<text x="404" y="106" fill="#38BDF8" font-size="9.5">B-roll positie: ' + state.v2Start + 's–' + (state.v2Start + 4) + 's</text>' +
+          '</svg>' +
+        '</div>';
+
       return (
         '<div class="card">' +
           '<h3 class="card-title">' + C.esc(STEPS[5].title) + '</h3>' +
-          '<p class="card-sub">Fictieve klanteis Museum Gooiland: vloeiende montage zonder zwart gat (flash frame) en met museum-B-roll op spoor V2 over de jump cut. Volledig bewerkbaar zonder slepen.</p>' +
+          '<p class="card-sub">Fictieve klanteis Museum Gooiland: vloeiende montage zonder flash frame en met museum-B-roll op V2 over de jump cut. Volledig bewerkbaar zonder slepen.</p>' +
+          monSvg +
           '<div class="nle-panel">' +
             '<div class="timeline-scroll">' +
-              '<div class="timeline-board" style="min-width:520px;">' +
+              '<div class="timeline-board" style="min-width:540px;">' +
+                '<div class="ruler-row">' +
+                  ticks.map(function (t) { return '<span class="ruler-tick" style="left:' + (t * pct).toFixed(2) + '%">' + t + 's</span>'; }).join('') +
+                '</div>' +
                 '<div class="track-row">' +
                   '<div class="track-label">V2 B-roll</div>' +
                   '<div class="track-lane">' +
                     '<button type="button" class="tl-clip v2' + (state.selectedClip === 'v2' ? ' selected' : '') + '" style="left:' + (state.v2Start * pct).toFixed(2) + '%;width:' + (4 * pct).toFixed(2) + '%;" data-ex6-clip="v2" data-testid="ex6-v2">' +
-                      '<span>B-roll Vitrine (' + state.v2Start + 's–' + (state.v2Start + 4) + 's)</span>' +
+                      '<span>Vitrine (' + state.v2Start + '–' + (state.v2Start + 4) + 's)</span>' +
                     '</button>' +
                   '</div>' +
                 '</div>' +
@@ -1335,27 +1806,25 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
                   '<div class="track-lane">' +
                     '<button type="button" class="tl-clip v1" style="left:0%;width:' + (6 * pct).toFixed(2) + '%;" data-ex6-clip="c1"><span>Hook Licht</span></button>' +
                     (state.v1HasGap
-                      ? '<button type="button" class="tl-clip gap' + (state.selectedClip === 'gap' ? ' selected' : '') + '" style="left:' + (6 * pct).toFixed(2) + '%;width:' + (2 * pct).toFixed(2) + '%;" data-ex6-clip="gap" data-testid="ex6-gap"><span>ZWART GAT</span></button>'
+                      ? '<button type="button" class="tl-clip gap' + (state.selectedClip === 'gap' ? ' selected' : '') + '" style="left:' + (6 * pct).toFixed(2) + '%;width:' + (2 * pct).toFixed(2) + '%;" data-ex6-clip="gap" data-testid="ex6-gap" title="Zwart gat (2s)"><span>GAT</span></button>'
                       : '') +
                     '<button type="button" class="tl-clip v1" style="left:' + ((state.v1HasGap ? 8 : 6) * pct).toFixed(2) + '%;width:' + (6 * pct).toFixed(2) + '%;" data-ex6-clip="c2"><span>Conservator 1</span></button>' +
                     '<button type="button" class="tl-clip v1" style="left:' + ((state.v1HasGap ? 14 : 12) * pct).toFixed(2) + '%;width:' + (6 * pct).toFixed(2) + '%;" data-ex6-clip="c3"><span>Conservator 2</span></button>' +
                     '<button type="button" class="tl-clip v1" style="left:' + ((state.v1HasGap ? 20 : 18) * pct).toFixed(2) + '%;width:' + (6 * pct).toFixed(2) + '%;" data-ex6-clip="c4"><span>CTA Museum</span></button>' +
+                    jcSplice +
                   '</div>' +
                 '</div>' +
               '</div>' +
             '</div>' +
             '<div class="nle-actions">' +
               (state.v1HasGap
-                ? '<button type="button" class="btn btn-sm btn-primary" data-ex6-nle="ripple" data-testid="ex6-ripple">Ripple delete zwart gat</button>'
+                ? '<button type="button" class="btn btn-sm btn-warn" data-ex6-nle="ripple" data-testid="ex6-ripple">Ripple delete zwart gat</button>'
                 : '<span class="pill pill-ok">✓ Zwart gat weg</span>') +
               '<button type="button" class="btn btn-sm btn-tech" data-ex6-nle="v2-left">← V2 2s links</button>' +
               '<button type="button" class="btn btn-sm btn-tech" data-ex6-nle="v2-right" data-testid="ex6-v2-right">V2 2s rechts →</button>' +
               '<button type="button" class="btn btn-sm btn-ok" data-ex6-nle="v2-snap" data-testid="ex6-v2-snap">Plaats V2 over jump cut (' + jcTime + 's)</button>' +
-              '<span class="pill ' + (jcCovered ? 'pill-ok' : 'pill-warn') + '">' + (jcCovered ? '✓ Jump cut afgedekt' : '! Jump cut op ' + jcTime + 's open') + '</span>' +
+              '<button type="button" class="btn btn-sm btn-primary" style="margin-left:auto;" data-ex6-action="check-step6" data-testid="ex6-check6">Beeldmontage bevestigen →</button>' +
             '</div>' +
-          '</div>' +
-          '<div style="margin-top:12px;">' +
-            '<button type="button" class="btn btn-primary" data-ex6-action="check-step6" data-testid="ex6-check6">Beeldmontage bevestigen →</button>' +
           '</div>' +
         '</div>'
       );
@@ -1369,23 +1838,27 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         '<div class="card">' +
           '<h3 class="card-title">' + C.esc(STEPS[6].title) + '</h3>' +
           '<p class="card-sub">Fictieve klanteis Museum Gooiland: uitsluitend rechtenvrije audio op A2 (verplichte rechtengate) en gesimuleerde loudness op <code>-14 LUFS (±1 LU)</code> met dialoog ≥ 12 dB boven muziek.</p>' +
+          '<div class="svg-frame" style="margin-bottom:12px;" data-live="ex6-audio-svg">' + renderStep7AudioSvg() + '</div>' +
           '<div class="grid-2">' +
-            '<div class="control-group">' +
+            '<div class="control-group" style="margin-bottom:0;">' +
               '<div class="control-header">Spoor A2 Muziek (gesimuleerd) <span class="pill ' + (state.musicOk ? 'pill-ok' : 'pill-err') + '">' + (state.musicOk ? '✓ Rechtenvrij' : '✕ Geen licentie') + '</span></div>' +
-              '<p style="margin:0 0 10px;font-size:.9rem;">' + (state.musicOk ? 'Licentie actief: "Nacht in Gooiland (CC-BY / Licentie #MG-2026)"' : 'Huidige track: Commerciële filmmuziek zonder gebruiksrecht!') + '</p>' +
-              '<button type="button" class="btn btn-sm ' + (state.musicOk ? 'btn-ok' : 'btn-primary') + '" data-ex6-action="swap-music" data-testid="ex6-swap-music">' +
+              '<p style="margin:0 0 10px;font-size:.89rem;">' + (state.musicOk ? 'Licentie actief: "Nacht in Gooiland (Licentie #MG-2026)"' : 'Huidige track: Commerciële filmmuziek zonder gebruiksrecht!') + '</p>' +
+              '<button type="button" class="btn btn-sm ' + (state.musicOk ? 'btn-ok' : 'btn-warn') + '" data-ex6-action="swap-music" data-testid="ex6-swap-music">' +
                 (state.musicOk ? '✓ Rechtenvrije track actief' : 'Vervang A2 door rechtenvrije track') +
               '</button>' +
             '</div>' +
-            '<div class="control-group">' +
-              '<div class="control-header">Gesimuleerde mix — Meter: <span class="pill ' + (lufsOk && speechOk ? 'pill-ok' : 'pill-warn') + '">' + lufs.toFixed(1) + ' LUFS</span></div>' +
-              '<label class="control-header" for="ex6-a1">A1 Dialoog <span>' + state.a1Gain + ' dB</span></label>' +
+            '<div class="control-group" style="margin-bottom:0;">' +
+              '<div class="control-header">Gesimuleerde mix <span class="pill ' + (lufsOk && speechOk ? 'pill-ok' : 'pill-warn') + '" data-live="ex6-lufs-pill">' + lufs.toFixed(1) + ' LUFS</span></div>' +
+              '<label class="control-header" for="ex6-a1">A1 Dialoog <span data-live="ex6-a1-val">' + state.a1Gain + ' dB</span></label>' +
               '<input id="ex6-a1" type="range" min="-4" max="3" step="1" value="' + state.a1Gain + '" data-ex6-slider="a1Gain"/>' +
-              '<label class="control-header" for="ex6-a2">A2 Muziek (ducking) <span>' + state.a2Gain + ' dB</span></label>' +
+              '<label class="control-header" for="ex6-a2">A2 Muziek (ducking) <span data-live="ex6-a2-val">' + state.a2Gain + ' dB</span></label>' +
               '<input id="ex6-a2" type="range" min="-22" max="-4" step="1" value="' + state.a2Gain + '" data-ex6-slider="a2Gain" data-testid="ex6-a2"/>' +
+              '<button type="button" class="btn btn-sm btn-tech" data-ex6-action="test-mix" data-testid="ex6-test-mix">▶ Testmix beluisteren (gesimuleerd)</button>' +
             '</div>' +
           '</div>' +
-          '<button type="button" class="btn btn-primary" data-ex6-action="check-step7" data-testid="ex6-check7">Audiomix &amp; rechten bevestigen →</button>' +
+          '<div style="margin-top:12px;">' +
+            '<button type="button" class="btn btn-primary" data-ex6-action="check-step7" data-testid="ex6-check7">Audiomix &amp; rechten bevestigen →</button>' +
+          '</div>' +
         '</div>'
       );
     }
@@ -1394,16 +1867,42 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       return (
         '<div class="card">' +
           '<h3 class="card-title">' + C.esc(STEPS[7].title) + '</h3>' +
-          '<p class="card-sub">Controleer en activeer alle 4 oplevervoorwaarden voor <em>Museum Gooiland – Nachtopenstelling</em> (fictieve klanteisen: 9:16 + 16:9 H.264 25fps, safe zones, SRT en volledig archief).</p>' +
-          '<div class="choice-list">' +
-            '<button type="button" class="choice-btn' + (state.safeZoneOk ? ' correct' : '') + '" data-ex6-toggle="safeZoneOk" data-testid="ex6-safe"><span class="choice-marker">' + (state.safeZoneOk ? '✓' : '1') + '</span><span>9:16-titel en datum binnen Reels safe zone geplaatst (geen overlap met app-knoppen).</span></button>' +
-            '<button type="button" class="choice-btn' + (state.srtOk ? ' correct' : '') + '" data-ex6-toggle="srtOk" data-testid="ex6-srt"><span class="choice-marker">' + (state.srtOk ? '✓' : '2') + '</span><span>Nederlandse SRT-ondertiteling gecontroleerd en toegevoegd voor kijken zonder geluid.</span></button>' +
-            '<button type="button" class="choice-btn' + (state.exportOk ? ' correct' : '') + '" data-ex6-toggle="exportOk" data-testid="ex6-export"><span class="choice-marker">' + (state.exportOk ? '✓' : '3') + '</span><span>Twee exports aangemaakt: 1920×1080 (16:9) én 1080×1920 (9:16) in H.264/MP4, 25 fps, Rec.709.</span></button>' +
-            '<button type="button" class="choice-btn' + (state.archiveOk ? ' correct' : '') + '" data-ex6-toggle="archiveOk" data-testid="ex6-archive"><span class="choice-marker">' + (state.archiveOk ? '✓' : '4') + '</span><span>Compleet projectarchief opgeslagen: bronmedia + montageproject + quitclaims + muzieklicentie #MG-2026.</span></button>' +
+          '<div class="svg-frame" style="margin-bottom:12px;">' + renderMuseumSceneSvg(7) + '</div>' +
+          '<p class="card-sub">Kies de juiste exportpresets, safe-zone/SRT-instellingen en archiefstructuur voor <em>Museum Gooiland – Nachtopenstelling</em> (fictieve klanteisen).</p>' +
+          '<div class="grid-2">' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex6-p169">1. Website-export (16:9)</label>' +
+              '<select id="ex6-p169" class="input-text" data-ex6-select="p169" data-testid="ex6-p169">' +
+                '<option value="">— Kies 16:9 preset —</option>' +
+                '<option value="sd"' + (state.p169 === 'sd' ? ' selected' : '') + '>720×576 · Ongecomprimeerd AVI · 4:3</option>' +
+                '<option value="1080p"' + (state.p169 === '1080p' ? ' selected' : '') + '>1920×1080 · H.264/MP4 · 25 fps · Rec.709</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex6-p916">2. Instagram Reels-export (9:16)</label>' +
+              '<select id="ex6-p916" class="input-text" data-ex6-select="p916" data-testid="ex6-p916">' +
+                '<option value="">— Kies 9:16 preset —</option>' +
+                '<option value="letterbox"' + (state.p916 === 'letterbox' ? ' selected' : '') + '>1920×1080 horizontaal met dikke zwarte balken</option>' +
+                '<option value="1080x1920"' + (state.p916 === '1080x1920' ? ' selected' : '') + '>1080×1920 · H.264/MP4 · 25 fps · verticaal</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<div class="control-header">3. 9:16 Safe zone &amp; SRT</div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+                '<button type="button" class="btn btn-sm ' + (state.safeZoneOk ? 'btn-ok' : 'btn-secondary') + '" data-ex6-toggle="safeZoneOk" data-testid="ex6-safe">' + (state.safeZoneOk ? '✓ Safe zone OK' : 'Titel in safe zone zetten') + '</button>' +
+                '<button type="button" class="btn btn-sm ' + (state.srtOk ? 'btn-ok' : 'btn-secondary') + '" data-ex6-toggle="srtOk" data-testid="ex6-srt">' + (state.srtOk ? '✓ SRT NL aan' : 'SRT (NL) toevoegen') + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex6-arch">4. Projectarchief (B1-K1-W4)</label>' +
+              '<select id="ex6-arch" class="input-text" data-ex6-select="archChoice" data-testid="ex6-archive">' +
+                '<option value="">— Kies archief —</option>' +
+                '<option value="mp4only"' + (state.archChoice === 'mp4only' ? ' selected' : '') + '>Alleen de twee MP4-exports opslaan (bronmedia wissen)</option>' +
+                '<option value="full"' + (state.archChoice === 'full' ? ' selected' : '') + '>Bronmedia + montageproject + quitclaims + licentie #MG-2026</option>' +
+              '</select>' +
+            '</div>' +
           '</div>' +
-          '<div style="margin-top:14px;">' +
-            '<button type="button" class="btn btn-primary" data-ex6-action="check-step8" data-testid="ex6-finish">AV-productie definitief opleveren ✓</button>' +
-          '</div>' +
+          '<button type="button" class="btn btn-primary" data-ex6-action="check-step8" data-testid="ex6-finish">AV-productie definitief opleveren ✓</button>' +
         '</div>'
       );
     }
@@ -1429,22 +1928,27 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           '<section class="certificate-card" aria-label="Oefencertificaat MBO College Hilversum" data-testid="certificate-card">' +
             '<div class="cert-header">' +
               '<div class="logo-wrap" style="padding:8px 12px;">' +
-                '<img class="college-logo" src="' + logoSrc + '" alt="MBO College Hilversum"/>' +
+                '<img class="college-logo" src="' + logoSrc + '" alt="MBO College Hilversum" width="1140" height="510"/>' +
               '</div>' +
               '<div style="text-align:right;">' +
                 '<span class="pill pill-ok">✓ GESLAAGD (≥ 80%)</span>' +
-                '<div style="font-size:.85rem;color:#5A6676;margin-top:4px;">Datum: ' + C.esc(today) + '</div>' +
+                '<div style="font-size:.82rem;color:#5A6676;margin-top:4px;">Datum: ' + C.esc(today) + ' · Kenmerk: ' + C.esc(state.sessionCode) + '</div>' +
               '</div>' +
             '</div>' +
-            '<h2 style="margin:0 0 6px;font-size:1.5rem;">Oefencertificaat AV-productie</h2>' +
-            '<p style="margin:0 0 16px;color:#5A6676;">MBO College Hilversum (ROC van Amsterdam) · Kwalificatiedossier 23294 · Profiel P4 AV-specialist (25717) niv. 4</p>' +
+            '<div class="cert-kicker">ROC van Amsterdam · MBO College Hilversum</div>' +
+            '<h2 style="margin:0 0 6px;font-size:1.55rem;">Oefencertificaat AV-productie</h2>' +
+            '<p style="margin:0 0 14px;color:#5A6676;">Kwalificatiedossier <strong>23294</strong> (Gewijzigd 2022) · Profiel <strong>P4 AV-specialist</strong> (opleidingscode <strong>25717</strong>) · mbo-niveau 4</p>' +
             '<div class="cert-grid">' +
               '<div class="cert-field"><small>Naam student</small><strong data-testid="cert-name-display">' + C.esc(state.studentName || '........................................') + '</strong></div>' +
-              '<div class="cert-field"><small>Praktijkopdracht</small><strong>Museum Gooiland – Nachtopenstelling (AV-keten)</strong></div>' +
+              '<div class="cert-field"><small>Afsluitende praktijkopdracht</small><strong>Museum Gooiland – Nachtopenstelling (AV-keten)</strong></div>' +
               '<div class="cert-field"><small>Behaalde score</small><strong data-testid="cert-score-display">' + score + '% (Fouten: ' + state.errors + ')</strong></div>' +
               '<div class="cert-field"><small>Gedekte werkprocessen</small><strong>P4-K1-W1/W2 · B1-K1-W1 t/m W5</strong></div>' +
             '</div>' +
-            '<p style="font-size:.9rem;margin:12px 0 0;color:#36404D;">✓ Alle veiligheids- en rechtenfouten (Arbo, portretrecht/AVG en muzieklicentie) zijn verplicht hersteld vóór oplevering. Open dekking buiten deze reeks: <strong>B1-K2</strong> (portfolio &amp; netwerk).</p>' +
+            '<p style="font-size:.88rem;margin:12px 0 0;color:#36404D;">✓ Alle veiligheids- en rechtenfouten (Arbo/nooduitgang, portretrecht/AVG, kunstwerkrechten en muzieklicentie) zijn verplicht hersteld vóór oplevering. Open dekking buiten deze reeks: <strong>B1-K2</strong> (portfolio &amp; netwerk).</p>' +
+            '<div class="cert-sign-row">' +
+              '<div><div class="cert-sign-line"></div>Ingeleverd via Canvas (student)</div>' +
+              '<div><div class="cert-sign-line"></div>Gezien / paraaf docent MBO College Hilversum</div>' +
+            '</div>' +
           '</section>'
         );
       }
@@ -1474,6 +1978,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         done: completedCount(),
         total: 8,
         errors: state.errors,
+        extraChip: state.idx < 8 ? ('Max. score: ' + maxPossibleScore() + '%') : ('Eindscore: ' + calcScore() + '%'),
         onBack: opts.onBack
       });
 
@@ -1484,7 +1989,9 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         html += renderResult();
       } else {
         var cur = STEPS[state.idx];
-        if (cur.interactive === 'timeline_video') {
+        if (cur.interactive === 'shoot_flicker') {
+          html += renderStep5Interactive();
+        } else if (cur.interactive === 'timeline_video') {
           html += renderStep6Timeline();
         } else if (cur.interactive === 'timeline_audio') {
           html += renderStep7Audio();
@@ -1493,6 +2000,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         } else {
           html += (
             '<div class="card">' +
+              '<div class="svg-frame" style="margin-bottom:12px;">' + renderMuseumSceneSvg(state.idx) + '</div>' +
               '<h3 class="card-title">' + C.esc(cur.title) + '</h3>' +
               '<p class="card-sub">' + C.esc(cur.prompt) + '</p>' +
               '<div class="choice-list">' +
@@ -1508,6 +2016,10 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         }
       }
 
+      if (state.idx < 8) {
+        html += '<div class="card no-print" style="margin-top:12px;"><strong>Vaktermen praktijkexamen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex6') + '</div>';
+      }
+
       root.innerHTML = html;
 
       C.bindChrome(root, {
@@ -1516,7 +2028,15 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         onBack: opts.onBack
       });
 
-      /* Stap 1..5 multiple choice */
+      root.querySelectorAll('[data-term-toggle]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-term-toggle').split(':')[1];
+          state.term = state.term === k ? null : k;
+          C.playTone('click');
+          render();
+        });
+      });
+
       root.querySelectorAll('[data-ex6-choice]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var cur = STEPS[state.idx];
@@ -1538,7 +2058,52 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      /* Stap 6 tijdlijn beeld */
+      /* Stap 5: interactieve sluitertijd, back-up & teamplan */
+      root.querySelectorAll('[data-ex6-shutter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.shutter = btn.getAttribute('data-ex6-shutter');
+          C.playTone('click');
+          render();
+        });
+      });
+      var bkpBtn = root.querySelector('[data-ex6-action="toggle-backup"]');
+      if (bkpBtn) {
+        bkpBtn.addEventListener('click', function () {
+          state.backupOn = !state.backupOn;
+          C.playTone('click');
+          render();
+        });
+      }
+      root.querySelectorAll('[data-ex6-crew]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.crewPlan = btn.getAttribute('data-ex6-crew');
+          C.playTone('click');
+          render();
+        });
+      });
+      var c5 = root.querySelector('[data-ex6-action="check-step5"]');
+      if (c5) {
+        c5.addEventListener('click', function () {
+          var probs = [];
+          if (state.shutter !== '1/50') probs.push('Zet sluitertijd op 1/50 s om 50 Hz-flicker te verhelpen.');
+          if (!state.backupOn) probs.push('Schakel Dual-slot SD + SSD-back-up in.');
+          if (state.crewPlan !== 'broll') probs.push('Stem af met Daan & Laila om eerst zaal-B-roll te draaien (niet werkeloos wachten).');
+          if (probs.length) {
+            var msg = probs.join(' ');
+            recordStepError(4, 'Stap 5 (B1-K1-W2/W5)', msg);
+            C.playTone('err');
+            state.fb = { type: 'err', title: 'Stap 5 nog niet in orde — herstel vereist', text: msg };
+          } else {
+            state.stepDone[4] = true;
+            state.idx = 5;
+            C.playTone('ok');
+            state.fb = { type: 'ok', title: 'Stap 5 geslaagd! Door naar de eindtijdlijn (beeld)', text: 'Los nu het zwarte gat en de jump cut op de bewerkbare tijdlijn op.' };
+          }
+          render();
+        });
+      }
+
+      /* Stap 6 tijdlijn */
       root.querySelectorAll('[data-ex6-clip]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           state.selectedClip = btn.getAttribute('data-ex6-clip');
@@ -1586,10 +2151,16 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           render();
         });
       }
+      var tm7 = root.querySelector('[data-ex6-action="test-mix"]');
+      if (tm7) {
+        tm7.addEventListener('click', function () {
+          C.playTestMix(state.a1Gain, state.a2Gain);
+        });
+      }
       root.querySelectorAll('[data-ex6-slider]').forEach(function (el) {
         el.addEventListener('input', function () {
           state[el.getAttribute('data-ex6-slider')] = parseInt(el.value, 10);
-          render();
+          updateLiveStep7Audio();
         });
       });
       var c7 = root.querySelector('[data-ex6-action="check-step7"]');
@@ -1610,13 +2181,20 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.stepDone[6] = true;
             state.idx = 7;
             C.playTone('ok');
-            state.fb = { type: 'ok', title: 'Stap 7 geslaagd! Laatste stap: aflevering & archief', text: 'Controleer alle 4 opleverpunten en lever de productie definitief op.' };
+            state.fb = { type: 'ok', title: 'Stap 7 geslaagd! Laatste stap: aflevering & archief', text: 'Kies de juiste 16:9- en 9:16-presets, safe zone/SRT en volledig archief.' };
           }
           render();
         });
       }
 
-      /* Stap 8 aflevering */
+      /* Stap 8 aflevering met echte keuzes */
+      root.querySelectorAll('[data-ex6-select]').forEach(function (el) {
+        el.addEventListener('change', function () {
+          state[el.getAttribute('data-ex6-select')] = el.value;
+          C.playTone('click');
+          render();
+        });
+      });
       root.querySelectorAll('[data-ex6-toggle]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var k = btn.getAttribute('data-ex6-toggle');
@@ -1628,8 +2206,13 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var c8 = root.querySelector('[data-ex6-action="check-step8"]');
       if (c8) {
         c8.addEventListener('click', function () {
-          if (!state.safeZoneOk || !state.srtOk || !state.exportOk || !state.archiveOk) {
-            var msg = 'Controleer en vink alle 4 opleverpunten aan (safe zone, SRT, 16:9 + 9:16 H.264 25fps en volledig archief).';
+          var probs = [];
+          if (state.p169 !== '1080p') probs.push('Kies 1920×1080 H.264/MP4 25fps voor de 16:9-website.');
+          if (state.p916 !== '1080x1920') probs.push('Kies 1080×1920 verticaal (geen zwarte letterbox-balken) voor Reels.');
+          if (!state.safeZoneOk || !state.srtOk) probs.push('Zet de 9:16-titel in de safe zone én voeg Nederlandse SRT-ondertiteling toe.');
+          if (state.archChoice !== 'full') probs.push('Archiveer bronmedia, montageproject, quitclaims én muzieklicentie #MG-2026 (niet alleen MP4).');
+          if (probs.length) {
+            var msg = probs.join(' ');
             recordStepError(7, 'Stap 8 (B1-K1-W4)', msg);
             C.playTone('err');
             state.fb = { type: 'err', title: 'Oplevering nog niet compleet', text: msg };
@@ -1650,7 +2233,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       }
 
-      /* Certificaat naamveld & print */
       var nameIn = root.querySelector('#cert-name-input');
       if (nameIn) {
         nameIn.addEventListener('input', function () {

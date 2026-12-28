@@ -20,7 +20,7 @@
   --brand-primary-hover: #C10D1A;
   --brand-logo-red: #ED1A3B;
 
-  /* Vaktechnische & statuskleuren (gescheiden van huisstijlrood) */
+  /* Vaktechnische & statuskleuren (strikt gescheiden van huisstijlrood) */
   --av-v1: #2563EB;
   --av-v1-bg: #EFF6FF;
   --av-v2: #0D9488;
@@ -50,7 +50,7 @@
   --radius: 12px;
   --radius-sm: 8px;
   --shadow-sm: 0 1px 3px rgba(24, 34, 48, 0.08);
-  --shadow-md: 0 6px 20px rgba(24, 34, 48, 0.08);
+  --shadow-md: 0 8px 24px rgba(24, 34, 48, 0.09);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -61,8 +61,8 @@ html, body {
   background: var(--brand-bg);
   color: var(--brand-text);
   font-family: 'Figtree', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.48;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -83,7 +83,51 @@ html, body {
   border: 0;
 }
 
-/* Header met ongewijzigd collegelogo op wit met vrije ruimte */
+/* Animaties */
+@keyframes fbSlideIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes errShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.45; }
+}
+
+@keyframes recBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+@keyframes waveFloat {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.76); }
+}
+
+.svg-pulse { animation: pulseGlow 1.6s ease-in-out infinite; }
+.svg-rec-dot { animation: recBlink 1.1s steps(1) infinite; }
+.svg-wave-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: waveFloat 1.4s ease-in-out infinite;
+}
+.svg-clickable { cursor: pointer; transition: filter 0.15s ease, opacity 0.15s ease; }
+.svg-clickable:hover { filter: brightness(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .svg-pulse, .svg-rec-dot, .svg-wave-bar, .feedback-box, .feedback-box.err {
+    animation: none !important;
+  }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Header met ongewijzigd collegelogo op wit met ruime vrije ruimte */
 .site-header {
   background: var(--brand-surface);
   border-bottom: 1px solid var(--brand-border);
@@ -91,14 +135,14 @@ html, body {
 }
 
 .header-inner {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 14px 20px;
+  padding: 12px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 20px;
+  gap: 10px 18px;
 }
 
 .logo-wrap {
@@ -112,7 +156,7 @@ html, body {
 
 .college-logo {
   display: block;
-  height: 44px;
+  height: 42px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -127,7 +171,7 @@ html, body {
 }
 
 .header-kicker {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -136,61 +180,49 @@ html, body {
 
 .header-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--brand-text);
   line-height: 1.25;
 }
 
-.header-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 /* Main container */
 .app-shell {
-  max-width: 1180px;
+  max-width: 1220px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 16px 20px 24px;
 }
 
-/* Buttons — grote aanraakdoelen (>= 44px) */
+/* Buttons — grote aanraakdoelen (>= 44px) & strikte knop-hiërarchie */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 9px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--brand-border);
   background: var(--brand-surface);
   color: var(--brand-text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease, box-shadow 0.15s ease;
   user-select: none;
 }
 
 .btn:hover:not(:disabled) {
   background: #ECEFF3;
-  border-color: #B8C4D2;
+  border-color: #B4C0CE;
 }
 
-.btn:active:not(:disabled) {
-  transform: translateY(1px);
-}
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+/* #E4002B uitsluitend voor de ene primaire hoofdactie per scherm */
 .btn-primary {
   background: var(--brand-primary);
   border-color: var(--brand-primary);
@@ -210,8 +242,8 @@ html, body {
 
 .btn-sm {
   min-height: 40px;
-  padding: 7px 12px;
-  font-size: 0.875rem;
+  padding: 6px 12px;
+  font-size: 0.86rem;
 }
 
 .btn-tech {
@@ -225,74 +257,99 @@ html, body {
   border-color: #475569;
 }
 
+.btn-warn {
+  background: #B45309;
+  border-color: #92400E;
+  color: #FFFFFF;
+}
+
+.btn-warn:hover:not(:disabled) {
+  background: #92400E;
+  border-color: #78350F;
+}
+
 .btn-ok {
   background: var(--status-ok);
   border-color: var(--status-ok);
   color: #FFFFFF;
 }
 
-.btn-ok:hover:not(:disabled) {
-  background: #166534;
-}
+.btn-ok:hover:not(:disabled) { background: #166534; }
 
 /* Cards & panels */
 .card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 16px 18px;
   box-shadow: var(--shadow-sm);
 }
 
-.card + .card { margin-top: 16px; }
+.card + .card { margin-top: 14px; }
 
 .card-title {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
+  margin: 0 0 6px;
+  font-size: 1.08rem;
   font-weight: 700;
-}
-
-.card-sub {
-  margin: 0 0 14px;
-  color: var(--brand-muted);
-  font-size: 0.95rem;
-}
-
-/* Statusbalk per oefening */
-.exercise-bar {
-  background: var(--brand-surface);
-  border: 1px solid var(--brand-border);
-  border-radius: var(--radius);
-  padding: 14px 18px;
-  margin-bottom: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 18px;
-}
-
-.ex-bar-left {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1 1 280px;
-}
-
-.ex-badge-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
 
+.card-sub {
+  margin: 0 0 12px;
+  color: var(--brand-muted);
+  font-size: 0.92rem;
+}
+
+.card.highlight-focus {
+  border-color: var(--av-v1);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+}
+
+/* Compacte statusbalk (geen dubbele titel meer!) */
+.exercise-bar {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.ex-bar-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 260px;
+}
+
+.ex-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.ex-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brand-text);
+}
+
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  gap: 4px;
+  padding: 3px 9px;
   border-radius: 999px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   background: #EDF1F6;
   color: var(--brand-text);
@@ -304,76 +361,72 @@ html, body {
 .pill-err { background: var(--status-err-bg); color: var(--status-err); border-color: var(--status-err-border); }
 .pill-info { background: var(--status-info-bg); color: var(--status-info); border-color: var(--status-info-border); }
 
-.ex-title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
 .ex-stats {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .stat-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 6px 11px;
   border-radius: var(--radius-sm);
   background: var(--brand-bg);
   border: 1px solid var(--brand-border);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
 }
 
 .progress-track {
   width: 100%;
-  height: 10px;
+  height: 8px;
   background: #E2E8F0;
   border-radius: 999px;
   overflow: hidden;
-  margin-top: 6px;
 }
 
 .progress-fill {
   height: 100%;
   background: var(--av-v1);
   border-radius: 999px;
-  transition: width 0.25s ease;
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Feedback banner — altijd symbool + tekst */
+/* Feedback banner — altijd symbool + tekst; animeert alleen bij nieuwe boodschap (.is-fresh) */
 .feedback-box {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 11px;
+  padding: 11px 14px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--status-info-border);
   background: var(--status-info-bg);
   color: var(--brand-text);
-  margin: 14px 0;
+  margin: 0 0 14px;
 }
 
+.feedback-box.is-fresh { animation: fbSlideIn 0.2s ease-out; }
 .feedback-box.ok { border-color: var(--status-ok-border); background: var(--status-ok-bg); }
 .feedback-box.warn { border-color: var(--status-warn-border); background: var(--status-warn-bg); }
 .feedback-box.err { border-color: var(--status-err-border); background: var(--status-err-bg); }
+.feedback-box.err.is-fresh { animation: errShake 0.28s ease-in-out; }
 
 .feedback-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: 0.92rem;
   flex-shrink: 0;
   color: #FFFFFF;
   background: var(--status-info);
+  margin-top: 1px;
 }
 
 .feedback-box.ok .feedback-icon { background: var(--status-ok); }
@@ -381,28 +434,55 @@ html, body {
 .feedback-box.err .feedback-icon { background: var(--status-err); }
 
 .feedback-body { flex: 1; min-width: 0; }
-.feedback-body strong { display: block; margin-bottom: 2px; }
-.feedback-body p { margin: 0; font-size: 0.95rem; }
+.feedback-body strong { display: block; margin-bottom: 1px; font-size: 0.95rem; }
+.feedback-body p { margin: 0; font-size: 0.91rem; }
 
-/* Klanteisen / casuskader */
+/* Compact klanteis-kader */
 .client-spec {
   background: #F8FAFC;
   border: 1px solid #CBD5E1;
   border-left: 4px solid var(--av-v1);
   border-radius: var(--radius-sm);
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  font-size: 0.92rem;
+  padding: 10px 13px;
+  margin-bottom: 12px;
+  font-size: 0.89rem;
 }
 
-.client-spec strong { color: var(--brand-text); }
+/* Compacte takenlijst (Oefening 4) */
+.task-checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: var(--brand-text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  min-height: 36px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.task-item:hover { border-color: var(--av-v1); background: var(--av-v1-bg); }
+.task-item.done { border-color: var(--status-ok-border); background: var(--status-ok-bg); color: var(--status-ok); }
 
 /* Glossary / Vaktermen (klik/tap, nooit alleen hover) */
 .glossary-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .term-btn {
@@ -413,7 +493,7 @@ html, body {
   background: #FFFFFF;
   color: var(--brand-text);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -430,27 +510,33 @@ html, body {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.89rem;
+  animation: fbSlideIn 0.18s ease-out;
 }
 
-/* Grid layouts */
+/* Grid & 2-koloms studio-split (monitor links sticky, bediening rechts) */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .studio-split {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+.studio-sticky {
+  position: sticky;
+  top: 12px;
 }
 
 /* Keuzemenu kaarten */
@@ -458,58 +544,55 @@ html, body {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 22px;
-  margin-bottom: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
   box-shadow: var(--shadow-sm);
 }
 
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .menu-card {
   background: var(--brand-surface);
   border: 1px solid var(--brand-border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   box-shadow: var(--shadow-sm);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.menu-card h3 {
-  margin: 0;
-  font-size: 1.08rem;
+.menu-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-.menu-card p {
-  margin: 0;
-  color: var(--brand-muted);
-  font-size: 0.92rem;
-  flex: 1;
-}
+.menu-card h3 { margin: 0; font-size: 1.05rem; }
+.menu-card p { margin: 0; color: var(--brand-muted); font-size: 0.9rem; flex: 1; }
 
 /* Interactive choice cards */
 .choice-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .choice-btn {
   width: 100%;
   text-align: left;
-  padding: 12px 14px;
-  min-height: 48px;
+  padding: 10px 13px;
+  min-height: 46px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--brand-border);
   background: #FFFFFF;
   color: var(--brand-text);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   cursor: pointer;
   display: flex;
   align-items: flex-start;
@@ -522,20 +605,9 @@ html, body {
   background: #F8FAFC;
 }
 
-.choice-btn.selected {
-  border-color: var(--av-v1);
-  background: var(--av-v1-bg);
-}
-
-.choice-btn.correct {
-  border-color: var(--status-ok);
-  background: var(--status-ok-bg);
-}
-
-.choice-btn.wrong {
-  border-color: var(--status-err);
-  background: var(--status-err-bg);
-}
+.choice-btn.selected { border-color: var(--av-v1); background: var(--av-v1-bg); }
+.choice-btn.correct { border-color: var(--status-ok); background: var(--status-ok-bg); }
+.choice-btn.wrong { border-color: var(--status-err); background: var(--status-err-bg); }
 
 .choice-marker {
   display: inline-flex;
@@ -558,6 +630,7 @@ html, body {
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: 1px solid #334155;
+  box-shadow: var(--shadow-sm);
 }
 
 .svg-frame.light {
@@ -576,7 +649,7 @@ html, body {
   background: #111827;
   color: #F1F5F9;
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 14px;
   border: 1px solid #334155;
 }
 
@@ -585,31 +658,31 @@ html, body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
   border-bottom: 1px solid #263244;
 }
 
 .timecode-readout {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
   background: #020617;
   color: #38BDF8;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 6px;
   border: 1px solid #1E293B;
 }
 
 .timeline-scroll {
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding-bottom: 6px;
 }
 
 .timeline-board {
   position: relative;
-  min-width: 640px;
+  min-width: 680px;
   background: #0B1220;
   border: 1px solid #263244;
   border-radius: 8px;
@@ -620,11 +693,11 @@ html, body {
   display: flex;
   align-items: center;
   margin-left: 72px;
-  height: 24px;
+  height: 22px;
   position: relative;
   border-bottom: 1px solid #263244;
   margin-bottom: 8px;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   color: #94A3B8;
 }
@@ -646,7 +719,7 @@ html, body {
 .track-label {
   width: 68px;
   flex-shrink: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #CBD5E1;
   padding-right: 8px;
@@ -668,10 +741,10 @@ html, body {
   height: 42px;
   border-radius: 6px;
   border: 2px solid transparent;
-  padding: 4px 8px;
+  padding: 3px 6px;
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 700;
   display: flex;
   flex-direction: column;
@@ -681,14 +754,11 @@ html, body {
   white-space: nowrap;
   cursor: pointer;
   text-align: left;
-  transition: box-shadow 0.12s ease, filter 0.12s ease;
+  transition: left 0.16s ease, width 0.16s ease, box-shadow 0.12s ease;
 }
 
 .tl-clip.v1 { background: var(--av-v1); }
 .tl-clip.v2 { background: var(--av-v2); }
-.tl-clip.a1 { background: var(--av-a1); }
-.tl-clip.a2 { background: var(--av-a2); }
-.tl-clip.a3 { background: var(--av-a3); color: #1E293B; }
 .tl-clip.bad { background: #B91C1C; border-style: dashed; border-color: #FCA5A5; }
 .tl-clip.cold { background: #3B82F6; border-color: #93C5FD; }
 .tl-clip.gap {
@@ -726,19 +796,19 @@ html, body {
 .marker-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   margin-top: 10px;
 }
 
 .marker-chip {
   min-height: 36px;
-  padding: 5px 11px;
+  padding: 5px 10px;
   border-radius: 999px;
   border: 1px solid #FCA5A5;
   background: #450A0A;
   color: #FEE2E2;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -752,9 +822,10 @@ html, body {
 .nle-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
   border-top: 1px solid #263244;
 }
 
@@ -763,7 +834,7 @@ html, body {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: var(--radius-sm);
-  padding: 12px;
+  padding: 10px 12px;
   margin-bottom: 10px;
 }
 
@@ -772,8 +843,8 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
-  font-size: 0.92rem;
+  margin-bottom: 5px;
+  font-size: 0.89rem;
   font-weight: 700;
 }
 
@@ -787,11 +858,11 @@ input[type="range"] {
 .input-text {
   width: 100%;
   min-height: 44px;
-  padding: 10px 12px;
+  padding: 9px 12px;
   border-radius: var(--radius-sm);
   border: 2px solid #BCC7D4;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--brand-text);
   background: #FFFFFF;
 }
@@ -801,7 +872,7 @@ input[type="range"] {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .exam-step-dot {
@@ -810,22 +881,24 @@ input[type="range"] {
   border: 1px solid var(--brand-border);
   background: #FFFFFF;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--brand-muted);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .exam-step-dot.active { border-color: var(--av-v1); background: var(--av-v1-bg); color: var(--av-v1); }
 .exam-step-dot.done-full { border-color: var(--status-ok); background: var(--status-ok-bg); color: var(--status-ok); }
 .exam-step-dot.done-fixed { border-color: var(--status-warn); background: var(--status-warn-bg); color: var(--status-warn); }
 
-/* Certificaat */
+/* Verfijnd Oefencertificaat in MBO College Hilversum huisstijl */
 .certificate-card {
   background: #FFFFFF;
-  border: 3px solid var(--brand-text);
+  border: 1px solid #CBD5E1;
+  border-top: 6px solid var(--brand-primary);
   border-radius: var(--radius);
-  padding: 28px;
-  margin-top: 16px;
+  padding: 28px 30px;
+  margin-top: 14px;
   box-shadow: var(--shadow-md);
 }
 
@@ -835,9 +908,18 @@ input[type="range"] {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  border-bottom: 2px solid var(--brand-border);
+  border-bottom: 1px solid var(--brand-border);
   padding-bottom: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
+}
+
+.cert-kicker {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-primary);
+  margin-bottom: 4px;
 }
 
 .cert-grid {
@@ -851,48 +933,93 @@ input[type="range"] {
   background: #F8FAFC;
   border: 1px solid var(--brand-border);
   border-radius: 8px;
-  padding: 10px 12px;
+  padding: 10px 13px;
 }
 
 .cert-field small {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--brand-muted);
   text-transform: uppercase;
+  letter-spacing: 0.04em;
   font-weight: 700;
+  margin-bottom: 2px;
 }
 
 .cert-field strong {
-  font-size: 1rem;
+  font-size: 0.98rem;
   color: var(--brand-text);
+}
+
+.cert-sign-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px dashed #CBD5E1;
+  font-size: 0.84rem;
+  color: var(--brand-muted);
+}
+
+.cert-sign-line {
+  border-bottom: 1px solid #94A3B8;
+  height: 22px;
+  margin-bottom: 4px;
 }
 
 /* Footer */
 .site-footer {
-  max-width: 1180px;
-  margin: 24px auto 0;
-  padding: 14px 20px 28px;
+  max-width: 1220px;
+  margin: 20px auto 0;
+  padding: 12px 20px 24px;
   color: var(--brand-muted);
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   border-top: 1px solid var(--brand-border);
 }
 
-/* Embed-modus (?embed=true of in iframe) */
+/* Compacte Embed-modus (?embed=true of in iframe) */
 .is-embed .site-footer,
 .is-embed .hide-in-embed {
   display: none !important;
 }
 
 .is-embed .header-inner {
-  padding: 8px 14px;
+  padding: 7px 14px;
 }
 
 .is-embed .college-logo {
-  height: 36px;
+  height: 34px;
+}
+
+.is-embed .header-kicker {
+  font-size: 10.5px;
+}
+
+.is-embed .header-title {
+  font-size: 1rem;
 }
 
 .is-embed .app-shell {
-  padding: 12px 14px;
+  padding: 10px 14px 14px;
+}
+
+.is-embed .exercise-bar {
+  padding: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.is-embed .feedback-box {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.is-embed .task-checklist {
+  margin-bottom: 8px;
+}
+
+.is-embed [data-live="ex4-monitor"] svg {
+  max-height: 210px;
 }
 
 /* Responsive tablet & mobiel */
@@ -900,16 +1027,56 @@ input[type="range"] {
   .studio-split, .grid-2, .grid-3, .cert-grid {
     grid-template-columns: 1fr;
   }
+  .studio-sticky {
+    position: static;
+  }
   .exam-steps {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 600px) {
-  .header-inner { padding: 10px 14px; }
-  .college-logo { height: 36px; }
-  .app-shell { padding: 12px; }
+  .header-inner { padding: 8px 12px; }
+  .college-logo { height: 34px; }
+  .app-shell { padding: 10px 12px; }
   .card { padding: 14px; }
+  .cert-sign-row { grid-template-columns: 1fr; }
+}
+
+.ruler-row.clickable {
+  cursor: pointer;
+}
+.ruler-row.clickable:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
+.jc-splice {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #EF4444;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.jc-splice-tag {
+  position: absolute;
+  top: 2px;
+  left: -18px;
+  background: #991B1B;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.card-resolved {
+  background: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  padding: 11px 14px;
 }
 
 /* Afdrukweergave voor Oefencertificaat (Canvas PDF-inlevering) */
@@ -921,18 +1088,20 @@ input[type="range"] {
   }
   .app-shell { max-width: 100%; padding: 0; margin: 0; }
   .certificate-card {
-    border: 2px solid #36404D !important;
+    border: 1px solid #94A3B8 !important;
+    border-top: 6px solid #E4002B !important;
     box-shadow: none !important;
     margin: 0 !important;
-    padding: 20px !important;
+    padding: 22px 24px !important;
     page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .cert-print-name-input {
-    border: none !important;
-    border-bottom: 1px solid #36404D !important;
-    padding: 2px 0 !important;
-    font-weight: 700 !important;
-    font-size: 1.15rem !important;
+  .cert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .cert-sign-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
   .college-logo {
     height: 48px !important;
@@ -981,25 +1150,31 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   var audioCtx = null;
   var soundEnabled = true;
 
+  function ensureAudio() {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
   function playTone(kind) {
     if (!soundEnabled) return;
     try {
-      var Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      var now = audioCtx.currentTime;
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
+      gain.connect(ctx.destination);
       gain.gain.setValueAtTime(0.001, now);
 
       if (kind === 'ok') {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(523.25, now);
         osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
-        gain.gain.exponentialRampToValueAtTime(0.06, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
         osc.start(now);
         osc.stop(now + 0.24);
@@ -1007,7 +1182,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         osc.type = 'triangle';
         osc.frequency.setValueAtTime(220, now);
         osc.frequency.exponentialRampToValueAtTime(165, now + 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
         osc.start(now);
         osc.stop(now + 0.26);
@@ -1016,21 +1191,62 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         osc.frequency.setValueAtTime(523.25, now);
         osc.frequency.setValueAtTime(659.25, now + 0.1);
         osc.frequency.setValueAtTime(783.99, now + 0.2);
-        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.065, now + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
         osc.start(now);
         osc.stop(now + 0.44);
       } else {
         osc.type = 'sine';
         osc.frequency.setValueAtTime(420, now);
-        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.03, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
         osc.start(now);
-        osc.stop(now + 0.08);
+        osc.stop(now + 0.075);
       }
-    } catch (e) {
-      /* Veilig negeren als browser audio blokkeert */
-    }
+    } catch (e) {}
+  }
+
+  /* Gesimuleerde testmix (Web Audio spraakpuls + muziekpuls op basis van faderstanden, 0 audiobestanden) */
+  function playTestMix(a1GainDb, a2GainDb) {
+    if (!soundEnabled) return;
+    try {
+      var ctx = ensureAudio();
+      if (!ctx) return;
+      var now = ctx.currentTime;
+      var speechAmp = Math.max(0.015, Math.min(0.11, 0.06 * Math.pow(10, a1GainDb / 20)));
+      var musicAmp = Math.max(0.006, Math.min(0.12, 0.08 * Math.pow(10, a2GainDb / 20)));
+
+      /* 3 korte gesimuleerde spraak-silben op A1 */
+      [0.05, 0.42, 0.78].forEach(function (offset, idx) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(285 + idx * 24, now + offset);
+        o.frequency.linearRampToValueAtTime(250 + idx * 18, now + offset + 0.22);
+        g.gain.setValueAtTime(0.0001, now + offset);
+        g.gain.exponentialRampToValueAtTime(speechAmp, now + offset + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.25);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(now + offset);
+        o.stop(now + offset + 0.27);
+      });
+
+      /* 4 gesimuleerde muziek-beats op A2 */
+      [0.0, 0.3, 0.6, 0.9].forEach(function (offset) {
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(110, now + offset);
+        g.gain.setValueAtTime(0.0001, now + offset);
+        g.gain.exponentialRampToValueAtTime(musicAmp, now + offset + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.24);
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.start(now + offset);
+        o.stop(now + offset + 0.26);
+      });
+    } catch (e) {}
   }
 
   function esc(str) {
@@ -1042,11 +1258,16 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       .replace(/'/g, '&#39;');
   }
 
+  /* Voorkomt onnodig geflikker: .is-fresh alleen als de melding daadwerkelijk is veranderd */
+  var lastFbSig = '';
   function feedbackHtml(type, title, text) {
+    var sig = type + '|' + title + '|' + text;
+    var fresh = sig !== lastFbSig;
+    lastFbSig = sig;
     var icon = type === 'ok' ? '✓' : (type === 'err' ? '✕' : (type === 'warn' ? '!' : 'i'));
     var label = type === 'ok' ? 'Geslaagd' : (type === 'err' ? 'Fout' : (type === 'warn' ? 'Let op' : 'Tip'));
     return (
-      '<div class="feedback-box ' + esc(type) + '" role="status" aria-live="polite">' +
+      '<div class="feedback-box ' + esc(type) + (fresh ? ' is-fresh' : '') + '" role="status" aria-live="polite">' +
         '<span class="feedback-icon" aria-hidden="true">' + icon + '</span>' +
         '<div class="feedback-body">' +
           '<strong><span class="sr-only">' + label + ': </span>' + esc(title) + '</strong>' +
@@ -1075,10 +1296,13 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   }
 
   function formatTC(sec) {
-    var s = Math.max(0, Math.round(sec));
-    var mm = String(Math.floor(s / 60)).padStart(2, '0');
-    var ss = String(s % 60).padStart(2, '0');
-    return '00:' + mm + ':' + ss + ':00';
+    var total = Math.max(0, sec);
+    var whole = Math.floor(total);
+    var frames = Math.min(24, Math.floor((total - whole) * 25));
+    var mm = String(Math.floor(whole / 60)).padStart(2, '0');
+    var ss = String(whole % 60).padStart(2, '0');
+    var ff = String(frames).padStart(2, '0');
+    return '00:' + mm + ':' + ss + ':' + ff;
   }
 
   function renderChrome(opts) {
@@ -1086,21 +1310,27 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     var backBtn = opts.onBack
       ? '<button type="button" class="btn btn-secondary btn-sm" data-action="back-menu">← Spelmenu</button>'
       : '';
+    var titleLine = opts.onBack
+      ? '<h2 class="ex-subtitle">' + esc(opts.title) + '</h2>'
+      : '';
+    var extraChip = opts.extraChip
+      ? '<span class="stat-chip" data-testid="extra-stat">' + esc(opts.extraChip) + '</span>'
+      : '';
     return (
       '<div class="exercise-bar">' +
         '<div class="ex-bar-left">' +
           '<div class="ex-badge-row">' +
             '<span class="pill">' + esc(opts.code) + '</span>' +
             '<span class="pill">KD 23294 · ' + esc(opts.pdfPage) + '</span>' +
-            '<span class="pill">P4 AV-specialist (25717) niv. 4</span>' +
           '</div>' +
-          '<h2 class="ex-title">' + esc(opts.title) + '</h2>' +
+          titleLine +
           '<div class="progress-track" role="progressbar" aria-label="Voortgang" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100">' +
-            '<div class="progress-fill" style="width:' + pct + '%"></div>' +
+            '<div class="progress-fill" data-role="progress-fill" style="width:' + pct + '%"></div>' +
           '</div>' +
         '</div>' +
         '<div class="ex-stats">' +
           '<span class="stat-chip" data-testid="progress-stat">Voortgang: ' + opts.done + '/' + opts.total + '</span>' +
+          extraChip +
           '<span class="stat-chip" data-testid="error-stat">Fouten: ' + opts.errors + '</span>' +
           '<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-sound" aria-pressed="' + (soundEnabled ? 'true' : 'false') + '">' +
             (soundEnabled ? 'Geluid: Aan' : 'Geluid: Uit') +
@@ -1122,6 +1352,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     });
     root.querySelectorAll('[data-action="reset-ex"]').forEach(function (rst) {
       rst.addEventListener('click', function () {
+        lastFbSig = '';
         playTone('click');
         opts.onReset();
       });
@@ -1129,6 +1360,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     if (opts.onBack) {
       root.querySelectorAll('[data-action="back-menu"]').forEach(function (back) {
         back.addEventListener('click', function () {
+          lastFbSig = '';
           playTone('click');
           opts.onBack();
         });
@@ -1136,13 +1368,10 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     }
   }
 
-  /* Eenvoudige voortgangsopslag in sessionStorage voor het keuzemenu */
   var completedMap = {};
   function markCompleted(id, meta) {
     completedMap[id] = meta || { passed: true };
-    try {
-      sessionStorage.setItem('kd23294_progress', JSON.stringify(completedMap));
-    } catch (e) {}
+    try { sessionStorage.setItem('kd23294_progress', JSON.stringify(completedMap)); } catch (e) {}
   }
   function getCompleted() {
     try {
@@ -1155,6 +1384,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
   window.AVCore = {
     isEmbed: isEmbed,
     playTone: playTone,
+    playTestMix: playTestMix,
     esc: esc,
     feedbackHtml: feedbackHtml,
     renderGlossary: renderGlossary,
@@ -1175,7 +1405,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
   var TERMS = [
     { k: 'lufs', label: 'LUFS (loudness)', desc: 'Loudness Units Full Scale: meet hoe luid audio gemiddeld klinkt. Fictieve klanteis online hier: -14 LUFS (±1 LU). Voor Nederlandse broadcast-tv geldt vaak -23 LUFS (EBU R128).' },
-    { k: 'ducking', label: 'Audio ducking', desc: 'De muziek automatisch of met keyframes zachter zetten (bijv. -16 dB) zodra er gesproken wordt, zodat dialoog altijd goed verstaanbaar blijft.' },
+    { k: 'ducking', label: 'Audio ducking', desc: 'De muziek automatisch of met keyframes zachter zetten (bijv. -15 dB) zodra er gesproken wordt, zodat dialoog altijd goed verstaanbaar blijft.' },
     { k: 'rechten', label: 'Auteurs- & gebruiksrechten', desc: 'Commerciële muziek zonder licentie mag niet worden gepubliceerd; platforms blokkeren de video of er volgt een claim. Gebruik altijd gelicentieerde/rechtenvrije audio.' }
   ];
 
@@ -1187,10 +1417,10 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         term: null,
         done: false,
         musicLicensed: false, // VERPLICHTE RECHTENGATE
-        a1Gain: -2,           // Dialoog dB (doel: 0 tot +2)
-        a2Gain: -4,           // Muziek dB (te hard! doel: -18 tot -12)
-        a3Gain: -10,          // SFX dB (doel: -14 tot -8)
-        titlePos: 'bottom',   // 'bottom' (achter Reels-UI!) | 'safe'
+        a1Gain: -2,
+        a2Gain: -4,
+        a3Gain: -10,
+        titlePos: 'bottom',
         srtOn: false,
         preset169: '',
         preset916: '',
@@ -1200,14 +1430,13 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         fb: {
           type: 'info',
           title: 'Audiomix, rechten & multi-platform oplevering (B1-K1-W3 & B1-K1-W4)',
-          text: 'Herstel de auteursrechtenfout op spoor A2, mix de gesimuleerde audiosporen naar de fictieve online klanteis (-14 LUFS ±1 LU met heldere spraak), zet de 9:16-titel in de safe zone met SRT en kies de juiste exports + archiefmap.'
+          text: 'Herstel de muziekrechten op A2 (verplicht), mix de gesimuleerde sporen naar -14 LUFS (±1 LU, fictieve online klanteis), zet de 9:16-titel in de safe zone met SRT en stel exports + archief in.'
         }
       };
     }
     resetState();
 
     function calcLufs() {
-      /* Gesimuleerde LUFS-berekening op basis van spoorstanden A1, A2, A3 */
       var base = -14 + (state.a1Gain * 0.65) + ((state.a2Gain + 15) * 0.45) + ((state.a3Gain + 10) * 0.15);
       return Math.round(base * 10) / 10;
     }
@@ -1222,25 +1451,19 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var archiveOk = state.archiveRaw && state.archiveProj && state.archiveRights;
       var count = (state.musicLicensed ? 1 : 0) + (mixOk ? 1 : 0) + (safeOk ? 1 : 0) + (exportOk ? 1 : 0) + (archiveOk ? 1 : 0);
       return {
-        lufs: lufs,
-        lufsOk: lufsOk,
-        speechClear: speechClear,
-        mixOk: mixOk,
-        safeOk: safeOk,
-        exportOk: exportOk,
-        archiveOk: archiveOk,
-        rightsOk: state.musicLicensed,
-        count: count
+        lufs: lufs, lufsOk: lufsOk, speechClear: speechClear, mixOk: mixOk,
+        safeOk: safeOk, exportOk: exportOk, archiveOk: archiveOk, rightsOk: state.musicLicensed, count: count
       };
     }
 
-    function waveformSvg(y, h, ampScale, color, count) {
+    function waveformSvg(y, h, ampScale, color, count, phase) {
       var out = '';
       for (var i = 0; i < count; i++) {
-        var raw = (Math.sin(i * 1.15) * 0.45 + 0.55) * h * ampScale;
+        var raw = (Math.sin(i * 1.15 + phase) * 0.45 + 0.55) * h * ampScale;
         var bh = Math.max(3, Math.min(h, Math.round(raw)));
         var bx = 122 + i * 10.5;
-        out += '<rect x="' + bx + '" y="' + (y + Math.round((h - bh) / 2)) + '" width="6.5" height="' + bh + '" rx="2" fill="' + color + '"/>';
+        var delay = ((i % 8) * 0.12).toFixed(2);
+        out += '<rect class="svg-wave-bar" style="animation-delay:' + delay + 's" x="' + bx + '" y="' + (y + Math.round((h - bh) / 2)) + '" width="6.5" height="' + bh + '" rx="2" fill="' + color + '"/>';
       }
       return out;
     }
@@ -1253,58 +1476,68 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var lufsCol = chk.lufsOk ? '#22C55E' : (chk.lufs > -13 ? '#EF4444' : '#F59E0B');
 
       return (
-        '<div class="svg-frame" style="margin-bottom:12px;">' +
-          '<svg viewBox="0 0 640 245" role="img" aria-label="Gesimuleerde audiosporen A1-A3, LUFS-meter en 9:16 safe-zone preview">' +
-            '<rect width="640" height="245" fill="#0B1220"/>' +
-            /* Linker deel: Gesimuleerde audiosporen */
-            '<text x="16" y="24" fill="#94A3B8" font-size="10.5" font-weight="700">GESIMULEERDE AUDIOSPOREN (ZONDER MUZIEKBESTANDEN)</text>' +
+        '<svg viewBox="0 0 640 245" role="img" aria-label="Gesimuleerde audiosporen A1-A3, LUFS-meter en 9:16 safe-zone preview">' +
+          '<rect width="640" height="245" fill="#0B1220"/>' +
+          '<text x="16" y="24" fill="#94A3B8" font-size="10" font-weight="700">GESIMULEERDE AUDIOSPOREN (ZONDER MUZIEKBESTANDEN)</text>' +
 
-            /* A1 Dialoog */
-            '<rect x="14" y="34" width="440" height="44" rx="6" fill="#111827" stroke="#16A34A"/>' +
-            '<text x="22" y="54" fill="#4ADE80" font-size="10" font-weight="700">A1 DIALOOG</text>' +
-            '<text x="22" y="68" fill="#CBD5E1" font-size="9.5">' + state.a1Gain + ' dB</text>' +
-            waveformSvg(41, 30, a1Amp, '#22C55E', 30) +
+          '<rect x="14" y="34" width="440" height="44" rx="6" fill="#111827" stroke="#16A34A"/>' +
+          '<text x="22" y="54" fill="#4ADE80" font-size="10" font-weight="700">A1 DIALOOG</text>' +
+          '<text x="22" y="68" fill="#CBD5E1" font-size="9.5">' + state.a1Gain + ' dB</text>' +
+          waveformSvg(41, 30, a1Amp, '#22C55E', 30, 0) +
 
-            /* A2 Muziek */
-            '<rect x="14" y="86" width="440" height="44" rx="6" fill="' + (state.musicLicensed ? '#111827' : '#450A0A') + '" stroke="' + (state.musicLicensed ? '#0284C7' : '#EF4444') + '" stroke-width="1.8"/>' +
-            '<text x="22" y="105" fill="' + (state.musicLicensed ? '#38BDF8' : '#FCA5A5') + '" font-size="10" font-weight="700">A2 MUZIEK</text>' +
-            '<text x="22" y="120" fill="#E2E8F0" font-size="9">' + (state.musicLicensed ? '✓ Licentie' : '✕ GEEN RECHT') + ' · ' + state.a2Gain + ' dB</text>' +
-            waveformSvg(93, 30, a2Amp, state.musicLicensed ? '#38BDF8' : '#F87171', 30) +
+          '<rect x="14" y="86" width="440" height="44" rx="6" fill="' + (state.musicLicensed ? '#111827' : '#450A0A') + '" stroke="' + (state.musicLicensed ? '#0284C7' : '#EF4444') + '" stroke-width="1.8"/>' +
+          '<text x="22" y="105" fill="' + (state.musicLicensed ? '#38BDF8' : '#FCA5A5') + '" font-size="10" font-weight="700">A2 MUZIEK</text>' +
+          '<text x="22" y="120" fill="#E2E8F0" font-size="9">' + (state.musicLicensed ? '✓ Licentie' : '✕ GEEN RECHT') + ' · ' + state.a2Gain + ' dB</text>' +
+          waveformSvg(93, 30, a2Amp, state.musicLicensed ? '#38BDF8' : '#F87171', 30, 1.2) +
 
-            /* A3 SFX */
-            '<rect x="14" y="138" width="440" height="44" rx="6" fill="#111827" stroke="#D97706"/>' +
-            '<text x="22" y="158" fill="#FBBF24" font-size="10" font-weight="700">A3 SFX</text>' +
-            '<text x="22" y="172" fill="#CBD5E1" font-size="9.5">' + state.a3Gain + ' dB</text>' +
-            waveformSvg(145, 30, a3Amp, '#F59E0B', 30) +
+          '<rect x="14" y="138" width="440" height="44" rx="6" fill="#111827" stroke="#D97706"/>' +
+          '<text x="22" y="158" fill="#FBBF24" font-size="10" font-weight="700">A3 SFX</text>' +
+          '<text x="22" y="172" fill="#CBD5E1" font-size="9.5">' + state.a3Gain + ' dB</text>' +
+          waveformSvg(145, 30, a3Amp, '#F59E0B', 30, 2.4) +
 
-            /* LUFS Master Meter onderaan links */
-            '<rect x="14" y="192" width="440" height="42" rx="6" fill="#020617" stroke="#334155"/>' +
-            '<text x="24" y="210" fill="#94A3B8" font-size="9.5" font-weight="700">MASTER LOUDNESS (FICTIEVE ONLINE KLANTEIS: -14 LUFS ±1 LU)</text>' +
-            '<rect x="24" y="217" width="310" height="10" rx="4" fill="#1E293B"/>' +
-            '<rect x="24" y="217" width="' + Math.round(3.1 * lufsPct) + '" height="10" rx="4" fill="' + lufsCol + '"/>' +
-            '<text x="444" y="225" fill="' + lufsCol + '" font-size="12" font-weight="700" text-anchor="end">' + chk.lufs.toFixed(1) + ' LUFS</text>' +
+          '<rect x="14" y="192" width="440" height="42" rx="6" fill="#020617" stroke="#334155"/>' +
+          '<text x="24" y="209" fill="#94A3B8" font-size="9.2" font-weight="700">MASTER LOUDNESS (FICTIEVE ONLINE KLANTEIS: -14 LUFS ±1 LU)</text>' +
+          '<rect x="24" y="216" width="310" height="10" rx="4" fill="#1E293B"/>' +
+          '<rect x="24" y="216" width="' + Math.round(3.1 * lufsPct) + '" height="10" rx="4" fill="' + lufsCol + '"/>' +
+          '<text x="444" y="225" fill="' + lufsCol + '" font-size="12" font-weight="700" text-anchor="end">' + chk.lufs.toFixed(1) + ' LUFS</text>' +
 
-            /* Rechter deel: 9:16 Safe-Zone Preview */
-            '<rect x="472" y="14" width="154" height="220" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
-            '<text x="549" y="32" fill="#E2E8F0" font-size="10" font-weight="700" text-anchor="middle">9:16 REELS PREVIEW</text>' +
-            /* Safe zone box */
-            '<rect x="484" y="42" width="110" height="128" fill="none" stroke="#22C55E" stroke-dasharray="4 3"/>' +
-            /* Reels UI-knoppen rechts & onderaan (verboden zone!) */
-            '<rect x="598" y="96" width="20" height="78" rx="4" fill="#0F172A" opacity="0.85"/>' +
-            '<circle cx="608" cy="112" r="5" fill="#94A3B8"/><circle cx="608" cy="134" r="5" fill="#94A3B8"/><circle cx="608" cy="156" r="5" fill="#94A3B8"/>' +
-            '<rect x="480" y="182" width="138" height="42" rx="4" fill="#7F1D1D" opacity="0.7"/>' +
-            '<text x="549" y="217" fill="#FECACA" font-size="8.5" text-anchor="middle">App-UI / onderschrift</text>' +
-            /* Titelpositie */
-            (state.titlePos === 'safe'
-              ? '<rect x="490" y="88" width="98" height="26" rx="4" fill="#2563EB"/><text x="539" y="105" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">SPOORPARK 2027</text>'
-              : '<rect x="490" y="186" width="110" height="22" rx="4" fill="#EF4444"/><text x="545" y="201" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
-            /* SRT balk */
-            (state.srtOn
-              ? '<rect x="490" y="142" width="98" height="18" rx="3" fill="#020617"/><text x="539" y="154" fill="#FDE047" font-size="8.5" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
-              : '<text x="539" y="154" fill="#FCA5A5" font-size="8.5" font-weight="700" text-anchor="middle">✕ Geen SRT</text>') +
-          '</svg>' +
-        '</div>'
+          '<rect x="472" y="14" width="154" height="220" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
+          '<text x="549" y="32" fill="#E2E8F0" font-size="10" font-weight="700" text-anchor="middle">9:16 REELS PREVIEW</text>' +
+          '<rect x="484" y="42" width="110" height="128" fill="none" stroke="#22C55E" stroke-dasharray="4 3"/>' +
+          '<rect x="598" y="96" width="20" height="78" rx="4" fill="#0F172A" opacity="0.85"/>' +
+          '<circle cx="608" cy="112" r="5" fill="#94A3B8"/><circle cx="608" cy="134" r="5" fill="#94A3B8"/><circle cx="608" cy="156" r="5" fill="#94A3B8"/>' +
+          '<rect x="480" y="182" width="138" height="42" rx="4" fill="#7F1D1D" opacity="0.7"/>' +
+          '<text x="549" y="217" fill="#FECACA" font-size="8.5" text-anchor="middle">App-UI / onderschrift</text>' +
+          (state.titlePos === 'safe'
+            ? '<rect x="490" y="88" width="98" height="26" rx="4" fill="#2563EB"/><text x="539" y="105" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">SPOORPARK 2027</text>'
+            : '<rect class="svg-pulse" x="490" y="186" width="110" height="22" rx="4" fill="#EF4444"/><text x="545" y="201" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
+          (state.srtOn
+            ? '<rect x="490" y="142" width="98" height="18" rx="3" fill="#020617"/><text x="539" y="154" fill="#FDE047" font-size="8.5" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
+            : '<text x="539" y="154" fill="#FCA5A5" font-size="8.5" font-weight="700" text-anchor="middle">✕ Geen SRT</text>') +
+        '</svg>'
       );
+    }
+
+    /* Gerichte update bij slider-beweging zodat focus 100% behouden blijft! */
+    function updateLiveMix() {
+      var chk = checks();
+      var svgBox = root.querySelector('[data-live="ex5-svg"]');
+      if (svgBox) svgBox.innerHTML = renderStudioSvg(chk);
+      ['a1Gain', 'a2Gain', 'a3Gain'].forEach(function (k) {
+        var el = root.querySelector('[data-live="val-' + k + '"]');
+        if (el) el.textContent = state[k] + ' dB';
+      });
+      var pill = root.querySelector('[data-live="ex5-lufs-pill"]');
+      if (pill) {
+        pill.className = 'pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn');
+        pill.textContent = chk.lufs.toFixed(1) + ' LUFS' + (chk.mixOk ? ' ✓' : '');
+      }
+      var hint = root.querySelector('[data-live="ex5-mix-hint"]');
+      if (hint) hint.textContent = chk.speechClear ? '✓ Dialoog ruim boven muziek' : '! Muziek overstemt spraak nog';
+      var prog = root.querySelector('[data-testid="progress-stat"]');
+      if (prog) prog.textContent = 'Voortgang: ' + chk.count + '/5';
+      var fill = root.querySelector('[data-role="progress-fill"]');
+      if (fill) fill.style.width = Math.round((chk.count / 5) * 100) + '%';
     }
 
     function render() {
@@ -1319,91 +1552,95 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         onBack: opts.onBack
       });
 
-      html += '<div class="client-spec"><strong>Fictieve klanteisen Stichting Spoorpark Festival:</strong> Web-loudness <code>-14 LUFS (±1 LU)</code> (voor broadcast-tv geldt doorgaans <code>-23 LUFS</code> EBU R128), spraak minimaal 12 dB boven muziek (ducking), uitsluitend gelicentieerde audio, 9:16-titel binnen safe zone + SRT-ondertiteling, dubbele export (<code>16:9 1920×1080</code> + <code>9:16 1080×1920</code> H.264 25fps) en volledig projectarchief.</div>';
-      html += renderStudioSvg(chk);
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
+      var leftCol =
+        '<div class="studio-sticky">' +
+          '<div class="svg-frame" data-live="ex5-svg">' + renderStudioSvg(chk) + '</div>' +
+          '<div class="client-spec" style="margin-top:10px;margin-bottom:0;"><strong>Fictieve klanteis Spoorpark Festival:</strong> Web-loudness <code>-14 LUFS (±1 LU)</code> (broadcast-tv gebruikt doorgaans <code>-23 LUFS</code> EBU R128), spraak ≥ 12 dB boven muziek, gelicentieerde audio, 9:16 safe zone + SRT, dubbele H.264 25fps-export en archief.</div>' +
+          (!state.done
+            ? '<div class="card" style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+                '<div><strong>Oplevering (rechtengate actief):</strong><br><small style="color:#5A6676">Blijft geblokkeerd zolang muziekrechten op A2 openstaan.</small></div>' +
+                '<button type="button" class="btn btn-primary" data-action="deliver" data-testid="ex5-deliver">Opleveren &amp; archiveren ✓</button>' +
+              '</div>'
+            : '') +
+          '<div class="card" style="margin-top:10px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex5') + '</div>' +
+        '</div>';
+
+      var rightCol;
       if (state.done) {
-        html += (
+        rightCol =
           '<div class="card">' +
-            '<h3 class="card-title">✓ Multi-platform AV-productie foutloos opgeleverd en gearchiveerd!</h3>' +
-            '<p>Auteursrechten op spoor A2 zijn opgelost, de audiomix zit op ' + chk.lufs.toFixed(1) + ' LUFS met verstaanbare dialoog, 9:16 safe zone + SRT kloppen en beide platformexports + archiefmap staan klaar.</p>' +
+            '<h3 class="card-title">✓ Multi-platform AV-productie foutloos opgeleverd!</h3>' +
+            '<p>Auteursrechten op spoor A2 zijn opgelost, de audiomix zit op ' + chk.lufs.toFixed(1) + ' LUFS met verstaanbare dialoog, 9:16 safe zone + SRT kloppen en beide exports + archiefmap staan klaar.</p>' +
             '<p><strong>Resultaat:</strong> 5/5 oplevereisen behaald · Fouten: ' + state.errors + '</p>' +
             '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
               '<button type="button" class="btn btn-primary" data-action="reset-ex">Nogmaals oefenen</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
-          '</div>'
-        );
+          '</div>';
       } else {
-        html += (
-          '<div class="grid-2">' +
-            '<div class="card">' +
-              '<h3 class="card-title">1. Rechten op spoor A2 <span class="pill ' + (state.musicLicensed ? 'pill-ok' : 'pill-err') + '">' + (state.musicLicensed ? '✓ Licentie OK' : '✕ Rechtenblokkade') + '</span></h3>' +
-              '<p class="card-sub">Huidig spoor A2: <strong>' + (state.musicLicensed ? 'Spoorpark Groove (Rechtenvrij · Licentie #SM-2026)' : 'Hit-track "Summer Pulse" (GEEN GEBRUIKSRECHT)') + '</strong></p>' +
-              '<button type="button" class="btn ' + (state.musicLicensed ? 'btn-ok' : 'btn-primary') + '" data-action="swap-music" data-testid="ex5-swap-music">' +
-                (state.musicLicensed ? '✓ Rechtenvrije track actief' : 'Vervang A2 door rechtenvrije licentietrack') +
+        /* Compacte, gebalanceerde 3 kaarten rechts (geen lege witruimte!) */
+        rightCol =
+          '<div class="card">' +
+            '<h3 class="card-title">1. Rechten A2 &amp; 9:16-check <span class="pill ' + (state.musicLicensed && chk.safeOk ? 'pill-ok' : 'pill-err') + '">' + (state.musicLicensed ? (chk.safeOk ? '✓ OK' : '! Check 9:16') : '✕ Rechtenblokkade') + '</span></h3>' +
+            '<p class="card-sub">Spoor A2: <strong>' + (state.musicLicensed ? 'Spoorpark Groove (Rechtenvrij · Licentie #SM-2026)' : 'Hit-track "Summer Pulse" (GEEN GEBRUIKSRECHT)') + '</strong></p>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              '<button type="button" class="btn btn-sm ' + (state.musicLicensed ? 'btn-ok' : 'btn-warn') + '" data-action="swap-music" data-testid="ex5-swap-music">' +
+                (state.musicLicensed ? '✓ Rechtenvrije track actief' : 'Vervang A2 door rechtenvrije track') +
               '</button>' +
-            '</div>' +
-
-            '<div class="card">' +
-              '<h3 class="card-title">2. Gesimuleerde audiomix &amp; ducking <span class="pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn') + '">' + chk.lufs.toFixed(1) + ' LUFS</span></h3>' +
-              '<div class="control-group">' +
-                '<label class="control-header" for="ex5-a1">A1 Dialoog <span>' + state.a1Gain + ' dB</span></label>' +
-                '<input id="ex5-a1" type="range" min="-8" max="4" step="1" value="' + state.a1Gain + '" data-slider="a1Gain" data-testid="ex5-a1"/>' +
-              '</div>' +
-              '<div class="control-group">' +
-                '<label class="control-header" for="ex5-a2">A2 Muziek (ducking onder dialoog) <span>' + state.a2Gain + ' dB</span></label>' +
-                '<input id="ex5-a2" type="range" min="-24" max="-2" step="1" value="' + state.a2Gain + '" data-slider="a2Gain" data-testid="ex5-a2"/>' +
-              '</div>' +
-              '<div class="control-group" style="margin-bottom:0;">' +
-                '<label class="control-header" for="ex5-a3">A3 SFX (publiekssfeer) <span>' + state.a3Gain + ' dB</span></label>' +
-                '<input id="ex5-a3" type="range" min="-20" max="-4" step="1" value="' + state.a3Gain + '" data-slider="a3Gain" data-testid="ex5-a3"/>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="card">' +
-              '<h3 class="card-title">3. 9:16 Safe zone &amp; ondertiteling <span class="pill ' + (chk.safeOk ? 'pill-ok' : 'pill-warn') + '">' + (chk.safeOk ? '✓ Leesbaar' : '! Check UI') + '</span></h3>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-                '<button type="button" class="btn btn-sm ' + (state.titlePos === 'safe' ? 'btn-ok' : 'btn-secondary') + '" data-action="fix-safe" data-testid="ex5-safe">' + (state.titlePos === 'safe' ? '✓ Titel in safe zone' : '↑ Titel naar veilige zone verplaatsen') + '</button>' +
-                '<button type="button" class="btn btn-sm ' + (state.srtOn ? 'btn-ok' : 'btn-secondary') + '" data-action="toggle-srt" data-testid="ex5-srt">' + (state.srtOn ? '✓ SRT-ondertiteling aan' : 'SRT-ondertiteling (NL) inschakelen') + '</button>' +
-              '</div>' +
-            '</div>' +
-
-            '<div class="card">' +
-              '<h3 class="card-title">4. Exportdoelen &amp; archief (fictieve klanteis)</h3>' +
-              '<div class="control-group">' +
-                '<label class="control-header" for="ex5-p169">YouTube-export (16:9)</label>' +
-                '<select id="ex5-p169" class="input-text" data-select="preset169" data-testid="ex5-p169">' +
-                  '<option value="">— Kies preset —</option>' +
-                  '<option value="h264-1080p-25"' + (state.preset169 === 'h264-1080p-25' ? ' selected' : '') + '>1920×1080 · H.264/MP4 · 25 fps · Rec.709</option>' +
-                  '<option value="avi-sd"' + (state.preset169 === 'avi-sd' ? ' selected' : '') + '>720×576 · Ongecomprimeerd AVI · 4:3</option>' +
-                '</select>' +
-              '</div>' +
-              '<div class="control-group">' +
-                '<label class="control-header" for="ex5-p916">Instagram Reels / TikTok-export (9:16)</label>' +
-                '<select id="ex5-p916" class="input-text" data-select="preset916" data-testid="ex5-p916">' +
-                  '<option value="">— Kies preset —</option>' +
-                  '<option value="h264-1080x1920-25"' + (state.preset916 === 'h264-1080x1920-25' ? ' selected' : '') + '>1080×1920 · H.264/MP4 · 25 fps · verticaal</option>' +
-                  '<option value="letterbox"' + (state.preset916 === 'letterbox' ? ' selected' : '') + '>1920×1080 horizontaal met dikke zwarte balken</option>' +
-                '</select>' +
-              '</div>' +
-              '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-                '<button type="button" class="btn btn-sm ' + (state.archiveRaw ? 'btn-ok' : 'btn-secondary') + '" data-arch="archiveRaw" data-testid="ex5-arch-raw">' + (state.archiveRaw ? '✓ ' : '+ ') + 'Bronmedia</button>' +
-                '<button type="button" class="btn btn-sm ' + (state.archiveProj ? 'btn-ok' : 'btn-secondary') + '" data-arch="archiveProj" data-testid="ex5-arch-proj">' + (state.archiveProj ? '✓ ' : '+ ') + 'Montageproject</button>' +
-                '<button type="button" class="btn btn-sm ' + (state.archiveRights ? 'btn-ok' : 'btn-secondary') + '" data-arch="archiveRights" data-testid="ex5-arch-rights">' + (state.archiveRights ? '✓ ' : '+ ') + 'Licentie &amp; quitclaims</button>' +
-              '</div>' +
+              '<button type="button" class="btn btn-sm ' + (state.titlePos === 'safe' ? 'btn-ok' : 'btn-secondary') + '" data-action="fix-safe" data-testid="ex5-safe">' + (state.titlePos === 'safe' ? '✓ Titel in safe zone' : '↑ Titel naar safe zone') + '</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.srtOn ? 'btn-ok' : 'btn-secondary') + '" data-action="toggle-srt" data-testid="ex5-srt">' + (state.srtOn ? '✓ SRT aan' : 'SRT (NL) aanzetten') + '</button>' +
             '</div>' +
           '</div>' +
 
-          '<div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
-            '<div><strong>Oplevering (rechtengate actief):</strong><br><small style="color:#5A6676">Exporteren en opleveren blijft geblokkeerd zolang auteursrechten op spoor A2 niet hersteld zijn.</small></div>' +
-            '<button type="button" class="btn btn-primary" data-action="deliver" data-testid="ex5-deliver">Opleveren &amp; archiveren ✓</button>' +
-          '</div>'
-        );
+          '<div class="card">' +
+            '<h3 class="card-title">2. Gesimuleerde audiomix &amp; ducking <span class="pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn') + '" data-live="ex5-lufs-pill">' + chk.lufs.toFixed(1) + ' LUFS</span></h3>' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex5-a1">A1 Dialoog <span data-live="val-a1Gain">' + state.a1Gain + ' dB</span></label>' +
+              '<input id="ex5-a1" type="range" min="-8" max="4" step="1" value="' + state.a1Gain + '" data-slider="a1Gain" data-testid="ex5-a1"/>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex5-a2">A2 Muziek (ducking) <span data-live="val-a2Gain">' + state.a2Gain + ' dB</span></label>' +
+              '<input id="ex5-a2" type="range" min="-24" max="-2" step="1" value="' + state.a2Gain + '" data-slider="a2Gain" data-testid="ex5-a2"/>' +
+            '</div>' +
+            '<div class="control-group" style="margin-bottom:10px;">' +
+              '<label class="control-header" for="ex5-a3">A3 SFX (publiekssfeer) <span data-live="val-a3Gain">' + state.a3Gain + ' dB</span></label>' +
+              '<input id="ex5-a3" type="range" min="-20" max="-4" step="1" value="' + state.a3Gain + '" data-slider="a3Gain" data-testid="ex5-a3"/>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
+              '<button type="button" class="btn btn-sm btn-tech" data-action="test-mix" data-testid="ex5-test-mix">▶ Testmix beluisteren (gesimuleerd)</button>' +
+              '<small data-live="ex5-mix-hint" style="color:#5A6676;">' + (chk.speechClear ? '✓ Dialoog ruim boven muziek' : '! Muziek overstemt spraak nog') + '</small>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h3 class="card-title">3. Exportdoelen &amp; archief (fictieve klanteis)</h3>' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex5-p169">YouTube-export (16:9)</label>' +
+              '<select id="ex5-p169" class="input-text" data-select="preset169" data-testid="ex5-p169">' +
+                '<option value="">— Kies preset —</option>' +
+                '<option value="avi-sd"' + (state.preset169 === 'avi-sd' ? ' selected' : '') + '>720×576 · Ongecomprimeerd AVI · 4:3</option>' +
+                '<option value="h264-1080p-25"' + (state.preset169 === 'h264-1080p-25' ? ' selected' : '') + '>1920×1080 · H.264/MP4 · 25 fps · Rec.709</option>' +
+              '</select>' +
+            '</div>' +
+            '<div class="control-group">' +
+              '<label class="control-header" for="ex5-p916">Instagram Reels / TikTok-export (9:16)</label>' +
+              '<select id="ex5-p916" class="input-text" data-select="preset916" data-testid="ex5-p916">' +
+                '<option value="">— Kies preset —</option>' +
+                '<option value="letterbox"' + (state.preset916 === 'letterbox' ? ' selected' : '') + '>1920×1080 horizontaal met zwarte balken</option>' +
+                '<option value="h264-1080x1920-25"' + (state.preset916 === 'h264-1080x1920-25' ? ' selected' : '') + '>1080×1920 · H.264/MP4 · 25 fps · verticaal</option>' +
+              '</select>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+              '<button type="button" class="btn btn-sm ' + (state.archiveRaw ? 'btn-ok' : 'btn-secondary') + '" data-arch="archiveRaw" data-testid="ex5-arch-raw">' + (state.archiveRaw ? '✓ ' : '+ ') + 'Bronmedia</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.archiveProj ? 'btn-ok' : 'btn-secondary') + '" data-arch="archiveProj" data-testid="ex5-arch-proj">' + (state.archiveProj ? '✓ ' : '+ ') + 'Montageproject</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.archiveRights ? 'btn-ok' : 'btn-secondary') + '" data-arch="archiveRights" data-testid="ex5-arch-rights">' + (state.archiveRights ? '✓ ' : '+ ') + 'Licentie &amp; quitclaims</button>' +
+            '</div>' +
+          '</div>';
       }
 
-      html += '<div class="card"><strong>Vaktermen (klik of tik voor uitleg):</strong>' + C.renderGlossary(TERMS, state.term, 'ex5') + '</div>';
+      html += '<div class="studio-split"><div>' + leftCol + '</div><div>' + rightCol + '</div></div>';
       root.innerHTML = html;
 
       C.bindChrome(root, {
@@ -1426,24 +1663,37 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         swapBtn.addEventListener('click', function () {
           state.musicLicensed = true;
           C.playTone('ok');
-          state.fb = { type: 'ok', title: 'Rechtenfout op spoor A2 hersteld!', text: 'De rechtenvrije licentietrack (#SM-2026) staat nu op A2. Regel nu ducking naar -14 LUFS.' };
+          state.fb = { type: 'ok', title: 'Rechtenfout op spoor A2 hersteld!', text: 'De rechtenvrije licentietrack (#SM-2026) staat nu op A2.' };
           render();
         });
       }
 
+      /* Gerichte update zodat slider-focus 100% behouden blijft! */
       root.querySelectorAll('[data-slider]').forEach(function (el) {
         el.addEventListener('input', function () {
           state[el.getAttribute('data-slider')] = parseInt(el.value, 10);
-          render();
+          updateLiveMix();
         });
       });
+
+      var testMixBtn = root.querySelector('[data-action="test-mix"]');
+      if (testMixBtn) {
+        testMixBtn.addEventListener('click', function () {
+          C.playTestMix(state.a1Gain, state.a2Gain);
+          var c = checks();
+          state.fb = c.speechClear && c.lufsOk
+            ? { type: 'ok', title: 'Testmix klinkt in balans (' + c.lufs.toFixed(1) + ' LUFS)', text: 'De gesimuleerde spraakpuls komt duidelijk boven het muziekritme uit.' }
+            : { type: 'warn', title: 'Testmix nog uit balans (' + c.lufs.toFixed(1) + ' LUFS)', text: !c.speechClear ? 'De muziek overstemt de spraak nog; pas ducking toe op A2 (rond -15 dB).' : 'Stel de faders bij naar -14 LUFS (±1 LU).' };
+          render();
+        });
+      }
 
       var safeBtn = root.querySelector('[data-action="fix-safe"]');
       if (safeBtn) {
         safeBtn.addEventListener('click', function () {
           state.titlePos = 'safe';
           C.playTone('ok');
-          state.fb = { type: 'ok', title: 'Titel staat binnen de 9:16 safe zone', text: 'App-knoppen en onderschriften bedekken de titel nu niet meer.' };
+          state.fb = { type: 'ok', title: 'Titel staat binnen de 9:16 safe zone', text: 'App-knoppen en onderschriften bedekken de titel niet meer.' };
           render();
         });
       }
@@ -1477,7 +1727,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           var c = checks();
           var blocks = [];
           if (!c.rightsOk) blocks.push('RECHTENBLOKKADE: vervang eerst de niet-gelicentieerde muziek op spoor A2.');
-          if (!c.speechClear) blocks.push('Dialoog moet minimaal 12 dB boven muziek uitkomen (ducking A2 naar ca. -16 dB en A1 rond 0 dB).');
+          if (!c.speechClear) blocks.push('Dialoog moet ≥ 12 dB boven muziek uitkomen (ducking A2 naar ca. -15 dB en A1 rond 0 dB).');
           if (!c.lufsOk) blocks.push('Master-loudness is ' + c.lufs.toFixed(1) + ' LUFS; fictieve online klanteis is -14 LUFS (±1 LU).');
           if (!c.safeOk) blocks.push('Zet de 9:16-titel in de safe zone én schakel SRT-ondertiteling in.');
           if (!c.exportOk) blocks.push('Selecteer de juiste 16:9 (1920×1080) en 9:16 (1080×1920) H.264 25fps exportpresets.');
