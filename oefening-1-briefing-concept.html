@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 1 — Briefing → debriefing & AV-concept · MBO College Hilversum</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  
+  
   <style>
 /* MBO College Hilversum — AV-productie (KD 23294 · P4 AV-specialist 25717) */
 :root {
@@ -1398,333 +1398,289 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 1: Briefing -> debriefing & AV-concept (P4-K1-W1, P4-K1-W2 · PDF p. 20-21) */
+/* Oefening 1: Van briefing naar AV-concept (P4-K1-W1, P4-K1-W2 · PDF p. 20-21) — H33 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
-    { k: 'debriefing', label: 'Debriefing', desc: 'Samenvatting in eigen woorden van doelgroep, doel, strategie en kaders, waarmee je checkt of opdrachtgever en team hetzelfde beeld hebben.' },
-    { k: 'hook', label: 'Hook (00:00–00:03)', desc: 'De eerste 3 seconden van een video waarin je direct aandacht grijpt zodat kijkers op social media niet wegscrollen.' },
-    { k: 'safezone', label: 'Safe zone', desc: 'Het veilige gebied binnen het beeldkader waar tekst en logo zichtbaar blijven zonder bedekt te worden door app-knoppen.' }
+    { k: 'debriefing', label: 'Debriefing', desc: 'Korte terugkoppeling waarin je vastlegt wat de opdracht vraagt en welke ontbrekende kaders eerst met de opdrachtgever moeten worden verhelderd.' },
+    { k: 'kader', label: 'Beeldkader (9:16 / 16:9)', desc: 'De beeldverhouding die aansluit bij het hoofdplatform: verticaal (9:16) voor Reels/TikTok, breedbeeld (16:9) voor YouTube en websites.' },
+    { k: 'safezone', label: 'Safe zone', desc: 'Het veilige gebied in het kader waarin tekst, ondertitels en knoppen zichtbaar blijven zonder overlap met app-iconen.' }
   ];
 
-  var STORY_OPTIONS = [
-    { id: 'hook-logo', slot: 0, ok: false, label: '8 sec rustig logo-intro met tekstkaart "Welkom bij Spoorpark"', sub: '00:00–00:08 · Trage start', err: 'Jongeren (16–24 jr) scrollen op Reels/TikTok binnen 3 seconden weg bij een statisch logo. Kies een energieke visuele hook.' },
-    { id: 'hook-fast', slot: 0, ok: true, label: 'Snelle beat-hook: energieke publieksreactie + openingsbeeld podium', sub: '00:00–00:03 · Grijpt jongeren direct' },
-    { id: 'mid-story', slot: 1, ok: true, label: 'Festivalbeleving: artiest op podium + korte bezoekersquotes + duurzaamheid', sub: '00:03–00:22 · Verhaal & emotie' },
-    { id: 'mid-board', slot: 1, ok: false, label: '15 sec bestuursinterview over bezoekerscijfers en vergunningen', sub: '00:03–00:22 · Zakelijk/B2B', err: 'Een formeel bestuursinterview sluit niet aan bij de jonge festivaldoelgroep. Laat de sfeer, muziek en jongeren zelf spreken.' },
-    { id: 'cta-none', slot: 2, ok: false, label: 'Langzame aftiteling van 10 seconden met namen van leveranciers', sub: '00:22–00:30 · Geen oproep', err: 'Zonder duidelijke call-to-action (CTA) weet de kijker niet waar en wanneer tickets te koop zijn.' },
-    { id: 'cta-ticket', slot: 2, ok: true, label: 'Ticket-CTA: festivaldatum + duidelijke ticketlink binnen 9:16 safe zone', sub: '00:22–00:30 · Actie & conversie' }
+  /* 4 beelden met vergelijkbare tekstlengte (geen lengte- of kleurweggever) */
+  var VISUALS = [
+    { id: 'img-lab', short: 'Werkplaats-totaal', label: 'Rustig totaalshot werkplaats met monteur', role: 'B1' },
+    { id: 'img-crowd', short: 'Podium & publiek', label: 'Snelle openingsbeat bij podium met publiek', role: 'A1' },
+    { id: 'img-demo', short: 'Machine & afspraak', label: 'Close-up machine-uitleg met afspraaklink', role: 'B2' },
+    { id: 'img-ticket', short: 'Quotes & tickets', label: 'Korte bezoekersquotes met ticket-oproep', role: 'A2' }
   ];
+
+  /* Twee casussen met andere doelgroep, ander platform/kader, andere 2 beelden en andere ontbrekende klantvraag */
+  var CASES = {
+    festival: {
+      id: 'festival',
+      tabLabel: 'Casus A: Spoorpark Festival',
+      client: 'Stichting Spoorpark Festival (Sanne Vermeer)',
+      briefing: '“We willen een korte 30s-aftermovie voor bezoekers van 16–24 jaar om volgend jaar tickets te verkopen. De video verschijnt primair op Instagram Reels en TikTok. Over portretrechten en muzieklicenties staat nog niets op papier.”',
+      hint: 'Let op twee zaken in de briefing: (1) op welk scherm kijkt de kijker vooral, en (2) welke juridische randvoorwaarde ontbreekt nog op papier?',
+      targetFrame: '9:16',
+      targetSlot0: 'img-crowd',
+      targetSlot1: 'img-ticket',
+      targetQuestion: 'q-rights',
+      /* Opties expres van vrijwel gelijke lengte (~62-68 tekens) en zonder vaste volgorde */
+      questions: [
+        { id: 'q-gear', text: 'Welk statiefmerk en welke cameratas verkiest het team op locatie?' },
+        { id: 'q-rights', text: 'Zijn quitclaims voor bezoekers en muzieklicenties vooraf geregeld?' },
+        { id: 'q-known', text: 'Voor welke leeftijdsgroep en welk social kanaal is de promo bedoeld?' }
+      ]
+    },
+    techniek: {
+      id: 'techniek',
+      tabLabel: 'Casus B: TechniekHuis Gooi',
+      client: 'TechniekHuis Gooi (Rik van Dijk)',
+      briefing: '“We zoeken een heldere 60s-bedrijfsvideo voor regionale mkb-opdrachtgevers (35–55 jaar) op YouTube en onze website om een rondleiding aan te vragen. Quitclaims en muzieklicentie zijn al rond; opleverdatum en draaihal ontbreken nog.”',
+      hint: 'Vergelijk het hoofdkanaal en de kijker met de vorige casus. Kijk daarna welk praktisch kader in de laatste zin nog openstaat.',
+      targetFrame: '16:9',
+      targetSlot0: 'img-lab',
+      targetSlot1: 'img-demo',
+      targetQuestion: 'q-plan',
+      questions: [
+        { id: 'q-known2', text: 'Zijn de portretrechten en muzieklicentie voor deze video al rond?' },
+        { id: 'q-edit', text: 'Welke montagesoftware en kleurprofielen gebruikt het AV-montageteam?' },
+        { id: 'q-plan', text: 'Op welke datum gaat de video live en in welke hal draaien we?' }
+      ]
+    }
+  };
 
   C.exercises.ex1 = function mountEx1(root, opts) {
     var state;
-    function resetState() {
+    function initCase(caseId, keepConcept) {
+      var prevFrame = keepConcept && state ? state.frame : '';
+      var prevSlots = keepConcept && state ? state.slots.slice() : [null, null];
+      var prevSolved = state ? Object.assign({}, state.solvedCases) : {};
+      var prevErr = keepConcept && state ? state.errors : 0;
       state = {
-        step: 1,
-        errors: 0,
+        caseId: caseId,
+        errors: prevErr,
         term: null,
-        fb: { type: 'info', title: 'Stap 1 van 3 — Briefing analyseren (P4-K1-W1)', text: 'Bepaal doelgroep, doel, platformstrategie en kies de 2 noodzakelijke verhelderingsvragen. De live conceptmonitor links beweegt direct mee.' },
-        audience: '',
-        goal: '',
-        platform: '',
-        questions: {},
-        selectedSlot: 0,
-        slots: [null, null, null],
-        aspectPreview: '9:16',
-        cameraStyle: '',
-        lightStyle: '',
-        audioStyle: '',
-        done: false
+        showHint: false,
+        frame: prevFrame,
+        activeSlot: 0,
+        slots: prevSlots,
+        question: '',
+        doneCurrent: false,
+        solvedCases: prevSolved,
+        fb: keepConcept
+          ? { type: 'warn', title: 'Nieuwe briefing geladen — toets je huidige concept!', text: 'Platform en doelgroep zijn gewisseld. Controleer of je kader, twee geplaatste beelden en ontbrekende klantvraag nog passen bij deze nieuwe opdracht.' }
+          : { type: 'info', title: 'Opdracht — Van briefing naar AV-concept (P4-K1-W1 & P4-K1-W2)', text: 'Kies een passend beeldkader, plaats zelf 2 beelden op het storyboard (Opening en Kern/Actie) en kies één ontbrekende klantvraag.' }
       };
     }
-    resetState();
+    initCase('festival', false);
 
-    function stepDoneCount() {
-      return state.done ? 3 : state.step - 1;
+    function curCase() { return CASES[state.caseId]; }
+
+    function doneCount() {
+      var n = 0;
+      if (state.frame) n++;
+      if (state.slots[0] && state.slots[1]) n++;
+      if (state.question) n++;
+      return state.doneCurrent ? 3 : Math.min(2, n);
     }
 
-    function renderSceneInsideMonitor(frameX, frameY, frameW, frameH, activeSlot, activeOpt) {
-      var cx = frameX + frameW / 2;
-      var warm = state.lightStyle === 'warm';
-      var accent = warm ? '#F59E0B' : '#38BDF8';
-      var scene = '';
-
-      if (activeOpt && activeOpt.id === 'hook-fast') {
-        /* Podium + lichtbundels + juichend publiek */
-        scene += '<polygon points="' + (frameX + 12) + ',' + (frameY + 18) + ' ' + (cx - 10) + ',' + (frameY + frameH - 36) + ' ' + (cx + 16) + ',' + (frameY + frameH - 36) + '" fill="' + accent + '" opacity="0.22"/>';
-        scene += '<polygon points="' + (frameX + frameW - 12) + ',' + (frameY + 18) + ' ' + (cx - 16) + ',' + (frameY + frameH - 36) + ' ' + (cx + 12) + ',' + (frameY + frameH - 36) + '" fill="#EC4899" opacity="0.18"/>';
-        scene += '<rect x="' + (frameX + 16) + '" y="' + (frameY + frameH - 64) + '" width="' + (frameW - 32) + '" height="18" rx="3" fill="#0F172A" opacity="0.75"/>';
-        scene += '<circle cx="' + (cx - 24) + '" cy="' + (frameY + frameH - 34) + '" r="8" fill="#E2E8F0" opacity="0.85"/>';
-        scene += '<circle cx="' + cx + '" cy="' + (frameY + frameH - 38) + '" r="9" fill="#F8FAFC" opacity="0.92"/>';
-        scene += '<circle cx="' + (cx + 24) + '" cy="' + (frameY + frameH - 34) + '" r="8" fill="#E2E8F0" opacity="0.85"/>';
-      } else if (activeOpt && activeOpt.id === 'mid-story') {
-        /* Bezoekersquote + microfoonicoon */
-        scene += '<circle cx="' + cx + '" cy="' + (frameY + frameH * 0.4) + '" r="18" fill="#F3C9A6"/>';
-        scene += '<path d="M' + (cx - 24) + ' ' + (frameY + frameH * 0.66) + ' Q' + cx + ' ' + (frameY + frameH * 0.50) + ' ' + (cx + 24) + ' ' + (frameY + frameH * 0.66) + ' Z" fill="#1E293B"/>';
-        scene += '<rect x="' + (frameX + 14) + '" y="' + (frameY + frameH * 0.68) + '" width="' + (frameW - 28) + '" height="22" rx="4" fill="#0F172A" opacity="0.88"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + frameH * 0.68 + 14) + '" fill="#FDE047" font-size="8.5" font-weight="700" text-anchor="middle">"Topsfeer &amp; groen!"</text>';
-      } else if (activeOpt && activeOpt.id === 'cta-ticket') {
-        /* Ticket-CTA kaart binnen safe zone */
-        scene += '<rect x="' + (frameX + 14) + '" y="' + (frameY + frameH * 0.32) + '" width="' + (frameW - 28) + '" height="54" rx="6" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + frameH * 0.32 + 20) + '" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">SPOORPARK 2027</text>';
-        scene += '<rect x="' + (cx - 32) + '" y="' + (frameY + frameH * 0.32 + 28) + '" width="64" height="16" rx="4" fill="#2563EB"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + frameH * 0.32 + 39) + '" fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">TICKETS →</text>';
-      } else if (activeOpt && !activeOpt.ok) {
-        scene += '<rect x="' + (frameX + 14) + '" y="' + (frameY + frameH * 0.36) + '" width="' + (frameW - 28) + '" height="42" rx="4" fill="#450A0A" stroke="#FCA5A5"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + frameH * 0.36 + 25) + '" fill="#FECACA" font-size="9" font-weight="700" text-anchor="middle">✕ Mismatch doelgroep</text>';
-      } else {
-        /* Stap 1 live debriefing-status in monitor */
-        var audTxt = state.audience === 'jongeren' ? '✓ 16–24 jr' : (state.audience ? '✕ Doelgroep' : 'Doelgroep: ?');
-        var goalTxt = state.goal === 'tickets' ? '✓ Tickets' : (state.goal ? '✕ Doel' : 'Doel: ?');
-        var platTxt = state.platform === 'multi' ? '✓ 9:16 + 16:9' : (state.platform ? '✕ Platform' : 'Platform: ?');
-        scene += '<rect x="' + (frameX + 14) + '" y="' + (frameY + 42) + '" width="' + (frameW - 28) + '" height="22" rx="4" fill="#0F172A" opacity="0.85"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + 56) + '" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + audTxt + '</text>';
-        scene += '<rect x="' + (frameX + 14) + '" y="' + (frameY + 72) + '" width="' + (frameW - 28) + '" height="22" rx="4" fill="#0F172A" opacity="0.85"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + 86) + '" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + goalTxt + '</text>';
-        scene += '<rect x="' + (frameX + 14) + '" y="' + (frameY + 102) + '" width="' + (frameW - 28) + '" height="22" rx="4" fill="#0F172A" opacity="0.85"/>';
-        scene += '<text x="' + cx + '" y="' + (frameY + 116) + '" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + platTxt + '</text>';
+    function drawMiniShot(id, x, y, w, h) {
+      var cx = x + w / 2;
+      if (!id) {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#0F172A" stroke="#475569" stroke-dasharray="4 3"/>' +
+          '<text x="' + cx + '" y="' + (y + h / 2 + 4) + '" fill="#94A3B8" font-size="9.5" font-weight="700" text-anchor="middle">Leeg beeldslot</text>';
       }
-      return scene;
+      if (id === 'img-crowd') {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#312E81" stroke="#F59E0B" stroke-width="1.5"/>' +
+          '<polygon points="' + (x + 8) + ',' + (y + 4) + ' ' + (cx + 6) + ',' + (y + h - 18) + ' ' + (cx - 12) + ',' + (y + h - 18) + '" fill="#F59E0B" opacity="0.28"/>' +
+          '<polygon points="' + (x + w - 8) + ',' + (y + 4) + ' ' + (cx + 12) + ',' + (y + h - 18) + ' ' + (cx - 6) + ',' + (y + h - 18) + '" fill="#EC4899" opacity="0.24"/>' +
+          '<circle cx="' + (cx - 16) + '" cy="' + (y + h - 14) + '" r="6" fill="#E2E8F0"/><circle cx="' + cx + '" cy="' + (y + h - 16) + '" r="7" fill="#FFFFFF"/><circle cx="' + (cx + 16) + '" cy="' + (y + h - 14) + '" r="6" fill="#E2E8F0"/>';
+      }
+      if (id === 'img-ticket') {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#4C1D95" stroke="#A855F7" stroke-width="1.5"/>' +
+          '<rect x="' + (x + 10) + '" y="' + (y + 12) + '" width="' + (w - 20) + '" height="18" rx="3" fill="#0F172A" opacity="0.88"/>' +
+          '<text x="' + cx + '" y="' + (y + 24) + '" fill="#FDE047" font-size="8" font-weight="700" text-anchor="middle">“Topsfeer!”</text>' +
+          '<rect x="' + (cx - 28) + '" y="' + (y + h - 24) + '" width="56" height="15" rx="3" fill="#2563EB"/>' +
+          '<text x="' + cx + '" y="' + (y + h - 13) + '" fill="#FFFFFF" font-size="7.8" font-weight="700" text-anchor="middle">TICKETS →</text>';
+      }
+      if (id === 'img-lab') {
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>' +
+          '<rect x="' + (x + 8) + '" y="' + (y + h - 22) + '" width="' + (w - 16) + '" height="16" rx="2" fill="#334155"/>' +
+          '<circle cx="' + (cx - 14) + '" cy="' + (y + 24) + '" r="8" fill="#F3C9A6"/>' +
+          '<rect x="' + (cx - 22) + '" y="' + (y + 32) + '" width="16" height="14" rx="3" fill="#0284C7"/>' +
+          '<rect x="' + (cx + 4) + '" y="' + (y + 18) + '" width="26" height="28" rx="3" fill="#475569" stroke="#94A3B8"/>';
+      }
+      /* img-demo */
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#0F172A" stroke="#2DD4BF" stroke-width="1.5"/>' +
+        '<circle cx="' + cx + '" cy="' + (y + 24) + '" r="12" fill="none" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="6 3"/>' +
+        '<rect x="' + (cx - 32) + '" y="' + (y + h - 24) + '" width="64" height="15" rx="3" fill="#0D9488"/>' +
+        '<text x="' + cx + '" y="' + (y + h - 13) + '" fill="#FFFFFF" font-size="7.5" font-weight="700" text-anchor="middle">RONDLEIDING</text>';
     }
 
-    function renderSvgPreview() {
-      var s0 = state.slots[0], s1 = state.slots[1], s2 = state.slots[2];
-      var isVert = state.aspectPreview === '9:16';
-      var frameX = isVert ? 74 : 20;
-      var frameY = isVert ? 12 : 34;
-      var frameW = isVert ? 116 : 224;
-      var frameH = isVert ? 196 : 148;
-      var bgTone = state.lightStyle === 'warm' ? '#7C2D12' : (state.lightStyle === 'tl' ? '#475569' : '#1E293B');
-      var accent = state.lightStyle === 'warm' ? '#F59E0B' : '#38BDF8';
-      var activeSlot = state.selectedSlot;
-      var activeOpt = state.slots[activeSlot] ? STORY_OPTIONS.find(function (o) { return o.id === state.slots[activeSlot]; }) : null;
-      var previewLabel = activeOpt ? (activeOpt.ok ? '✓ Slot ' + (activeSlot + 1) + ' OK' : '✕ Herstel slot ' + (activeSlot + 1)) : 'Debriefing & Concept';
-
-      var waveBars = '';
-      var activeAudio = state.audioStyle === 'upbeat';
-      for (var i = 0; i < 24; i++) {
-        var h = activeAudio ? (10 + ((i * 7) % 16)) : 5;
-        var delay = (i * 0.06).toFixed(2);
-        waveBars += '<rect class="' + (activeAudio ? 'svg-wave-bar' : '') + '" style="animation-delay:' + delay + 's" x="' + (280 + i * 11) + '" y="' + (152 - h / 2) + '" width="6" height="' + h + '" rx="2" fill="' + (activeAudio ? '#16A34A' : '#475569') + '"/>';
-      }
+    function renderSvgBoard() {
+      var fr = state.frame || '?';
+      var is916 = fr === '9:16';
+      var is11 = fr === '1:1';
+      var fx = is916 ? 78 : (is11 ? 52 : 18);
+      var fy = is916 ? 14 : (is11 ? 24 : 42);
+      var fw = is916 ? 108 : (is11 ? 160 : 228);
+      var fh = is916 ? 192 : (is11 ? 160 : 128);
+      var activeId = state.slots[state.activeSlot];
+      var s0Vis = VISUALS.find(function (v) { return v.id === state.slots[0]; });
+      var s1Vis = VISUALS.find(function (v) { return v.id === state.slots[1]; });
 
       return (
         '<div class="svg-frame">' +
-          '<svg viewBox="0 0 564 224" role="img" aria-label="Visuele conceptmonitor en klikbare 3-fasen concept-tijdlijn">' +
+          '<svg viewBox="0 0 564 224" role="img" aria-label="Live beeldkader-preview en 2-beeld concept-tijdlijn">' +
             '<rect width="564" height="224" fill="#0F172A"/>' +
-            /* Linker monitor */
+            /* Linker Live Kader-Monitor */
             '<rect x="10" y="8" width="244" height="208" rx="8" fill="#020617" stroke="#334155"/>' +
-            '<rect x="' + frameX + '" y="' + frameY + '" width="' + frameW + '" height="' + frameH + '" rx="5" fill="' + bgTone + '" stroke="' + accent + '" stroke-width="2"/>' +
-            '<rect x="' + (frameX + 8) + '" y="' + (frameY + 18) + '" width="' + (frameW - 16) + '" height="' + (frameH - 38) + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3" stroke-width="1"/>' +
-            renderSceneInsideMonitor(frameX, frameY, frameW, frameH, activeSlot, activeOpt) +
-            '<text x="' + (frameX + frameW / 2) + '" y="' + (frameY + 13) + '" fill="#E2E8F0" font-size="9" font-weight="700" text-anchor="middle">' + C.esc(state.aspectPreview) + ' · SAFE ZONE</text>' +
-            '<text x="' + (frameX + frameW / 2) + '" y="' + (frameY + frameH - 6) + '" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">' + C.esc(previewLabel) + '</text>' +
+            (state.frame
+              ? '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>' +
+                drawMiniShot(activeId, fx + 6, fy + 22, fw - 12, fh - 46) +
+                '<rect x="' + (fx + 8) + '" y="' + (fy + 22) + '" width="' + (fw - 16) + '" height="' + (fh - 46) + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/>' +
+                (is916 ? '<rect x="' + (fx + fw - 16) + '" y="' + (fy + fh - 74) + '" width="10" height="44" rx="2" fill="#020617" opacity="0.7"/>' : '') +
+                '<text x="' + (fx + fw / 2) + '" y="' + (fy + 15) + '" fill="#E2E8F0" font-size="9" font-weight="700" text-anchor="middle">KADER ' + C.esc(fr) + ' · SAFE ZONE</text>' +
+                '<text x="' + (fx + fw / 2) + '" y="' + (fy + fh - 7) + '" fill="#CBD5E1" font-size="8.5" font-weight="700" text-anchor="middle">Beeld ' + (state.activeSlot + 1) + ' van 2</text>'
+              : '<rect x="34" y="54" width="196" height="112" rx="6" fill="#111827" stroke="#475569" stroke-dasharray="5 4"/>' +
+                '<text x="132" y="106" fill="#CBD5E1" font-size="10.5" font-weight="700" text-anchor="middle">Kies eerst een beeldkader</text>' +
+                '<text x="132" y="124" fill="#94A3B8" font-size="9" text-anchor="middle">(9:16 · 16:9 · 1:1)</text>') +
 
-            /* Rechter Concept-Tijdlijn (klikbaar!) */
+            /* Rechter 2-Beelden Storyboard-Tijdlijn (klikbaar) */
             '<rect x="264" y="8" width="290" height="208" rx="8" fill="#111827" stroke="#334155"/>' +
-            '<text x="276" y="28" fill="#94A3B8" font-size="10" font-weight="700">CONCEPT-TIJDLIJN (KLIK OP SLOT)</text>' +
-            '<line x1="276" y1="44" x2="542" y2="44" stroke="#334155" stroke-width="1"/>' +
-            '<text x="276" y="40" fill="#64748B" font-size="9">00:00</text>' +
-            '<text x="352" y="40" fill="#64748B" font-size="9">00:03</text>' +
-            '<text x="462" y="40" fill="#64748B" font-size="9">00:22</text>' +
-            '<text x="542" y="40" fill="#64748B" font-size="9" text-anchor="end">00:30</text>' +
+            '<text x="276" y="28" fill="#94A3B8" font-size="10" font-weight="700">STORYBOARD-TIJDLIJN (2 BEELDEN)</text>' +
+            '<line x1="276" y1="42" x2="542" y2="42" stroke="#334155"/>' +
+            '<text x="276" y="38" fill="#64748B" font-size="8.5">00:00 Opening</text>' +
+            '<text x="414" y="38" fill="#64748B" font-size="8.5">Kern &amp; Actie</text>' +
 
             '<g class="svg-clickable" data-select-slot="0">' +
-              '<rect x="276" y="54" width="72" height="46" rx="6" fill="' + (s0 ? (s0 === 'hook-fast' ? '#2563EB' : '#991B1B') : '#1E293B') + '" stroke="' + (activeSlot === 0 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              '<text x="312" y="74" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">1. HOOK</text>' +
-              '<text x="312" y="89" fill="#CBD5E1" font-size="8.5" text-anchor="middle">' + (s0 === 'hook-fast' ? '✓ Beat' : (s0 ? '✕ Traag' : 'Kies')) + '</text>' +
+              '<rect x="276" y="48" width="126" height="96" rx="6" fill="#0B1220" stroke="' + (state.activeSlot === 0 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
+              drawMiniShot(state.slots[0], 282, 54, 114, 62) +
+              '<text x="339" y="130" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">1. ' + C.esc(s0Vis ? s0Vis.short : 'Kies beeld 1') + '</text>' +
             '</g>' +
 
             '<g class="svg-clickable" data-select-slot="1">' +
-              '<rect x="354" y="54" width="106" height="46" rx="6" fill="' + (s1 ? (s1 === 'mid-story' ? '#0D9488' : '#991B1B') : '#1E293B') + '" stroke="' + (activeSlot === 1 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              '<text x="407" y="74" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">2. VERHAAL</text>' +
-              '<text x="407" y="89" fill="#CBD5E1" font-size="8.5" text-anchor="middle">' + (s1 === 'mid-story' ? '✓ Sfeer & quote' : (s1 ? '✕ B2B' : 'Kies')) + '</text>' +
+              '<rect x="414" y="48" width="128" height="96" rx="6" fill="#0B1220" stroke="' + (state.activeSlot === 1 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
+              drawMiniShot(state.slots[1], 420, 54, 116, 62) +
+              '<text x="478" y="130" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">2. ' + C.esc(s1Vis ? s1Vis.short : 'Kies beeld 2') + '</text>' +
             '</g>' +
 
-            '<g class="svg-clickable" data-select-slot="2">' +
-              '<rect x="466" y="54" width="76" height="46" rx="6" fill="' + (s2 ? (s2 === 'cta-ticket' ? '#7C3AED' : '#991B1B') : '#1E293B') + '" stroke="' + (activeSlot === 2 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              '<text x="504" y="74" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">3. CTA</text>' +
-              '<text x="504" y="89" fill="#CBD5E1" font-size="8.5" text-anchor="middle">' + (s2 === 'cta-ticket' ? '✓ Tickets' : (s2 ? '✕ Geen CTA' : 'Kies')) + '</text>' +
-            '</g>' +
-
-            '<text x="276" y="124" fill="#94A3B8" font-size="9.5" font-weight="700">GESIMULEERD AUDIORITME</text>' +
-            '<rect x="276" y="132" width="266" height="38" rx="5" fill="#0B1220" stroke="#263244"/>' +
-            waveBars +
-
-            '<text x="276" y="190" fill="#CBD5E1" font-size="9.5">Camera: ' + (state.cameraStyle === 'gimbal' ? '✓ Handheld + gimbal' : (state.cameraStyle ? '✕ Statisch' : 'Nog kiezen')) + '</text>' +
-            '<text x="276" y="206" fill="#CBD5E1" font-size="9.5">Licht: ' + (state.lightStyle === 'warm' ? '✓ Warm tegenlicht' : (state.lightStyle ? '✕ Koel TL' : 'Nog kiezen')) + '</text>' +
+            /* Status onderaan tijdlijn (neutraal, verklapt niets!) */
+            '<rect x="276" y="156" width="266" height="48" rx="6" fill="#0B1220" stroke="#263244"/>' +
+            '<text x="286" y="175" fill="#CBD5E1" font-size="9.5" font-weight="700">Kader: ' + (state.frame ? state.frame : 'nog niet gekozen') + '</text>' +
+            '<text x="286" y="193" fill="#94A3B8" font-size="9">Klantvraag: ' + (state.question ? '1 vraag geselecteerd' : 'nog niet gekozen') + '</text>' +
           '</svg>' +
         '</div>'
       );
     }
 
-    function renderStep1() {
-      var qItems = [
-        { id: 'q-font', label: 'Welk statiefmerk verkiest de opdrachtgever tijdens het draaien?' },
-        { id: 'q-rights', label: 'Zijn portretrechten/quitclaims van bezoekers en artiesten vooraf geregeld?' },
-        { id: 'q-budget', label: 'Wat zijn het budget voor muzieklicenties en de uiterste opleverdatum?' }
-      ];
-      return (
-        '<div class="card">' +
-          '<h3 class="card-title">Stap 1/3 — Briefing → Debriefing</h3>' +
-          '<div class="client-spec">' +
-            '<strong>Fictieve briefing — Stichting Spoorpark Festival (Sanne Vermeer):</strong> ' +
-            '“Maak een energieke 30s-aftermovie voor jongeren (16–24 jr) die tickets voor volgend jaar stimuleert, voor Reels/TikTok (9:16) én YouTube (16:9). Over portretrechten en muziekbudget staat nog niets op papier.”' +
-          '</div>' +
-          '<div class="control-group">' +
-            '<label class="control-header" for="ex1-aud">1. Doelgroep</label>' +
-            '<select id="ex1-aud" class="input-text" data-field="audience">' +
-              '<option value="">— Kies doelgroep —</option>' +
-              '<option value="b2b"' + (state.audience === 'b2b' ? ' selected' : '') + '>Gemeenteraadsleden &amp; subsidie-inspecteurs</option>' +
-              '<option value="jongeren"' + (state.audience === 'jongeren' ? ' selected' : '') + '>Jongeren 16–24 jr (festivalbezoekers)</option>' +
-              '<option value="senioren"' + (state.audience === 'senioren' ? ' selected' : '') + '>65+ dagjesmensen zonder social media</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="control-group">' +
-            '<label class="control-header" for="ex1-goal">2. Hoofddoel</label>' +
-            '<select id="ex1-goal" class="input-text" data-field="goal">' +
-              '<option value="">— Kies hoofddoel —</option>' +
-              '<option value="instructie"' + (state.goal === 'instructie' ? ' selected' : '') + '>Veiligheidsinstructie voor podiumbouwers</option>' +
-              '<option value="tickets"' + (state.goal === 'tickets' ? ' selected' : '') + '>Enthousiasmeren &amp; kaartverkoop stimuleren</option>' +
-              '<option value="archief"' + (state.goal === 'archief' ? ' selected' : '') + '>Intern jaarverslag zonder publiek</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="control-group">' +
-            '<label class="control-header" for="ex1-plat">3. Platformstrategie (fictieve klanteis)</label>' +
-            '<select id="ex1-plat" class="input-text" data-field="platform">' +
-              '<option value="">— Kies strategie —</option>' +
-              '<option value="tv"' + (state.platform === 'tv' ? ' selected' : '') + '>10 min documentaire alleen in 16:9</option>' +
-              '<option value="multi"' + (state.platform === 'multi' ? ' selected' : '') + '>30s multi-platform: 9:16 Reels/TikTok + 16:9 YouTube</option>' +
-              '<option value="radio"' + (state.platform === 'radio' ? ' selected' : '') + '>Alleen audio-spot zonder beeld</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="control-group">' +
-            '<div class="control-header">4. Kies de 2 noodzakelijke verhelderingsvragen</div>' +
-            '<div class="choice-list">' +
-              qItems.map(function (q) {
-                var checked = !!state.questions[q.id];
-                return '<button type="button" class="choice-btn' + (checked ? ' selected' : '') + '" data-toggle-q="' + q.id + '" aria-pressed="' + (checked ? 'true' : 'false') + '">' +
-                  '<span class="choice-marker">' + (checked ? '✓' : '+') + '</span>' +
-                  '<span>' + C.esc(q.label) + '</span>' +
-                '</button>';
-              }).join('') +
-            '</div>' +
-          '</div>' +
-          '<button type="button" class="btn btn-primary" data-action="check-step1" data-testid="ex1-check1">Debriefing controleren →</button>' +
-        '</div>'
-      );
-    }
-
-    function renderStep2() {
-      var slotNames = ['1. Hook (00:00–00:03)', '2. Verhaal (00:03–00:22)', '3. CTA (00:22–00:30)'];
-      var optsForSlot = STORY_OPTIONS.filter(function (o) { return o.slot === state.selectedSlot; });
-      return (
-        '<div class="card">' +
-          '<h3 class="card-title">Stap 2/3 — Concept-tijdlijn opbouwen</h3>' +
-          '<p class="card-sub">Klik op een tijdslot (hier of direct in de SVG-tijdlijn) en kies het sterkste storyboard-blok.</p>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">' +
-            slotNames.map(function (name, idx) {
-              var active = state.selectedSlot === idx;
-              var chosen = state.slots[idx];
-              var ok = chosen && STORY_OPTIONS.find(function (o) { return o.id === chosen; }).ok;
-              return '<button type="button" class="btn btn-sm ' + (active ? 'btn-tech' : (ok ? 'btn-ok' : 'btn-secondary')) + '" data-select-slot="' + idx + '" data-testid="ex1-slot-' + idx + '">' +
-                (ok ? '✓ ' : '') + C.esc(name) +
-              '</button>';
-            }).join('') +
-          '</div>' +
-          '<div class="choice-list">' +
-            optsForSlot.map(function (o) {
-              var isSel = state.slots[state.selectedSlot] === o.id;
-              return '<button type="button" class="choice-btn' + (isSel ? (o.ok ? ' correct' : ' wrong') : '') + '" data-pick-story="' + o.id + '" data-testid="ex1-story-' + o.id + '">' +
-                '<span class="choice-marker">' + (isSel ? (o.ok ? '✓' : '✕') : '→') + '</span>' +
-                '<span><strong>' + C.esc(o.label) + '</strong><br><small style="color:#5A6676">' + C.esc(o.sub) + '</small></span>' +
-              '</button>';
-            }).join('') +
-          '</div>' +
-          '<div style="margin-top:12px;">' +
-            '<button type="button" class="btn btn-primary" data-action="check-step2" data-testid="ex1-check2">Naar Look &amp; Feel, Camera &amp; Audio →</button>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-
-    function renderStep3() {
-      return (
-        '<div class="card">' +
-          '<h3 class="card-title">Stap 3/3 — Look &amp; feel, licht, camera en audio</h3>' +
-          '<p class="card-sub">Stem de vaktechnische keuzes af op het concept. De monitor en het gesimuleerde audioritme links veranderen direct mee.</p>' +
-          '<div class="control-group">' +
-            '<label class="control-header" for="ex1-cam">Cameravoering</label>' +
-            '<select id="ex1-cam" class="input-text" data-field="cameraStyle">' +
-              '<option value="">— Kies cameravoering —</option>' +
-              '<option value="static"' + (state.cameraStyle === 'static' ? ' selected' : '') + '>1 vast totaalstatief op 40 meter afstand</option>' +
-              '<option value="gimbal"' + (state.cameraStyle === 'gimbal' ? ' selected' : '') + '>Dynamisch: handheld + gimbal tussen publiek</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="control-group">' +
-            '<label class="control-header" for="ex1-light">Licht &amp; uitstraling</label>' +
-            '<select id="ex1-light" class="input-text" data-field="lightStyle">' +
-              '<option value="">— Kies lichtstijl —</option>' +
-              '<option value="tl"' + (state.lightStyle === 'tl' ? ' selected' : '') + '>Koud wit TL-kantoorlicht zonder contrast</option>' +
-              '<option value="warm"' + (state.lightStyle === 'warm' ? ' selected' : '') + '>Warm festival-tegenlicht + podiumkleuren</option>' +
-            '</select>' +
-          '</div>' +
-          '<div class="control-group">' +
-            '<label class="control-header" for="ex1-audstyle">Audio-opzet (gesimuleerd)</label>' +
-            '<select id="ex1-audstyle" class="input-text" data-field="audioStyle">' +
-              '<option value="">— Kies audio-opzet —</option>' +
-              '<option value="silent"' + (state.audioStyle === 'silent' ? ' selected' : '') + '>Volledig stil met alleen tekstkaarten</option>' +
-              '<option value="upbeat"' + (state.audioStyle === 'upbeat' ? ' selected' : '') + '>Ritmische rechtenvrije beat + korte festivalquotes</option>' +
-            '</select>' +
-          '</div>' +
-          '<button type="button" class="btn btn-primary" data-action="check-step3" data-testid="ex1-check3">AV-concept afronden ✓</button>' +
-        '</div>'
-      );
-    }
-
     function render() {
+      var cc = curCase();
       var html = C.renderChrome({
         code: 'P4-K1-W1 · P4-K1-W2',
         pdfPage: 'p. 20–21',
         title: 'Oefening 1 — Briefing → debriefing & AV-concept',
-        done: stepDoneCount(),
+        done: doneCount(),
         total: 3,
         errors: state.errors,
         onBack: opts.onBack
       });
 
+      /* Casusschakelaar voor directe hertest op andere doelgroep & ander platform */
+      html +=
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Kies casus">' +
+            '<button type="button" class="btn btn-sm ' + (state.caseId === 'festival' ? 'btn-tech' : 'btn-secondary') + '" data-switch-case="festival" data-testid="ex1-case-festival">' +
+              (state.solvedCases.festival ? '✓ ' : '') + C.esc(CASES.festival.tabLabel) +
+            '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.caseId === 'techniek' ? 'btn-tech' : 'btn-secondary') + '" data-switch-case="techniek" data-testid="ex1-case-techniek">' +
+              (state.solvedCases.techniek ? '✓ ' : '') + C.esc(CASES.techniek.tabLabel) +
+            '</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex1-hint-btn">' +
+            (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
+          '</button>' +
+        '</div>';
+
+      if (state.showHint) {
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex1-hint-panel"><strong>Hint:</strong> ' + C.esc(cc.hint) + '</div>';
+      }
+
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
-          renderSvgPreview() +
-          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">' +
-            '<span class="pill">Fictieve casus: Stichting Spoorpark Festival</span>' +
-            '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-aspect">Kader: ' + C.esc(state.aspectPreview) + ' wisselen</button>' +
-          '</div>' +
-          '<div class="card" style="margin-top:12px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex1') + '</div>' +
+          '<div class="client-spec" style="margin-bottom:10px;"><strong>Fictieve briefing — ' + C.esc(cc.client) + ':</strong><br>' + C.esc(cc.briefing) + '</div>' +
+          renderSvgBoard() +
+          '<div class="card" style="margin-top:10px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex1') + '</div>' +
         '</div>';
 
       var rightCol;
-      if (state.done) {
+      if (state.doneCurrent) {
+        var otherId = state.caseId === 'festival' ? 'techniek' : 'festival';
+        var otherLabel = CASES[otherId].tabLabel;
         rightCol =
-          '<div class="card">' +
-            '<h3 class="card-title">✓ AV-concept en debriefing goedgekeurd!</h3>' +
-            '<p>Je hebt de briefing van <em>Stichting Spoorpark Festival</em> vertaald naar een heldere debriefing, ontbrekende rechten-/budgetvragen uitgevraagd en een passend 30s multi-platform AV-concept op de tijdlijn gezet.</p>' +
-            '<p><strong>Resultaat:</strong> 3/3 stappen voltooid · Fouten: ' + state.errors + '</p>' +
+          '<div class="card" data-testid="ex1-complete">' +
+            '<h3 class="card-title">✓ AV-concept en klantvraag kloppen bij ' + C.esc(cc.tabLabel) + '!</h3>' +
+            '<p>Je gekozen kader (<strong>' + C.esc(state.frame) + '</strong>), je twee geplaatste beelden en je verhelderingsvraag sluiten direct aan op de briefing van <em>' + C.esc(cc.client) + '</em>.</p>' +
+            '<p><strong>Fouten:</strong> ' + state.errors + '</p>' +
             '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="reset-ex">Nogmaals oefenen</button>' +
+              '<button type="button" class="btn btn-primary" data-test-other="' + otherId + '" data-testid="ex1-test-other">Wissel naar ' + C.esc(otherLabel) + ' (toets je concept) →</button>' +
+              '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
-      } else if (state.step === 1) {
-        rightCol = renderStep1();
-      } else if (state.step === 2) {
-        rightCol = renderStep2();
       } else {
-        rightCol = renderStep3();
+        rightCol =
+          '<div class="card">' +
+            '<h3 class="card-title">1. Kies passend beeldkader</h3>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              ['9:16', '16:9', '1:1'].map(function (f) {
+                var sel = state.frame === f;
+                return '<button type="button" class="btn btn-sm ' + (sel ? 'btn-tech' : 'btn-secondary') + '" data-set-frame="' + f + '" data-testid="ex1-frame-' + f.replace(':', '-') + '" aria-pressed="' + (sel ? 'true' : 'false') + '">Kader ' + f + '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h3 class="card-title">2. Plaats 2 beelden in het storyboard-kader</h3>' +
+            '<p class="card-sub">Selecteer eerst Beeld 1 of Beeld 2 (hier of direct in het SVG) en klik daarna een beeld uit de bak.</p>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
+              '<button type="button" class="btn btn-sm ' + (state.activeSlot === 0 ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="0" data-testid="ex1-slot-0">Beeld 1: Opening' + (state.slots[0] ? ' (gevuld)' : '') + '</button>' +
+              '<button type="button" class="btn btn-sm ' + (state.activeSlot === 1 ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="1" data-testid="ex1-slot-1">Beeld 2: Kern &amp; Actie' + (state.slots[1] ? ' (gevuld)' : '') + '</button>' +
+            '</div>' +
+            '<div class="choice-list">' +
+              VISUALS.map(function (v, idx) {
+                var inCur = state.slots[state.activeSlot] === v.id;
+                var inOther = state.slots[1 - state.activeSlot] === v.id;
+                return '<button type="button" class="choice-btn' + (inCur ? ' selected' : '') + '" data-place-img="' + v.id + '" data-testid="ex1-img-' + v.id + '" aria-pressed="' + (inCur ? 'true' : 'false') + '">' +
+                  '<span class="choice-marker">' + (inCur ? 'B' + (state.activeSlot + 1) : (inOther ? 'B' + (2 - state.activeSlot) : String.fromCharCode(65 + idx))) + '</span>' +
+                  '<span>' + C.esc(v.label) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card">' +
+            '<h3 class="card-title">3. Kies één ontbrekende klantvraag</h3>' +
+            '<div class="choice-list">' +
+              cc.questions.map(function (q, qi) {
+                var sel = state.question === q.id;
+                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-q="' + q.id + '" data-testid="ex1-q-' + q.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+                  '<span class="choice-marker">' + String.fromCharCode(65 + qi) + '</span>' +
+                  '<span>' + C.esc(q.text) + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+            '<div style="margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-action="check-concept" data-testid="ex1-check">Concept &amp; klantvraag controleren ✓</button>' +
+            '</div>' +
+          '</div>';
       }
 
       html += '<div class="studio-split"><div>' + leftCol + '</div><div>' + rightCol + '</div></div>';
@@ -1732,7 +1688,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { resetState(); render(); },
+        onReset: function () { initCase(state.caseId, false); render(); },
         onBack: opts.onBack
       });
 
@@ -1745,114 +1701,104 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      root.querySelectorAll('[data-field]').forEach(function (el) {
-        el.addEventListener('change', function () {
-          state[el.getAttribute('data-field')] = el.value;
+      var hintBtn = root.querySelector('[data-action="toggle-hint"]');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
           C.playTone('click');
-          render();
-        });
-      });
-
-      root.querySelectorAll('[data-toggle-q]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-toggle-q');
-          state.questions[id] = !state.questions[id];
-          C.playTone('click');
-          render();
-        });
-      });
-
-      var b1 = root.querySelector('[data-action="check-step1"]');
-      if (b1) {
-        b1.addEventListener('click', function () {
-          var probs = [];
-          if (state.audience !== 'jongeren') probs.push('Kies de doelgroep uit de briefing (jongeren 16–24 jr).');
-          if (state.goal !== 'tickets') probs.push('Het hoofddoel is enthousiasmeren en kaartverkoop stimuleren.');
-          if (state.platform !== 'multi') probs.push('De opdracht vraagt om 9:16 Reels/TikTok én 16:9 YouTube (30s).');
-          if (!state.questions['q-rights'] || !state.questions['q-budget'] || state.questions['q-font']) {
-            probs.push('Selecteer precies de 2 relevante verhelderingsvragen (portretrechten en muziekbudget/deadline; statiefmerk is eigen vakkeuze).');
-          }
-          if (probs.length) {
-            state.errors++;
-            C.playTone('err');
-            state.fb = { type: 'err', title: 'Debriefing nog niet volledig — herstel vereist', text: probs.join(' ') };
-          } else {
-            C.playTone('ok');
-            state.step = 2;
-            state.fb = { type: 'ok', title: 'Stap 1 geslaagd! Door naar de concept-tijdlijn', text: 'Vul nu alle 3 tijdslots (Hook, Verhaal en CTA) op de concept-tijdlijn.' };
-          }
           render();
         });
       }
+
+      root.querySelectorAll('[data-switch-case]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cid = btn.getAttribute('data-switch-case');
+          if (cid !== state.caseId) {
+            C.playTone('click');
+            initCase(cid, false);
+            render();
+          }
+        });
+      });
+
+      /* Belangrijk voor hertest: wissel naar andere casus MET behoud van oud kader & beelden om direct te ervaren of het oude concept nog past! */
+      root.querySelectorAll('[data-test-other]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cid = btn.getAttribute('data-test-other');
+          C.playTone('click');
+          initCase(cid, true);
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-frame]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.frame = btn.getAttribute('data-set-frame');
+          C.playTone('click');
+          render();
+        });
+      });
 
       root.querySelectorAll('[data-select-slot]').forEach(function (el) {
         el.addEventListener('click', function () {
-          state.selectedSlot = parseInt(el.getAttribute('data-select-slot'), 10);
+          state.activeSlot = parseInt(el.getAttribute('data-select-slot'), 10);
           C.playTone('click');
           render();
         });
       });
 
-      var aspectBtn = root.querySelector('[data-action="toggle-aspect"]');
-      if (aspectBtn) {
-        aspectBtn.addEventListener('click', function () {
-          state.aspectPreview = state.aspectPreview === '9:16' ? '16:9' : '9:16';
-          C.playTone('click');
-          render();
-        });
-      }
-
-      root.querySelectorAll('[data-pick-story]').forEach(function (btn) {
+      root.querySelectorAll('[data-place-img]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-pick-story');
-          var opt = STORY_OPTIONS.find(function (o) { return o.id === id; });
-          state.slots[opt.slot] = id;
-          if (!opt.ok) {
-            state.errors++;
-            C.playTone('err');
-            state.fb = { type: 'err', title: 'Mismatch met doelgroep of strategie', text: opt.err + ' Kies het passende alternatief.' };
-          } else {
-            C.playTone('ok');
-            state.fb = { type: 'ok', title: 'Tijdslot ' + (opt.slot + 1) + ' staat sterk op de tijdlijn', text: 'Dit blok sluit direct aan bij doelgroep en platform.' };
-            if (opt.slot < 2 && !state.slots[opt.slot + 1]) state.selectedSlot = opt.slot + 1;
-          }
+          var id = btn.getAttribute('data-place-img');
+          var other = 1 - state.activeSlot;
+          if (state.slots[other] === id) state.slots[other] = null;
+          state.slots[state.activeSlot] = id;
+          if (state.activeSlot === 0 && !state.slots[1]) state.activeSlot = 1;
+          C.playTone('click');
           render();
         });
       });
 
-      var b2 = root.querySelector('[data-action="check-step2"]');
-      if (b2) {
-        b2.addEventListener('click', function () {
-          var allOk = state.slots[0] === 'hook-fast' && state.slots[1] === 'mid-story' && state.slots[2] === 'cta-ticket';
-          if (!allOk) {
-            state.errors++;
-            C.playTone('err');
-            state.fb = { type: 'err', title: 'Concept-tijdlijn nog niet compleet', text: 'Vul alle 3 tijdslots (Hook, Verhaal en CTA) met een passende keuze.' };
-          } else {
-            C.playTone('ok');
-            state.step = 3;
-            state.fb = { type: 'ok', title: 'Concept-tijdlijn staat! Nu Look & Feel afstemmen', text: 'Kies passende cameravoering, lichtstijl en gesimuleerde audio-opzet.' };
-          }
+      root.querySelectorAll('[data-pick-q]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.question = btn.getAttribute('data-pick-q');
+          C.playTone('click');
           render();
         });
-      }
+      });
 
-      var b3 = root.querySelector('[data-action="check-step3"]');
-      if (b3) {
-        b3.addEventListener('click', function () {
-          var probs = [];
-          if (state.cameraStyle !== 'gimbal') probs.push('Kies dynamische handheld/gimbal-cameravoering i.p.v. een statisch totaalstatief.');
-          if (state.lightStyle !== 'warm') probs.push('Kies warm festival-tegenlicht + podiumkleuren i.p.v. koud TL-licht.');
-          if (state.audioStyle !== 'upbeat') probs.push('Kies ritmische rechtenvrije beat + korte festivalquotes.');
-          if (probs.length) {
+      var chkBtn = root.querySelector('[data-action="check-concept"]');
+      if (chkBtn) {
+        chkBtn.addEventListener('click', function () {
+          var c = curCase();
+          var issues = [];
+          /* Nooit het juiste antwoord, doelgroep of doel voorzeggen in de foutfeedback! */
+          if (!state.frame) {
+            issues.push('Kies eerst een beeldkader voor het hoofdplatform uit de briefing.');
+          } else if (state.frame !== c.targetFrame) {
+            issues.push('Het gekozen kader (' + state.frame + ') benut het hoofdkanaal uit deze briefing niet goed: kijkers zien zwarte randen of afgesneden beeld.');
+          }
+          if (!state.slots[0] || !state.slots[1]) {
+            issues.push('Plaats op zowel Beeld 1 (Opening) als Beeld 2 (Kern & Actie) een passend beeld.');
+          } else if (state.slots[0] !== c.targetSlot0 || state.slots[1] !== c.targetSlot1) {
+            issues.push('Eén of beide beelden in je storyboard sluiten qua opbouw of toon niet aan bij deze briefing. Vergelijk beide slots met de opdracht.');
+          }
+          if (!state.question) {
+            issues.push('Selecteer één ontbrekende klantvraag.');
+          } else if (state.question !== c.targetQuestion) {
+            issues.push('De gekozen klantvraag vult geen ontbrekende randvoorwaarde aan: dit punt staat al in de briefing of is een eigen vakkeuze.');
+          }
+
+          if (issues.length) {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Conceptkeuzes sluiten nog niet aan', text: probs.join(' ') };
+            state.fb = { type: 'err', title: 'Concept past nog niet bij deze briefing — herstel en controleer opnieuw', text: issues.join(' ') };
           } else {
-            state.done = true;
+            state.doneCurrent = true;
+            state.solvedCases[state.caseId] = true;
             C.playTone('win');
             C.markCompleted('ex1', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 1 voltooid!', text: 'Debriefing en AV-concept zijn volledig consistent en klaar voor preproductie.' };
+            state.fb = { type: 'ok', title: 'Oefening 1 geslaagd voor ' + c.tabLabel + '!', text: 'Kader, twee geplaatste beelden en ontbrekende klantvraag zijn in lijn met de briefing. Test nu eventueel de andere casus.' };
           }
           render();
         });
