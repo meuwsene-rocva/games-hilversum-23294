@@ -4,9 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 1 — Briefing → debriefing & AV-concept · MBO College Hilversum</title>
-  
-  
-  
   <style>
 /* MBO College Hilversum — AV-productie (KD 23294 · P4 AV-specialist 25717) */
 :root {
@@ -60,7 +57,7 @@ html, body {
   padding: 0;
   background: var(--brand-bg);
   color: var(--brand-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -1398,38 +1395,63 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 1: Van briefing naar AV-concept (P4-K1-W1, P4-K1-W2 · PDF p. 20-21) — H33 */
+/* Oefening 1: Van briefing naar AV-concept & storyboard (P4-K1-W1, P4-K1-W2 · PDF p. 20-21) — H87 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
+    { k: 'storyboard', label: 'Storyboard & kadrering', desc: 'Visuele shotvolgorde waarin je per beeld het kader (9:16 / 16:9), de kadrering (WS/MS/CU) en de tijdsduur vooraf vastlegt.' },
     { k: 'debriefing', label: 'Debriefing', desc: 'Korte terugkoppeling waarin je vastlegt wat de opdracht vraagt en welke ontbrekende kaders eerst met de opdrachtgever moeten worden verhelderd.' },
-    { k: 'kader', label: 'Beeldkader (9:16 / 16:9)', desc: 'De beeldverhouding die aansluit bij het hoofdplatform: verticaal (9:16) voor Reels/TikTok, breedbeeld (16:9) voor YouTube en websites.' },
-    { k: 'safezone', label: 'Safe zone', desc: 'Het veilige gebied in het kader waarin tekst, ondertitels en knoppen zichtbaar blijven zonder overlap met app-iconen.' }
+    { k: 'safezone', label: 'Safe zone', desc: 'Het veilige gebied in het kader waarin tekst, ondertitels en knoppen zichtbaar blijven zonder overlap met app-iconen of spelers.' }
   ];
 
-  /* 4 beelden met vergelijkbare tekstlengte (geen lengte- of kleurweggever) */
+  /* 6 gedetailleerde opnamebeelden met zichtbare kadrering (WS / MS / CU) */
   var VISUALS = [
-    { id: 'img-lab', short: 'Werkplaats-totaal', label: 'Rustig totaalshot werkplaats met monteur', role: 'B1' },
-    { id: 'img-crowd', short: 'Podium & publiek', label: 'Snelle openingsbeat bij podium met publiek', role: 'A1' },
-    { id: 'img-demo', short: 'Machine & afspraak', label: 'Close-up machine-uitleg met afspraaklink', role: 'B2' },
-    { id: 'img-ticket', short: 'Quotes & tickets', label: 'Korte bezoekersquotes met ticket-oproep', role: 'A2' }
+    { id: 'img-crowd', short: 'Podium & publiek', scale: 'WS · Totaal', label: 'Totaalshot podium met lichtstralen en publiek' },
+    { id: 'img-backstage', short: 'Artiest & sfeer', scale: 'MS · Medium', label: 'Mediumshot artiest opkomend richting publiek' },
+    { id: 'img-ticket', short: 'Hook & tickets', scale: 'CU · Close-up', label: 'Close-up bezoekersquote met ticket-oproep' },
+    { id: 'img-lab', short: 'Werkplaats-totaal', scale: 'WS · Totaal', label: 'Rustig totaalshot werkplaats met monteur' },
+    { id: 'img-cnc', short: 'CNC-precisie', scale: 'CU · Close-up', label: 'Close-up freesspil en meetklok op metaal' },
+    { id: 'img-demo', short: 'Klant & afspraak', scale: 'MS · Medium', label: 'Mediumshot uitleg met rondleidingslink' }
   ];
 
-  /* Twee casussen met andere doelgroep, ander platform/kader, andere 2 beelden en andere ontbrekende klantvraag */
+  /* Twee casussen met elk twee duren: een gewijzigde duur raakt zichtbaar zowel de volgorde als de opnamekeuze! */
   var CASES = {
     festival: {
       id: 'festival',
       tabLabel: 'Casus A: Spoorpark Festival',
       client: 'Stichting Spoorpark Festival (Sanne Vermeer)',
-      briefing: '“We willen een korte 30s-aftermovie voor bezoekers van 16–24 jaar om volgend jaar tickets te verkopen. De video verschijnt primair op Instagram Reels en TikTok. Over portretrechten en muzieklicenties staat nog niets op papier.”',
-      hint: 'Let op twee zaken in de briefing: (1) op welk scherm kijkt de kijker vooral, en (2) welke juridische randvoorwaarde ontbreekt nog op papier?',
+      visualPool: ['img-crowd', 'img-backstage', 'img-ticket', 'img-lab'],
       targetFrame: '9:16',
-      targetSlot0: 'img-crowd',
-      targetSlot1: 'img-ticket',
       targetQuestion: 'q-rights',
-      /* Opties expres van vrijwel gelijke lengte (~62-68 tekens) en zonder vaste volgorde */
+      durations: {
+        long: {
+          id: 'long',
+          badge: '30s Aftermovie (3 shots)',
+          shortBadge: '30s',
+          briefing: '“We willen een 30s-aftermovie voor bezoekers van 16–24 jaar om volgend jaar tickets te verkopen. De video verschijnt primair op Instagram Reels en TikTok. Bouw de sfeer rustig op (opening → artiestbeleving → ticket-oproep). Over portretrechten en muzieklicenties staat nog niets op papier.”',
+          hint: 'Kijk welk scherm de kijker gebruikt, bouw in 30s op van totaal (sfeer) via medium (beleving) naar close-up (actie), en check wat juridisch nog ontbreekt.',
+          slotCount: 3,
+          timecodes: ['00:00–00:10', '00:10–00:22', '00:22–00:30'],
+          rulerMarks: ['00:00', '00:10', '00:20', '00:30'],
+          slotLabels: ['1. Opening', '2. Opbouw', '3. Actie/CTA'],
+          targetOrder: ['img-crowd', 'img-backstage', 'img-ticket']
+        },
+        short: {
+          id: 'short',
+          badge: '10s Bumper (2 shots)',
+          shortBadge: '10s',
+          briefing: '“DUURWIJZIGING: de klant kort de Reels-video in naar een 10s-bumper! Kijkers scrollen binnen 2 seconden weg. Open direct met de quote/ticket-hook, sluit af met een krachtige podium-knaller en schrap de rustige opbouw. Portretrechten en muzieklicenties staan nog steeds niet op papier.”',
+          hint: 'Bij 10 seconden vervalt het opbouwshot en draait de volgorde om: begin direct met de directe quote/actie-hook en eindig met de energieke totaalshot.',
+          slotCount: 2,
+          timecodes: ['00:00–00:04', '00:04–00:10'],
+          rulerMarks: ['00:00', '00:04', '00:07', '00:10'],
+          slotLabels: ['1. Directe hook', '2. Eindknaller'],
+          targetOrder: ['img-ticket', 'img-crowd']
+        }
+      },
+      /* Opties van vergelijkbare lengte; langste is niet juist */
       questions: [
         { id: 'q-gear', text: 'Welk statiefmerk en welke cameratas verkiest het team op locatie?' },
         { id: 'q-rights', text: 'Zijn quitclaims voor bezoekers en muzieklicenties vooraf geregeld?' },
@@ -1440,12 +1462,35 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       id: 'techniek',
       tabLabel: 'Casus B: TechniekHuis Gooi',
       client: 'TechniekHuis Gooi (Rik van Dijk)',
-      briefing: '“We zoeken een heldere 60s-bedrijfsvideo voor regionale mkb-opdrachtgevers (35–55 jaar) op YouTube en onze website om een rondleiding aan te vragen. Quitclaims en muzieklicentie zijn al rond; opleverdatum en draaihal ontbreken nog.”',
-      hint: 'Vergelijk het hoofdkanaal en de kijker met de vorige casus. Kijk daarna welk praktisch kader in de laatste zin nog openstaat.',
+      visualPool: ['img-lab', 'img-cnc', 'img-demo', 'img-crowd'],
       targetFrame: '16:9',
-      targetSlot0: 'img-lab',
-      targetSlot1: 'img-demo',
       targetQuestion: 'q-plan',
+      durations: {
+        long: {
+          id: 'long',
+          badge: '60s Bedrijfsvideo (3 shots)',
+          shortBadge: '60s',
+          briefing: '“We zoeken een 60s-bedrijfsvideo voor regionale mkb-opdrachtgevers (35–55 jaar) op YouTube en onze website om een rondleiding aan te vragen. Start rustig met overzicht van de werkplaats, toon daarna precisiewerk van dichtbij en sluit af met uitleg + afspraaklink. Rechten zijn rond; opleverdatum en draaihal ontbreken nog.”',
+          hint: 'Kies het breedbeeldkader voor YouTube/website, bouw op van werkplaats-totaal naar CNC-detail en afspraak-CTA, en check het ontbrekende planningskader.',
+          slotCount: 3,
+          timecodes: ['00:00–00:18', '00:18–00:44', '00:44–01:00'],
+          rulerMarks: ['00:00', '00:20', '00:40', '01:00'],
+          slotLabels: ['1. Overzicht', '2. Vakwerk', '3. Afspraak'],
+          targetOrder: ['img-lab', 'img-cnc', 'img-demo']
+        },
+        short: {
+          id: 'short',
+          badge: '15s Teaser (2 shots)',
+          shortBadge: '15s',
+          briefing: '“DUURWIJZIGING: de opdrachtgever wil nu een snelle 15s-website/LinkedIn-teaser (16:9)! Geen tijd voor een lange werkplaats-intro: pak direct aandacht met de close-up precisiefrees en schakel meteen door naar uitleg met rondleidingslink. Opleverdatum en draaihal staan nog open.”',
+          hint: 'Door de kortere duur valt het brede overzichtsshot af: begin direct met de opvallende close-up van het vakwerk en eindig met de afspraaklink.',
+          slotCount: 2,
+          timecodes: ['00:00–00:06', '00:06–00:15'],
+          rulerMarks: ['00:00', '00:05', '00:10', '00:15'],
+          slotLabels: ['1. Aandachtstrekker', '2. Afspraak'],
+          targetOrder: ['img-cnc', 'img-demo']
+        }
+      },
       questions: [
         { id: 'q-known2', text: 'Zijn de portretrechten en muzieklicentie voor deze video al rond?' },
         { id: 'q-edit', text: 'Welke montagesoftware en kleurprofielen gebruikt het AV-montageteam?' },
@@ -1456,124 +1501,214 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
   C.exercises.ex1 = function mountEx1(root, opts) {
     var state;
-    function initCase(caseId, keepConcept) {
+    var playTimer = null;
+
+    function stopPreview() {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      if (state) state.playing = false;
+    }
+
+    function initState(caseId, durId, keepConcept) {
+      stopPreview();
       var prevFrame = keepConcept && state ? state.frame : '';
-      var prevSlots = keepConcept && state ? state.slots.slice() : [null, null];
-      var prevSolved = state ? Object.assign({}, state.solvedCases) : {};
+      var prevSlots = keepConcept && state ? state.slots.slice() : [null, null, null];
+      var prevQuestion = keepConcept && state ? state.question : '';
+      var prevSolved = state ? Object.assign({}, state.solvedMap) : {};
       var prevErr = keepConcept && state ? state.errors : 0;
+      var sameCase = keepConcept && state && state.caseId === caseId;
+
       state = {
         caseId: caseId,
+        durId: durId || 'long',
         errors: prevErr,
         term: null,
         showHint: false,
+        playing: false,
         frame: prevFrame,
         activeSlot: 0,
         slots: prevSlots,
-        question: '',
+        question: sameCase ? prevQuestion : '',
         doneCurrent: false,
-        solvedCases: prevSolved,
+        solvedMap: prevSolved,
         fb: keepConcept
-          ? { type: 'warn', title: 'Nieuwe briefing geladen — toets je huidige concept!', text: 'Platform en doelgroep zijn gewisseld. Controleer of je kader, twee geplaatste beelden en ontbrekende klantvraag nog passen bij deze nieuwe opdracht.' }
-          : { type: 'info', title: 'Opdracht — Van briefing naar AV-concept (P4-K1-W1 & P4-K1-W2)', text: 'Kies een passend beeldkader, plaats zelf 2 beelden op het storyboard (Opening en Kern/Actie) en kies één ontbrekende klantvraag.' }
+          ? (sameCase
+              ? { type: 'warn', title: 'Duur gewijzigd — herzie je volgorde en opnamekeuze!', text: 'De klant heeft de speelduur aangepast. Controleer direct in je storyboard of het aantal shots, de volgorde en de gekozen opnames nog passen.' }
+              : { type: 'warn', title: 'Nieuwe briefing geladen — toets je huidige concept!', text: 'Platform en doelgroep zijn gewisseld. Controleer of je kader, storyboard-shots en ontbrekende klantvraag nog passen bij deze opdracht.' })
+          : { type: 'info', title: 'Opdracht — Van briefing naar AV-concept & storyboard (P4-K1-W1 & P4-K1-W2)', text: 'Kies het passende beeldkader, plaats je opnames in de juiste storyboard-volgorde (inclusief kadrering) en kies één ontbrekende klantvraag.' }
       };
     }
-    initCase('festival', false);
+    initState('festival', 'long', false);
 
     function curCase() { return CASES[state.caseId]; }
+    function curDur() { return curCase().durations[state.durId]; }
+    function visById(id) { return VISUALS.find(function (v) { return v.id === id; }) || null; }
 
     function doneCount() {
+      var d = curDur();
+      var filled = 0;
+      for (var i = 0; i < d.slotCount; i++) if (state.slots[i]) filled++;
       var n = 0;
       if (state.frame) n++;
-      if (state.slots[0] && state.slots[1]) n++;
+      if (filled === d.slotCount) n++;
       if (state.question) n++;
       return state.doneCurrent ? 3 : Math.min(2, n);
     }
 
-    function drawMiniShot(id, x, y, w, h) {
+    /* Handgetekende AV-scènes met herkenbare kadrering (WS / MS / CU) */
+    function drawSceneArt(id, x, y, w, h) {
       var cx = x + w / 2;
+      var cy = y + h / 2;
       if (!id) {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#0F172A" stroke="#475569" stroke-dasharray="4 3"/>' +
-          '<text x="' + cx + '" y="' + (y + h / 2 + 4) + '" fill="#94A3B8" font-size="9.5" font-weight="700" text-anchor="middle">Leeg beeldslot</text>';
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#0B1220" stroke="#475569" stroke-dasharray="4 3"/>' +
+          '<text x="' + cx + '" y="' + (cy + 3) + '" fill="#64748B" font-size="8.5" font-weight="700" text-anchor="middle">Leeg shot</text>';
       }
       if (id === 'img-crowd') {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#312E81" stroke="#F59E0B" stroke-width="1.5"/>' +
-          '<polygon points="' + (x + 8) + ',' + (y + 4) + ' ' + (cx + 6) + ',' + (y + h - 18) + ' ' + (cx - 12) + ',' + (y + h - 18) + '" fill="#F59E0B" opacity="0.28"/>' +
-          '<polygon points="' + (x + w - 8) + ',' + (y + 4) + ' ' + (cx + 12) + ',' + (y + h - 18) + ' ' + (cx - 6) + ',' + (y + h - 18) + '" fill="#EC4899" opacity="0.24"/>' +
-          '<circle cx="' + (cx - 16) + '" cy="' + (y + h - 14) + '" r="6" fill="#E2E8F0"/><circle cx="' + cx + '" cy="' + (y + h - 16) + '" r="7" fill="#FFFFFF"/><circle cx="' + (cx + 16) + '" cy="' + (y + h - 14) + '" r="6" fill="#E2E8F0"/>';
+        /* WS Totaal: truss + podium + lichtbundels + publiekssilhouetten */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#1E1B4B"/>' +
+          '<rect x="' + (x + 4) + '" y="' + (y + 3) + '" width="' + (w - 8) + '" height="5" fill="#334155"/>' +
+          '<polygon points="' + (x + 12) + ',' + (y + 8) + ' ' + (cx + 12) + ',' + (y + h - 14) + ' ' + (cx - 18) + ',' + (y + h - 14) + '" fill="#F59E0B" opacity="0.28"/>' +
+          '<polygon points="' + (x + w - 12) + ',' + (y + 8) + ' ' + (cx + 18) + ',' + (y + h - 14) + ' ' + (cx - 12) + ',' + (y + h - 14) + '" fill="#EC4899" opacity="0.25"/>' +
+          '<rect x="' + (x + 8) + '" y="' + (y + h - 18) + '" width="' + (w - 16) + '" height="6" rx="1" fill="#4338CA"/>' +
+          '<circle cx="' + (cx - 18) + '" cy="' + (y + h - 8) + '" r="5" fill="#E2E8F0"/>' +
+          '<circle cx="' + (cx - 6) + '" cy="' + (y + h - 10) + '" r="5.5" fill="#FFFFFF"/>' +
+          '<circle cx="' + (cx + 6) + '" cy="' + (y + h - 10) + '" r="5.5" fill="#FFFFFF"/>' +
+          '<circle cx="' + (cx + 18) + '" cy="' + (y + h - 8) + '" r="5" fill="#CBD5E1"/>';
+      }
+      if (id === 'img-backstage') {
+        /* MS Medium: artiest half-totaal met microfoon + warme rimlight */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#172554"/>' +
+          '<circle cx="' + (x + w - 12) + '" cy="' + (y + 12) + '" r="9" fill="#38BDF8" opacity="0.28"/>' +
+          '<circle cx="' + (cx - 2) + '" cy="' + (y + h * 0.38) + '" r="' + Math.max(7, Math.min(12, h * 0.16)) + '" fill="#F3C9A6"/>' +
+          '<path d="M' + (cx - 18) + ' ' + (y + h - 2) + ' Q' + (cx - 2) + ' ' + (y + h * 0.56) + ' ' + (cx + 14) + ' ' + (y + h - 2) + ' Z" fill="#0EA5E9"/>' +
+          '<line x1="' + (cx + 12) + '" y1="' + (y + h - 4) + '" x2="' + (cx + 6) + '" y2="' + (y + h * 0.44) + '" stroke="#CBD5E1" stroke-width="2"/>' +
+          '<circle cx="' + (cx + 6) + '" cy="' + (y + h * 0.42) + '" r="3.2" fill="#F8FAFC"/>';
       }
       if (id === 'img-ticket') {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#4C1D95" stroke="#A855F7" stroke-width="1.5"/>' +
-          '<rect x="' + (x + 10) + '" y="' + (y + 12) + '" width="' + (w - 20) + '" height="18" rx="3" fill="#0F172A" opacity="0.88"/>' +
-          '<text x="' + cx + '" y="' + (y + 24) + '" fill="#FDE047" font-size="8" font-weight="700" text-anchor="middle">“Topsfeer!”</text>' +
-          '<rect x="' + (cx - 28) + '" y="' + (y + h - 24) + '" width="56" height="15" rx="3" fill="#2563EB"/>' +
-          '<text x="' + cx + '" y="' + (y + h - 13) + '" fill="#FFFFFF" font-size="7.8" font-weight="700" text-anchor="middle">TICKETS →</text>';
+        /* CU Close-up: groot gezicht + quote + CTA-knop binnen safe zone */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#4C1D95"/>' +
+          '<rect x="' + (x + 6) + '" y="' + (y + 8) + '" width="' + (w - 12) + '" height="16" rx="3" fill="#0F172A" opacity="0.9"/>' +
+          '<text x="' + cx + '" y="' + (y + 19) + '" fill="#FDE047" font-size="7.5" font-weight="700" text-anchor="middle">“Eén grote energie!”</text>' +
+          '<rect x="' + (cx - Math.min(34, (w - 14) / 2)) + '" y="' + (y + h - 22) + '" width="' + Math.min(68, w - 14) + '" height="14" rx="3" fill="#E4002B"/>' +
+          '<text x="' + cx + '" y="' + (y + h - 12) + '" fill="#FFFFFF" font-size="7.2" font-weight="700" text-anchor="middle">TICKETS →</text>';
       }
       if (id === 'img-lab') {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>' +
-          '<rect x="' + (x + 8) + '" y="' + (y + h - 22) + '" width="' + (w - 16) + '" height="16" rx="2" fill="#334155"/>' +
-          '<circle cx="' + (cx - 14) + '" cy="' + (y + 24) + '" r="8" fill="#F3C9A6"/>' +
-          '<rect x="' + (cx - 22) + '" y="' + (y + 32) + '" width="16" height="14" rx="3" fill="#0284C7"/>' +
-          '<rect x="' + (cx + 4) + '" y="' + (y + 18) + '" width="26" height="28" rx="3" fill="#475569" stroke="#94A3B8"/>';
+        /* WS Totaal: lichte werkplaats, werkbank, machine + monteur */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#1E293B"/>' +
+          '<rect x="' + (x + 5) + '" y="' + (y + 5) + '" width="' + (w - 10) + '" height="9" rx="2" fill="#BAE6FD" opacity="0.4"/>' +
+          '<rect x="' + (x + 6) + '" y="' + (y + h - 16) + '" width="' + (w - 12) + '" height="12" rx="2" fill="#334155"/>' +
+          '<circle cx="' + (cx - 14) + '" cy="' + (y + h * 0.42) + '" r="7" fill="#F3C9A6"/>' +
+          '<rect x="' + (cx - 21) + '" y="' + (y + h * 0.54) + '" width="14" height="14" rx="2" fill="#0284C7"/>' +
+          '<rect x="' + (cx + 4) + '" y="' + (y + h * 0.34) + '" width="24" height="24" rx="2" fill="#475569" stroke="#94A3B8"/>';
       }
-      /* img-demo */
-      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#0F172A" stroke="#2DD4BF" stroke-width="1.5"/>' +
-        '<circle cx="' + cx + '" cy="' + (y + 24) + '" r="12" fill="none" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="6 3"/>' +
-        '<rect x="' + (cx - 32) + '" y="' + (y + h - 24) + '" width="64" height="15" rx="3" fill="#0D9488"/>' +
-        '<text x="' + cx + '" y="' + (y + h - 13) + '" fill="#FFFFFF" font-size="7.5" font-weight="700" text-anchor="middle">RONDLEIDING</text>';
+      if (id === 'img-cnc') {
+        /* CU Close-up: draaiende CNC-freesspil + glimmend metaal + meetklok */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#0F172A"/>' +
+          '<rect x="' + (cx - 8) + '" y="' + (y + 4) + '" width="16" height="' + Math.round(h * 0.38) + '" rx="2" fill="#64748B" stroke="#CBD5E1"/>' +
+          '<polygon points="' + (cx - 4) + ',' + (y + Math.round(h * 0.42)) + ' ' + (cx + 4) + ',' + (y + Math.round(h * 0.42)) + ' ' + cx + ',' + (y + Math.round(h * 0.62)) + '" fill="#38BDF8"/>' +
+          '<circle class="svg-pulse" cx="' + cx + '" cy="' + (y + Math.round(h * 0.63)) + '" r="4.5" fill="#FDE047" opacity="0.85"/>' +
+          '<rect x="' + (x + 10) + '" y="' + (y + Math.round(h * 0.66)) + '" width="' + (w - 20) + '" height="' + Math.round(h * 0.24) + '" rx="2" fill="#334155" stroke="#2DD4BF"/>';
+      }
+      /* img-demo: MS Medium uitleg + afspraaklink */
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#134E4A"/>' +
+        '<circle cx="' + (cx - 12) + '" cy="' + (y + 18) + '" r="7" fill="#F3C9A6"/>' +
+        '<circle cx="' + (cx + 12) + '" cy="' + (y + 18) + '" r="7" fill="#E2B08A"/>' +
+        '<rect x="' + (cx - Math.min(36, (w - 12) / 2)) + '" y="' + (y + h - 22) + '" width="' + Math.min(72, w - 12) + '" height="14" rx="3" fill="#0D9488"/>' +
+        '<text x="' + cx + '" y="' + (y + h - 12) + '" fill="#FFFFFF" font-size="7" font-weight="700" text-anchor="middle">RONDLEIDING →</text>';
     }
 
     function renderSvgBoard() {
+      var d = curDur();
       var fr = state.frame || '?';
       var is916 = fr === '9:16';
       var is11 = fr === '1:1';
-      var fx = is916 ? 78 : (is11 ? 52 : 18);
-      var fy = is916 ? 14 : (is11 ? 24 : 42);
-      var fw = is916 ? 108 : (is11 ? 160 : 228);
-      var fh = is916 ? 192 : (is11 ? 160 : 128);
-      var activeId = state.slots[state.activeSlot];
-      var s0Vis = VISUALS.find(function (v) { return v.id === state.slots[0]; });
-      var s1Vis = VISUALS.find(function (v) { return v.id === state.slots[1]; });
+      var fx = is916 ? 82 : (is11 ? 54 : 18);
+      var fy = is916 ? 34 : (is11 ? 42 : 58);
+      var fw = is916 ? 98 : (is11 ? 152 : 224);
+      var fh = is916 ? 186 : (is11 ? 152 : 126);
+
+      var safeSlot = Math.min(state.activeSlot, d.slotCount - 1);
+      var activeId = state.slots[safeSlot];
+      var activeVis = visById(activeId);
+      var activeTC = d.timecodes[safeSlot] || '00:00';
+
+      /* 3 storyboard-slots rechts (slot 3 uitgeschakeld bij korte duur!) */
+      var slotBoxes = '';
+      for (var i = 0; i < 3; i++) {
+        var sx = 274 + i * 106;
+        var isCut = i >= d.slotCount;
+        var isActive = !isCut && safeSlot === i;
+        var vis = isCut ? null : visById(state.slots[i]);
+        if (isCut) {
+          slotBoxes +=
+            '<g opacity="0.52">' +
+              '<rect x="' + sx + '" y="62" width="98" height="106" rx="6" fill="#0B1220" stroke="#475569" stroke-dasharray="4 3"/>' +
+              '<line x1="' + (sx + 6) + '" y1="68" x2="' + (sx + 92) + '" y2="162" stroke="#64748B" stroke-width="1.2"/>' +
+              '<rect x="' + (sx + 8) + '" y="100" width="82" height="28" rx="4" fill="#1E293B"/>' +
+              '<text x="' + (sx + 49) + '" y="113" fill="#CBD5E1" font-size="7.5" font-weight="700" text-anchor="middle">GESCHRAPT</text>' +
+              '<text x="' + (sx + 49) + '" y="123" fill="#94A3B8" font-size="7" text-anchor="middle">' + C.esc(d.shortBadge) + '-limiet</text>' +
+            '</g>';
+        } else {
+          slotBoxes +=
+            '<g class="svg-clickable" data-select-slot="' + i + '">' +
+              '<rect x="' + sx + '" y="62" width="98" height="106" rx="6" fill="#0B1220" stroke="' + (isActive ? '#FACC15' : '#475569') + '" stroke-width="' + (isActive ? '2.2' : '1.4') + '"/>' +
+              '<text x="' + (sx + 49) + '" y="75" fill="#94A3B8" font-size="7.3" font-weight="700" text-anchor="middle">' + C.esc(d.timecodes[i]) + '</text>' +
+              drawSceneArt(state.slots[i], sx + 6, 80, 86, 56) +
+              '<text x="' + (sx + 49) + '" y="149" fill="#F8FAFC" font-size="7.8" font-weight="700" text-anchor="middle">' + C.esc(vis ? vis.short : d.slotLabels[i]) + '</text>' +
+              '<text x="' + (sx + 49) + '" y="161" fill="#38BDF8" font-size="7.2" text-anchor="middle">' + C.esc(vis ? vis.scale : 'Kies beeld') + '</text>' +
+            '</g>';
+        }
+      }
+
+      /* Tijdliniaal boven de storyboard-slots (binnen 274..580) */
+      var rulerTicks = d.rulerMarks.map(function (m, idx) {
+        var rx = 276 + idx * 100;
+        var anchor = idx === 3 ? 'end' : 'start';
+        var tx = idx === 3 ? 578 : rx;
+        return '<line x1="' + (idx === 3 ? 578 : rx) + '" y1="46" x2="' + (idx === 3 ? 578 : rx) + '" y2="54" stroke="#64748B"/>' +
+          '<text x="' + tx + '" y="43" fill="#94A3B8" font-size="7.8" text-anchor="' + anchor + '">' + m + '</text>';
+      }).join('');
 
       return (
         '<div class="svg-frame">' +
-          '<svg viewBox="0 0 564 224" role="img" aria-label="Live beeldkader-preview en 2-beeld concept-tijdlijn">' +
-            '<rect width="564" height="224" fill="#0F172A"/>' +
-            /* Linker Live Kader-Monitor */
-            '<rect x="10" y="8" width="244" height="208" rx="8" fill="#020617" stroke="#334155"/>' +
+          '<svg viewBox="0 0 600 244" role="img" aria-label="Live camerazoeker met kadrering en bewerkbaar storyboard op tijdliniaal">' +
+            '<rect width="600" height="244" fill="#0B1220"/>' +
+
+            /* Linker Studio-Zoeker met echte kadrering & regel-van-derden */
+            '<rect x="10" y="10" width="244" height="224" rx="8" fill="#020617" stroke="#334155"/>' +
+            '<circle class="svg-rec-dot" cx="24" cy="24" r="3.5" fill="' + (state.playing ? '#EF4444' : '#64748B') + '"/>' +
+            '<text x="33" y="27" fill="#CBD5E1" font-size="8" font-weight="700">' + (state.playing ? 'PREVIEW' : 'ZOEKER') + ' · ' + C.esc(activeTC) + '</text>' +
+            '<text x="244" y="27" fill="#38BDF8" font-size="8" font-weight="700" text-anchor="end">' + C.esc(activeVis ? activeVis.scale : 'KADER') + '</text>' +
+
             (state.frame
-              ? '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>' +
-                drawMiniShot(activeId, fx + 6, fy + 22, fw - 12, fh - 46) +
-                '<rect x="' + (fx + 8) + '" y="' + (fy + 22) + '" width="' + (fw - 16) + '" height="' + (fh - 46) + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/>' +
-                (is916 ? '<rect x="' + (fx + fw - 16) + '" y="' + (fy + fh - 74) + '" width="10" height="44" rx="2" fill="#020617" opacity="0.7"/>' : '') +
-                '<text x="' + (fx + fw / 2) + '" y="' + (fy + 15) + '" fill="#E2E8F0" font-size="9" font-weight="700" text-anchor="middle">KADER ' + C.esc(fr) + ' · SAFE ZONE</text>' +
-                '<text x="' + (fx + fw / 2) + '" y="' + (fy + fh - 7) + '" fill="#CBD5E1" font-size="8.5" font-weight="700" text-anchor="middle">Beeld ' + (state.activeSlot + 1) + ' van 2</text>'
-              : '<rect x="34" y="54" width="196" height="112" rx="6" fill="#111827" stroke="#475569" stroke-dasharray="5 4"/>' +
-                '<text x="132" y="106" fill="#CBD5E1" font-size="10.5" font-weight="700" text-anchor="middle">Kies eerst een beeldkader</text>' +
-                '<text x="132" y="124" fill="#94A3B8" font-size="9" text-anchor="middle">(9:16 · 16:9 · 1:1)</text>') +
+              ? '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>' +
+                drawSceneArt(activeId, fx + 5, fy + 18, fw - 10, fh - 38) +
+                /* Regel van derden hulplijnen */
+                '<line x1="' + (fx + Math.round(fw / 3)) + '" y1="' + (fy + 18) + '" x2="' + (fx + Math.round(fw / 3)) + '" y2="' + (fy + fh - 20) + '" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="2 2"/>' +
+                '<line x1="' + (fx + Math.round(fw * 2 / 3)) + '" y1="' + (fy + 18) + '" x2="' + (fx + Math.round(fw * 2 / 3)) + '" y2="' + (fy + fh - 20) + '" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="2 2"/>' +
+                '<line x1="' + (fx + 5) + '" y1="' + (fy + 18 + Math.round((fh - 38) / 3)) + '" x2="' + (fx + fw - 5) + '" y2="' + (fy + 18 + Math.round((fh - 38) / 3)) + '" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="2 2"/>' +
+                /* Safe zone kader */
+                '<rect x="' + (fx + 8) + '" y="' + (fy + 20) + '" width="' + (fw - 16) + '" height="' + (fh - 42) + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/>' +
+                /* Platform-UI overlay (9:16 app-iconen of 16:9 afspeelbalk) */
+                (is916
+                  ? '<rect x="' + (fx + fw - 15) + '" y="' + (fy + fh - 68) + '" width="9" height="40" rx="2" fill="#020617" opacity="0.72"/>'
+                  : (!is11 ? '<rect x="' + (fx + 8) + '" y="' + (fy + fh - 28) + '" width="' + (fw - 16) + '" height="6" rx="2" fill="#020617" opacity="0.65"/>' : '')) +
+                '<text x="' + (fx + fw / 2) + '" y="' + (fy + 13) + '" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">KADER ' + C.esc(fr) + ' · SAFE ZONE</text>' +
+                '<text x="' + (fx + fw / 2) + '" y="' + (fy + fh - 6) + '" fill="#CBD5E1" font-size="8" font-weight="700" text-anchor="middle">Shot ' + (safeSlot + 1) + '/' + d.slotCount + ' · ' + C.esc(d.shortBadge) + '</text>'
+              : '<rect x="34" y="64" width="196" height="114" rx="6" fill="#111827" stroke="#475569" stroke-dasharray="5 4"/>' +
+                '<text x="132" y="114" fill="#CBD5E1" font-size="10" font-weight="700" text-anchor="middle">Kies eerst een beeldkader</text>' +
+                '<text x="132" y="132" fill="#94A3B8" font-size="8.8" text-anchor="middle">(9:16 · 16:9 · 1:1)</text>') +
 
-            /* Rechter 2-Beelden Storyboard-Tijdlijn (klikbaar) */
-            '<rect x="264" y="8" width="290" height="208" rx="8" fill="#111827" stroke="#334155"/>' +
-            '<text x="276" y="28" fill="#94A3B8" font-size="10" font-weight="700">STORYBOARD-TIJDLIJN (2 BEELDEN)</text>' +
-            '<line x1="276" y1="42" x2="542" y2="42" stroke="#334155"/>' +
-            '<text x="276" y="38" fill="#64748B" font-size="8.5">00:00 Opening</text>' +
-            '<text x="414" y="38" fill="#64748B" font-size="8.5">Kern &amp; Actie</text>' +
+            /* Rechter Storyboard-Tijdlijn */
+            '<rect x="264" y="10" width="326" height="224" rx="8" fill="#111827" stroke="#334155"/>' +
+            '<text x="274" y="27" fill="#94A3B8" font-size="9.5" font-weight="700">STORYBOARD-TIJDLIJN · ' + C.esc(d.badge.toUpperCase()) + '</text>' +
+            '<line x1="274" y1="50" x2="580" y2="50" stroke="#334155"/>' +
+            rulerTicks +
+            slotBoxes +
 
-            '<g class="svg-clickable" data-select-slot="0">' +
-              '<rect x="276" y="48" width="126" height="96" rx="6" fill="#0B1220" stroke="' + (state.activeSlot === 0 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              drawMiniShot(state.slots[0], 282, 54, 114, 62) +
-              '<text x="339" y="130" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">1. ' + C.esc(s0Vis ? s0Vis.short : 'Kies beeld 1') + '</text>' +
-            '</g>' +
-
-            '<g class="svg-clickable" data-select-slot="1">' +
-              '<rect x="414" y="48" width="128" height="96" rx="6" fill="#0B1220" stroke="' + (state.activeSlot === 1 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              drawMiniShot(state.slots[1], 420, 54, 116, 62) +
-              '<text x="478" y="130" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">2. ' + C.esc(s1Vis ? s1Vis.short : 'Kies beeld 2') + '</text>' +
-            '</g>' +
-
-            /* Status onderaan tijdlijn (neutraal, verklapt niets!) */
-            '<rect x="276" y="156" width="266" height="48" rx="6" fill="#0B1220" stroke="#263244"/>' +
-            '<text x="286" y="175" fill="#CBD5E1" font-size="9.5" font-weight="700">Kader: ' + (state.frame ? state.frame : 'nog niet gekozen') + '</text>' +
-            '<text x="286" y="193" fill="#94A3B8" font-size="9">Klantvraag: ' + (state.question ? '1 vraag geselecteerd' : 'nog niet gekozen') + '</text>' +
+            /* Neutrale statusbalk onderaan */
+            '<rect x="274" y="178" width="306" height="46" rx="6" fill="#0B1220" stroke="#263244"/>' +
+            '<text x="284" y="197" fill="#CBD5E1" font-size="9" font-weight="700">Kader: ' + (state.frame ? state.frame : 'nog kiezen') + ' · Duur: ' + C.esc(d.badge) + '</text>' +
+            '<text x="284" y="213" fill="#94A3B8" font-size="8.6">Klantvraag: ' + (state.question ? '1 vraag gekozen' : 'nog kiezen') + ' · Klik een shot of gebruik ← / →</text>' +
           '</svg>' +
         '</div>'
       );
@@ -1581,26 +1716,32 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
     function render() {
       var cc = curCase();
+      var d = curDur();
+      if (state.activeSlot >= d.slotCount) state.activeSlot = d.slotCount - 1;
+
       var html = C.renderChrome({
         code: 'P4-K1-W1 · P4-K1-W2',
         pdfPage: 'p. 20–21',
-        title: 'Oefening 1 — Briefing → debriefing & AV-concept',
+        title: 'Oefening 1 — Briefing → debriefing & storyboard',
         done: doneCount(),
         total: 3,
         errors: state.errors,
         onBack: opts.onBack
       });
 
-      /* Casusschakelaar voor directe hertest op andere doelgroep & ander platform */
+      /* Casus- én duurschakelaar bovenaan */
+      var otherDur = state.durId === 'long' ? 'short' : 'long';
       html +=
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Kies casus">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Kies casus en speelduur">' +
             '<button type="button" class="btn btn-sm ' + (state.caseId === 'festival' ? 'btn-tech' : 'btn-secondary') + '" data-switch-case="festival" data-testid="ex1-case-festival">' +
-              (state.solvedCases.festival ? '✓ ' : '') + C.esc(CASES.festival.tabLabel) +
+              (state.solvedMap['festival:long'] ? '✓ ' : '') + C.esc(CASES.festival.tabLabel) +
             '</button>' +
             '<button type="button" class="btn btn-sm ' + (state.caseId === 'techniek' ? 'btn-tech' : 'btn-secondary') + '" data-switch-case="techniek" data-testid="ex1-case-techniek">' +
-              (state.solvedCases.techniek ? '✓ ' : '') + C.esc(CASES.techniek.tabLabel) +
+              (state.solvedMap['techniek:long'] ? '✓ ' : '') + C.esc(CASES.techniek.tabLabel) +
             '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.durId === 'long' ? 'btn-tech' : 'btn-secondary') + '" data-switch-dur="long" data-testid="ex1-dur-long">' + C.esc(cc.durations.long.badge) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.durId === 'short' ? 'btn-tech' : 'btn-secondary') + '" data-switch-dur="short" data-testid="ex1-dur-short">' + C.esc(cc.durations.short.badge) + '</button>' +
           '</div>' +
           '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex1-hint-btn">' +
             (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
@@ -1608,34 +1749,48 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         '</div>';
 
       if (state.showHint) {
-        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex1-hint-panel"><strong>Hint:</strong> ' + C.esc(cc.hint) + '</div>';
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex1-hint-panel"><strong>Hint:</strong> ' + C.esc(d.hint) + '</div>';
       }
 
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
-          '<div class="client-spec" style="margin-bottom:10px;"><strong>Fictieve briefing — ' + C.esc(cc.client) + ':</strong><br>' + C.esc(cc.briefing) + '</div>' +
+          '<div class="client-spec" style="margin-bottom:10px;"><strong>Fictieve briefing — ' + C.esc(cc.client) + ' (' + C.esc(d.badge) + '):</strong><br>' + C.esc(d.briefing) + '</div>' +
           renderSvgBoard() +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
+            '<button type="button" class="btn btn-sm btn-tech" data-action="play-sb" data-testid="ex1-play-sb">' + (state.playing ? '■ Stop preview' : '▶ Speel storyboard af') + '</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-swap-slot="-1" data-testid="ex1-move-left"' + (state.activeSlot === 0 ? ' disabled' : '') + '>← Shot eerder</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-swap-slot="1" data-testid="ex1-move-right"' + (state.activeSlot >= d.slotCount - 1 ? ' disabled' : '') + '>Shot later →</button>' +
+          '</div>' +
           '<div class="card" style="margin-top:10px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex1') + '</div>' +
         '</div>';
 
       var rightCol;
       if (state.doneCurrent) {
-        var otherId = state.caseId === 'festival' ? 'techniek' : 'festival';
-        var otherLabel = CASES[otherId].tabLabel;
+        var otherCaseId = state.caseId === 'festival' ? 'techniek' : 'festival';
         rightCol =
           '<div class="card" data-testid="ex1-complete">' +
-            '<h3 class="card-title">✓ AV-concept en klantvraag kloppen bij ' + C.esc(cc.tabLabel) + '!</h3>' +
-            '<p>Je gekozen kader (<strong>' + C.esc(state.frame) + '</strong>), je twee geplaatste beelden en je verhelderingsvraag sluiten direct aan op de briefing van <em>' + C.esc(cc.client) + '</em>.</p>' +
+            '<h3 class="card-title">✓ Storyboard en klantvraag kloppen bij ' + C.esc(cc.tabLabel) + ' (' + C.esc(d.shortBadge) + ')!</h3>' +
+            '<p>Je kader (<strong>' + C.esc(state.frame) + '</strong>), je shotvolgorde voor <strong>' + C.esc(d.badge) + '</strong> en je verhelderingsvraag sluiten direct aan op de briefing van <em>' + C.esc(cc.client) + '</em>.</p>' +
             '<p><strong>Fouten:</strong> ' + state.errors + '</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-test-other="' + otherId + '" data-testid="ex1-test-other">Wissel naar ' + C.esc(otherLabel) + ' (toets je concept) →</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-test-dur="' + otherDur + '" data-testid="ex1-test-dur">Wijzig duur naar ' + C.esc(cc.durations[otherDur].badge) + ' →</button>' +
+              '<button type="button" class="btn btn-secondary" data-test-other="' + otherCaseId + '" data-testid="ex1-test-other">Wissel naar ' + C.esc(CASES[otherCaseId].tabLabel) + ' →</button>' +
               '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
       } else {
+        var slotTabs = '';
+        for (var si = 0; si < d.slotCount; si++) {
+          var sv = visById(state.slots[si]);
+          slotTabs +=
+            '<button type="button" class="btn btn-sm ' + (state.activeSlot === si ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="' + si + '" data-testid="ex1-slot-' + si + '" aria-pressed="' + (state.activeSlot === si ? 'true' : 'false') + '">' +
+              C.esc(d.slotLabels[si]) + (sv ? ': ' + C.esc(sv.short) : '') +
+            '</button>';
+        }
+
         rightCol =
           '<div class="card">' +
             '<h3 class="card-title">1. Kies passend beeldkader</h3>' +
@@ -1648,37 +1803,39 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           '</div>' +
 
           '<div class="card">' +
-            '<h3 class="card-title">2. Plaats 2 beelden in het storyboard-kader</h3>' +
-            '<p class="card-sub">Selecteer eerst Beeld 1 of Beeld 2 (hier of direct in het SVG) en klik daarna een beeld uit de bak.</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
-              '<button type="button" class="btn btn-sm ' + (state.activeSlot === 0 ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="0" data-testid="ex1-slot-0">Beeld 1: Opening' + (state.slots[0] ? ' (gevuld)' : '') + '</button>' +
-              '<button type="button" class="btn btn-sm ' + (state.activeSlot === 1 ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="1" data-testid="ex1-slot-1">Beeld 2: Kern &amp; Actie' + (state.slots[1] ? ' (gevuld)' : '') + '</button>' +
-            '</div>' +
+            '<h3 class="card-title">2. Vul het storyboard (' + d.slotCount + ' shots voor ' + C.esc(d.shortBadge) + ')</h3>' +
+            '<p class="card-sub">Kies een storyboard-vak (of klik in de tijdlijn) en plaats de juiste opname. Met ← / → wissel je de volgorde.</p>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" role="group" aria-label="Actief storyboard-vak">' + slotTabs + '</div>' +
             '<div class="choice-list">' +
-              VISUALS.map(function (v, idx) {
-                var inCur = state.slots[state.activeSlot] === v.id;
-                var inOther = state.slots[1 - state.activeSlot] === v.id;
-                return '<button type="button" class="choice-btn' + (inCur ? ' selected' : '') + '" data-place-img="' + v.id + '" data-testid="ex1-img-' + v.id + '" aria-pressed="' + (inCur ? 'true' : 'false') + '">' +
-                  '<span class="choice-marker">' + (inCur ? 'B' + (state.activeSlot + 1) : (inOther ? 'B' + (2 - state.activeSlot) : String.fromCharCode(65 + idx))) + '</span>' +
-                  '<span>' + C.esc(v.label) + '</span>' +
-                '</button>';
+              cc.visualPool.map(function (vid, idx) {
+                var v = visById(vid);
+                var usedAt = -1;
+                for (var k = 0; k < d.slotCount; k++) if (state.slots[k] === vid) usedAt = k;
+                return (
+                  '<button type="button" class="choice-btn' + (usedAt !== -1 ? ' selected' : '') + '" data-pick-img="' + v.id + '" data-testid="ex1-img-' + v.id + '">' +
+                    '<span class="choice-marker">' + (idx + 1) + '</span>' +
+                    '<span><strong>' + C.esc(v.scale) + '</strong> — ' + C.esc(v.label) + (usedAt !== -1 ? ' <em>(Shot ' + (usedAt + 1) + ')</em>' : '') + '</span>' +
+                  '</button>'
+                );
               }).join('') +
             '</div>' +
           '</div>' +
 
           '<div class="card">' +
-            '<h3 class="card-title">3. Kies één ontbrekende klantvraag</h3>' +
+            '<h3 class="card-title">3. Kies één ontbrekende klantvraag voor de debriefing</h3>' +
             '<div class="choice-list">' +
-              cc.questions.map(function (q, qi) {
+              cc.questions.map(function (q, idx) {
                 var sel = state.question === q.id;
-                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-q="' + q.id + '" data-testid="ex1-q-' + q.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
-                  '<span class="choice-marker">' + String.fromCharCode(65 + qi) + '</span>' +
-                  '<span>' + C.esc(q.text) + '</span>' +
-                '</button>';
+                return (
+                  '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-q="' + q.id + '" data-testid="ex1-q-' + q.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+                    '<span class="choice-marker">' + ['A', 'B', 'C'][idx] + '</span>' +
+                    '<span>' + C.esc(q.text) + '</span>' +
+                  '</button>'
+                );
               }).join('') +
             '</div>' +
             '<div style="margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="check-concept" data-testid="ex1-check">Concept &amp; klantvraag controleren ✓</button>' +
+              '<button type="button" class="btn btn-primary" data-action="check-concept" data-testid="ex1-check">Controleer storyboard &amp; klantvraag →</button>' +
             '</div>' +
           '</div>';
       }
@@ -1688,8 +1845,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { initCase(state.caseId, false); render(); },
-        onBack: opts.onBack
+        onReset: function () { initState(state.caseId, state.durId, false); render(); },
+        onBack: opts.onBack ? function () { stopPreview(); opts.onBack(); } : null
       });
 
       root.querySelectorAll('[data-term-toggle]').forEach(function (btn) {
@@ -1713,23 +1870,40 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       root.querySelectorAll('[data-switch-case]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var cid = btn.getAttribute('data-switch-case');
-          if (cid !== state.caseId) {
-            C.playTone('click');
-            initCase(cid, false);
-            render();
-          }
-        });
-      });
-
-      /* Belangrijk voor hertest: wissel naar andere casus MET behoud van oud kader & beelden om direct te ervaren of het oude concept nog past! */
-      root.querySelectorAll('[data-test-other]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cid = btn.getAttribute('data-test-other');
+          if (cid === state.caseId) return;
           C.playTone('click');
-          initCase(cid, true);
+          initState(cid, 'long', Boolean(state.frame || state.slots[0] || state.slots[1]));
           render();
         });
       });
+
+      root.querySelectorAll('[data-switch-dur]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var did = btn.getAttribute('data-switch-dur');
+          if (did === state.durId) return;
+          C.playTone('click');
+          initState(state.caseId, did, Boolean(state.frame || state.slots[0] || state.slots[1]));
+          render();
+        });
+      });
+
+      var testDurBtn = root.querySelector('[data-test-dur]');
+      if (testDurBtn) {
+        testDurBtn.addEventListener('click', function () {
+          C.playTone('click');
+          initState(state.caseId, testDurBtn.getAttribute('data-test-dur'), true);
+          render();
+        });
+      }
+
+      var testOtherBtn = root.querySelector('[data-test-other]');
+      if (testOtherBtn) {
+        testOtherBtn.addEventListener('click', function () {
+          C.playTone('click');
+          initState(testOtherBtn.getAttribute('data-test-other'), 'long', true);
+          render();
+        });
+      }
 
       root.querySelectorAll('[data-set-frame]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1741,19 +1915,68 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       root.querySelectorAll('[data-select-slot]').forEach(function (el) {
         el.addEventListener('click', function () {
+          stopPreview();
           state.activeSlot = parseInt(el.getAttribute('data-select-slot'), 10);
           C.playTone('click');
           render();
         });
       });
 
-      root.querySelectorAll('[data-place-img]').forEach(function (btn) {
+      root.querySelectorAll('[data-swap-slot]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-place-img');
-          var other = 1 - state.activeSlot;
-          if (state.slots[other] === id) state.slots[other] = null;
-          state.slots[state.activeSlot] = id;
-          if (state.activeSlot === 0 && !state.slots[1]) state.activeSlot = 1;
+          stopPreview();
+          var delta = parseInt(btn.getAttribute('data-swap-slot'), 10);
+          var target = state.activeSlot + delta;
+          var lim = curDur().slotCount;
+          if (target >= 0 && target < lim) {
+            var tmp = state.slots[state.activeSlot];
+            state.slots[state.activeSlot] = state.slots[target];
+            state.slots[target] = tmp;
+            state.activeSlot = target;
+            C.playTone('click');
+            render();
+          }
+        });
+      });
+
+      var playBtn = root.querySelector('[data-action="play-sb"]');
+      if (playBtn) {
+        playBtn.addEventListener('click', function () {
+          if (state.playing) {
+            stopPreview();
+            render();
+            return;
+          }
+          state.playing = true;
+          state.activeSlot = 0;
+          C.playTone('click');
+          render();
+          playTimer = setInterval(function () {
+            var lim = curDur().slotCount;
+            if (state.activeSlot + 1 < lim) {
+              state.activeSlot++;
+              render();
+            } else {
+              stopPreview();
+              render();
+            }
+          }, 850);
+        });
+      }
+
+      root.querySelectorAll('[data-pick-img]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopPreview();
+          var vid = btn.getAttribute('data-pick-img');
+          var lim = curDur().slotCount;
+          for (var k = 0; k < lim; k++) {
+            if (k !== state.activeSlot && state.slots[k] === vid) state.slots[k] = null;
+          }
+          state.slots[state.activeSlot] = vid;
+          /* Spring automatisch naar het eerstvolgende lege vak */
+          for (var nx = 0; nx < lim; nx++) {
+            if (!state.slots[nx]) { state.activeSlot = nx; break; }
+          }
           C.playTone('click');
           render();
         });
@@ -1767,38 +1990,63 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      var chkBtn = root.querySelector('[data-action="check-concept"]');
-      if (chkBtn) {
-        chkBtn.addEventListener('click', function () {
+      var checkBtn = root.querySelector('[data-action="check-concept"]');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+          stopPreview();
           var c = curCase();
+          var dur = curDur();
+          var filled = 0;
+          for (var i = 0; i < dur.slotCount; i++) if (state.slots[i]) filled++;
+          if (!state.frame || filled < dur.slotCount || !state.question) {
+            state.errors++;
+            C.playTone('err');
+            state.fb = {
+              type: 'err',
+              title: 'Storyboard nog niet volledig',
+              text: 'Kies eerst een beeldkader, vul alle ' + dur.slotCount + ' storyboard-vakken en selecteer één ontbrekende klantvraag uit de briefing.'
+            };
+            render();
+            return;
+          }
+
           var issues = [];
-          /* Nooit het juiste antwoord, doelgroep of doel voorzeggen in de foutfeedback! */
-          if (!state.frame) {
-            issues.push('Kies eerst een beeldkader voor het hoofdplatform uit de briefing.');
-          } else if (state.frame !== c.targetFrame) {
-            issues.push('Het gekozen kader (' + state.frame + ') benut het hoofdkanaal uit deze briefing niet goed: kijkers zien zwarte randen of afgesneden beeld.');
+          if (state.frame !== c.targetFrame) {
+            issues.push('Het gekozen beeldkader past niet bij het hoofdplatform in deze briefing.');
           }
-          if (!state.slots[0] || !state.slots[1]) {
-            issues.push('Plaats op zowel Beeld 1 (Opening) als Beeld 2 (Kern & Actie) een passend beeld.');
-          } else if (state.slots[0] !== c.targetSlot0 || state.slots[1] !== c.targetSlot1) {
-            issues.push('Eén of beide beelden in je storyboard sluiten qua opbouw of toon niet aan bij deze briefing. Vergelijk beide slots met de opdracht.');
+          var orderMatch = true;
+          var setMatch = true;
+          for (var j = 0; j < dur.slotCount; j++) {
+            if (state.slots[j] !== dur.targetOrder[j]) orderMatch = false;
+            if (dur.targetOrder.indexOf(state.slots[j]) === -1) setMatch = false;
           }
-          if (!state.question) {
-            issues.push('Selecteer één ontbrekende klantvraag.');
-          } else if (state.question !== c.targetQuestion) {
-            issues.push('De gekozen klantvraag vult geen ontbrekende randvoorwaarde aan: dit punt staat al in de briefing of is een eigen vakkeuze.');
+          if (!setMatch) {
+            issues.push('Minstens één gekozen opname past niet bij deze doelgroep of speelduur.');
+          } else if (!orderMatch) {
+            issues.push('De opnames kloppen voor deze duur, maar de volgorde sluit nog niet aan op de vertelboog — gebruik ← / → om shots te verplaatsen.');
+          }
+          if (state.question !== c.targetQuestion) {
+            issues.push('De gekozen klantvraag gaat over iets dat al vaststaat of over interne uitvoering in plaats van het openstaande kader.');
           }
 
           if (issues.length) {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Concept past nog niet bij deze briefing — herstel en controleer opnieuw', text: issues.join(' ') };
+            state.fb = {
+              type: 'err',
+              title: 'Nog niet afgestemd op deze briefing — herstel en probeer opnieuw',
+              text: issues.join(' ')
+            };
           } else {
             state.doneCurrent = true;
-            state.solvedCases[state.caseId] = true;
+            state.solvedMap[state.caseId + ':' + state.durId] = true;
             C.playTone('win');
             C.markCompleted('ex1', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 1 geslaagd voor ' + c.tabLabel + '!', text: 'Kader, twee geplaatste beelden en ontbrekende klantvraag zijn in lijn met de briefing. Test nu eventueel de andere casus.' };
+            state.fb = {
+              type: 'ok',
+              title: 'Storyboard en debriefingvraag akkoord!',
+              text: 'Test nu direct wat er gebeurt als de klant de speelduur verkort/verlengt of het platform en de doelgroep wisselt.'
+            };
           }
           render();
         });

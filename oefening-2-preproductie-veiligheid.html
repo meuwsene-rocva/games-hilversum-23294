@@ -4,9 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 2 — Preproductie, locatie & setveiligheid · MBO College Hilversum</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 /* MBO College Hilversum — AV-productie (KD 23294 · P4 AV-specialist 25717) */
 :root {
@@ -60,7 +57,7 @@ html, body {
   padding: 0;
   background: var(--brand-bg);
   color: var(--brand-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -1398,153 +1395,380 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 2: Preproductie, locatie & setveiligheid (B1-K1-W1 + B1-K1-W5 · PDF p. 8-9, 11) */
+/* Oefening 2: Preproductie, locatie & setveiligheid (B1-K1-W1 + B1-K1-W5 · PDF p. 8-9, 11) — H87 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
-    { k: 'callsheet', label: 'Call sheet', desc: 'Draaidagschema met tijden, locatie, contactpersonen, crewrollen en veiligheidsafspraken voor het hele team.' },
-    { k: 'quitclaim', label: 'Quitclaim (portretrecht/AVG)', desc: 'Schriftelijke toestemmingsverklaring waarin herkenbare personen akkoord geven voor opname en publicatie.' },
-    { k: 'arbo', label: 'Kabelveiligheid (Arbo)', desc: 'Stroomkabels nooit los over looppaden leggen en haspels bij hoge belasting volledig afrollen tegen oververhitting.' }
+    { k: 'kabelplan', label: 'Kabelverloop & haspel', desc: 'Stroom- en signaalkabels lopen langs wanden of onder een kabelbrug — nooit los over een loop- of vluchtroute. Rol een 230V-haspel bij hoge belasting altijd volledig af.' },
+    { k: 'vluchtroute', label: 'Loop- & vluchtroute (Arbo)', desc: 'Bij elke cameraverplaatsing controleer je opnieuw of statieven, lampen en kabels de nooduitgang en looproute vrijhouden.' },
+    { k: 'quitclaim', label: 'Quitclaim (portretrecht/AVG)', desc: 'Schriftelijke toestemmingsverklaring voor herkenbare personen in beeld, aangevuld met een duidelijke opnamemelding bij de ingang.' }
   ];
+
+  /* Twee locatievarianten zodat opnieuw spelen echt een andere opstelling & kabelafweging vraagt */
+  var LOCATIONS = {
+    halB: {
+      id: 'halB',
+      tabLabel: 'Locatie A: Hal B Spoorpark',
+      title: 'HAL B (SPOORPARK — FICTIEF)',
+      power: { x: 148, y: 122, label: '230V Podium' },
+      stage: { x: 26, y: 52, w: 128, h: 88, label: 'PODIUM', sub: '230V stroompunt' },
+      walkway: { x: 174, y: 50, w: 96, h: 212, entryY: 244, exitY: 64 },
+      camPositions: {
+        pos1: { id: 'pos1', x: 356, y: 128, fov: 'M356,128 L292,74 L390,74 Z', label: 'Positie A (Opname 1: Interview)', short: 'Pos A (Interview)' },
+        pos2: { id: 'pos2', x: 468, y: 204, fov: 'M468,204 L374,158 L402,248 Z', label: 'Positie B (Opname 2: Podium-totaal)', short: 'Pos B (Opname 2)' },
+        trap: { id: 'trap', x: 222, y: 92, fov: 'M222,92 L156,64 L156,122 Z', label: 'Positie C (Midden in nooduitgang)', short: 'Pos C (Uitgang)' }
+      },
+      targetCam2: 'pos2',
+      cableRoutes: {
+        direct: {
+          id: 'direct',
+          label: 'Rechtstreeks over looppad met half opgerolde haspel',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 222, y: 152 },
+          path1: 'M148 122 L356 128',
+          path2: 'M148 122 L468 204'
+        },
+        tape: {
+          id: 'tape',
+          label: 'Schilderstape dwars over drempel (korte route)',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 222, y: 196 },
+          path1: 'M148 122 L174 176 L356 128',
+          path2: 'M148 122 L174 206 L468 204'
+        },
+        wallBridge: {
+          id: 'wallBridge',
+          label: 'Haspel afrollen + achterwand met kabelbrug',
+          safe: true,
+          crossesWalkway: false,
+          path1: 'M148 122 L162 122 L162 254 L286 254 L286 128 L356 128',
+          path2: 'M148 122 L162 122 L162 254 L468 254 L468 204'
+        }
+      },
+      targetCable: 'wallBridge',
+      envOpts: [
+        { id: 'env-bad', text: 'Airco aanlaten en achteraf zwaar filteren met denoiser' },
+        { id: 'env-ok', text: 'Airco 30 min uit + diffusiedoek op 45° hoek' }
+      ],
+      targetEnv: 'env-ok',
+      rightsOpts: [
+        { id: 'r-ok', text: 'Quitclaims voor sprekers + opnamemelding bij ingang' },
+        { id: 'r-bad', text: 'Alleen mondeling akkoord; bezoekers gelden als sfeer' }
+      ],
+      targetRights: 'r-ok'
+    },
+    halC: {
+      id: 'halC',
+      tabLabel: 'Locatie B: Werkplaats Gooi',
+      title: 'HAL C (WERKPLAATS — FICTIEF)',
+      power: { x: 500, y: 118, label: '230V Wandkast' },
+      stage: { x: 494, y: 52, w: 120, h: 86, label: 'WERKBANK', sub: '230V wandkast' },
+      walkway: { x: 368, y: 50, w: 96, h: 212, entryY: 244, exitY: 64 },
+      camPositions: {
+        pos1: { id: 'pos1', x: 244, y: 126, fov: 'M244,126 L312,78 L312,162 Z', label: 'Positie A (Opname 1: Monteur-totaal)', short: 'Pos A (Totaal)' },
+        pos2: { id: 'pos2', x: 146, y: 210, fov: 'M146,210 L248,162 L248,248 Z', label: 'Positie B (Opname 2: Detail CNC-hoek)', short: 'Pos B (Detail)' },
+        trap: { id: 'trap', x: 416, y: 94, fov: 'M416,94 L486,66 L486,124 Z', label: 'Positie C (Voor de nooduitgang)', short: 'Pos C (Uitgang)' }
+      },
+      targetCam2: 'pos2',
+      cableRoutes: {
+        direct: {
+          id: 'direct',
+          label: 'Losse verlengkabel schuin over het gangpad heen',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 416, y: 158 },
+          path1: 'M500 118 L244 126',
+          path2: 'M500 118 L146 210'
+        },
+        overhead: {
+          id: 'overhead',
+          label: 'Haspel afrollen + wandgoot zuid & kabelbrug',
+          safe: true,
+          crossesWalkway: false,
+          path1: 'M500 118 L480 118 L480 254 L244 254 L244 126',
+          path2: 'M500 118 L480 118 L480 254 L146 254 L146 210'
+        },
+        tape: {
+          id: 'tape',
+          label: 'Afplaktape over gangpad met opgerolde haspel',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 416, y: 192 },
+          path1: 'M500 118 L464 176 L244 126',
+          path2: 'M500 118 L464 198 L146 210'
+        }
+      },
+      targetCable: 'overhead',
+      envOpts: [
+        { id: 'env-ok', text: 'Afzuiging tijdelijk pauzeren + koele LED-invul' },
+        { id: 'env-bad', text: 'Afzuiging laten draaien en gain maximaal opendraaien' }
+      ],
+      targetEnv: 'env-ok',
+      rightsOpts: [
+        { id: 'r-bad', text: 'Alleen groepsapp-bericht sturen zonder formulieren' },
+        { id: 'r-ok', text: 'Bedrijfsakkoord + getekende quitclaims medewerkers' }
+      ],
+      targetRights: 'r-ok'
+    }
+  };
 
   C.exercises.ex2 = function mountEx2(root, opts) {
     var state;
-    function resetState() {
+    var walkTimer = null;
+
+    function stopWalk() {
+      if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+    }
+
+    function resetState(locId) {
+      stopWalk();
+      var lid = locId || (state ? state.locId : 'halB');
       state = {
+        locId: lid,
+        shootPhase: 1,         // 1 = Opname 1, 2 = Opname 2 (camera verplaatst!)
         errors: 0,
         term: null,
+        showHint: false,
         done: false,
-        focusCard: null,
-        cableSafe: false,     // Verplichte veiligheidsgate
-        rightsOk: false,      // Verplichte rechtengate
-        acousticsOk: false,
-        lightOk: false,
+        // Per opname aparte camera- en kabelstatus
+        camPos: 'pos1',
+        cableRoute: 'direct',
+        routeChecked1: false,
+        routeChecked2: false,
+        walkerStep: 0,         // 0 = idle, 1..5 = geanimeerde looptest op plattegrond
+        walkerBlocked: false,
+        envChoice: '',
+        rightsChoice: '',
         callsheetOrder: ['interview', 'setup', 'broll'],
         crewSynced: false,
         fb: {
           type: 'info',
-          title: 'Preproductie Hal B — Spoorpark (B1-K1-W1 & B1-K1-W5)',
-          text: 'Klik op een knelpunt in de plattegrond of kies rechts de veilige vakkeuze. Veiligheids- en portretrechtfouten blokkeren vrijgave van de draaidag!'
+          title: 'Preproductie & plattegrond — ' + LOCATIONS[lid].tabLabel,
+          text: '1) Pas het kabelverloop voor Opname 1 aan en test de looproute op de plattegrond. 2) Schakel naar Opname 2, verplaats de camera, leg de kabel opnieuw veilig en test de looproute opnieuw!'
         }
       };
     }
-    resetState();
+    resetState('halB');
+
+    function curLoc() { return LOCATIONS[state.locId]; }
+
+    function isPhaseCableSafe() {
+      var loc = curLoc();
+      var route = loc.cableRoutes[state.cableRoute];
+      var camOk = state.shootPhase === 1 ? state.camPos === 'pos1' : state.camPos === loc.targetCam2;
+      return Boolean(route && route.safe && camOk);
+    }
 
     function callsheetOk() {
       return state.callsheetOrder[0] === 'setup' && state.callsheetOrder[1] === 'interview' && state.callsheetOrder[2] === 'broll' && state.crewSynced;
     }
 
     function doneCount() {
-      return (state.cableSafe ? 1 : 0) + (state.acousticsOk ? 1 : 0) + (state.lightOk ? 1 : 0) + (state.rightsOk ? 1 : 0) + (callsheetOk() ? 1 : 0);
+      var loc = curLoc();
+      return (state.routeChecked1 ? 1 : 0) +
+        (state.routeChecked2 ? 1 : 0) +
+        (state.envChoice === loc.targetEnv ? 1 : 0) +
+        (state.rightsChoice === loc.targetRights ? 1 : 0) +
+        (callsheetOk() ? 1 : 0);
     }
 
     function renderFloorplanSvg() {
-      /* Geheel overlapvrij gepositioneerd:
-         Podium: x=28..162, Looppad: x=176..278,
-         Interviewset initieel: x=330..464, y=148..220 (ruim vrij van Airco op x=500..608!)
-         Interviewset na herstel akoestiek: x=312..446, y=68..138 */
-      var intX = state.acousticsOk ? 312 : 330;
-      var intY = state.acousticsOk ? 68 : 148;
-      var intCx = intX + 67;
-      var lampX = intX + 4;
-      var lampY = intY + 34;
+      var loc = curLoc();
+      var w = loc.walkway;
+      var st = loc.stage;
+      var cam = loc.camPositions[state.camPos] || loc.camPositions.pos1;
+      var route = loc.cableRoutes[state.cableRoute] || loc.cableRoutes.direct;
+      var curPath = state.shootPhase === 1 ? route.path1 : route.path2;
+      var phaseVerified = state.shootPhase === 1 ? state.routeChecked1 : state.routeChecked2;
+
+      /* Kabelkleur neutraal vóór looptest (geen vooraf goed/fout kleurweggever!) */
+      var cableStroke = state.walkerBlocked ? '#DC2626' : (phaseVerified ? '#15803D' : '#0284C7');
+      var cableDash = route.id === 'direct' ? '6 4' : (route.id === 'tape' ? '3 3' : '0');
+
+      /* Geanimeerde crew/bezoeker-silhouet langs looppad (y van entryY naar exitY) */
+      var walkCx = w.x + w.w / 2;
+      var walkerMarkup = '';
+      if (state.walkerStep > 0) {
+        var frac = state.walkerStep / 5;
+        var wy = Math.round(w.entryY - frac * (w.entryY - (w.exitY + 26)));
+        if (state.walkerBlocked && route.tripPt) {
+          wy = state.camPos === 'trap' ? 118 : route.tripPt.y;
+        }
+        walkerMarkup =
+          '<g>' +
+            '<circle cx="' + walkCx + '" cy="' + (wy - 9) + '" r="6" fill="' + (state.walkerBlocked ? '#DC2626' : '#15803D') + '"/>' +
+            '<rect x="' + (walkCx - 7) + '" y="' + (wy - 2) + '" width="14" height="14" rx="4" fill="' + (state.walkerBlocked ? '#DC2626' : '#15803D') + '"/>' +
+            (state.walkerBlocked
+              ? '<rect class="svg-pulse" x="' + (walkCx - 48) + '" y="' + (wy + 16) + '" width="96" height="18" rx="4" fill="#FEF2F2" stroke="#DC2626"/>' +
+                '<text x="' + walkCx + '" y="' + (wy + 28) + '" fill="#991B1B" font-size="8.2" font-weight="700" text-anchor="middle">' + (state.camPos === 'trap' ? '! UITGANG BLOK' : '! STRUIKELPUNT') + '</text>'
+              : (state.walkerStep === 5
+                  ? '<rect x="' + (walkCx - 44) + '" y="' + (wy + 16) + '" width="88" height="17" rx="4" fill="#ECFDF5" stroke="#15803D"/>' +
+                    '<text x="' + walkCx + '" y="' + (wy + 27.5) + '" fill="#15803D" font-size="8" font-weight="700" text-anchor="middle">✓ ROUTE VRIJ</text>'
+                  : '')) +
+          '</g>';
+      }
+
+      /* Klikbare camera-doelstippen op de plattegrond tijdens Opname 2 */
+      var posMarkers = '';
+      if (state.shootPhase === 2) {
+        ['pos1', 'pos2', 'trap'].forEach(function (pid) {
+          var p = loc.camPositions[pid];
+          var isHere = state.camPos === pid;
+          posMarkers +=
+            '<g class="svg-clickable" data-set-cam="' + pid + '">' +
+              '<circle cx="' + p.x + '" cy="' + p.y + '" r="16" fill="' + (isHere ? '#DBEAFE' : '#F8FAFC') + '" stroke="' + (isHere ? '#1D4ED8' : '#64748B') + '" stroke-width="' + (isHere ? '2.4' : '1.4') + '" stroke-dasharray="' + (isHere ? '0' : '3 2') + '"/>' +
+              '<text x="' + p.x + '" y="' + (p.y + 26) + '" fill="#1E293B" font-size="7.6" font-weight="700" text-anchor="middle">' + C.esc(p.short) + '</text>' +
+            '</g>';
+        });
+      }
 
       return (
         '<div class="svg-frame light">' +
-          '<svg viewBox="0 0 640 282" role="img" aria-label="Klikbare locatieplattegrond Hal B Spoorpark zonder overlap">' +
-            '<rect width="640" height="282" fill="#F8FAFC"/>' +
-            '<rect x="16" y="16" width="608" height="250" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>' +
-            '<text x="30" y="36" fill="#36404D" font-size="11.5" font-weight="700">HAL B (SPOORPARK — FICTIEF) · KLIK OP EEN KNELPUNT</text>' +
-
-            /* Podium links */
-            '<rect x="28" y="52" width="134" height="90" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>' +
-            '<text x="95" y="92" fill="#312E81" font-size="11.5" font-weight="700" text-anchor="middle">PODIUM</text>' +
-            '<text x="95" y="108" fill="#4338CA" font-size="9.5" text-anchor="middle">230V stroompunt</text>' +
-            '<circle cx="154" cy="126" r="5" fill="#4338CA"/>' +
-
-            /* Looppad midden */
-            '<rect x="176" y="52" width="102" height="198" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="5 4"/>' +
-            '<text x="227" y="70" fill="#475569" font-size="9.5" font-weight="700" text-anchor="middle">LOOPPAD CREW</text>' +
-            '<text x="227" y="228" fill="#475569" font-size="9.5" font-weight="700" text-anchor="middle">INGANG HAL B</text>' +
-
-            /* Zonlichtstralen vanaf raam rechtsboven */
-            (!state.lightOk
-              ? '<polygon points="468,26 592,26 484,154 366,154" fill="#F59E0B" opacity="0.16"/>'
-              : '<polygon points="468,26 592,26 540,92 430,92" fill="#22C55E" opacity="0.10"/>') +
-
-            /* Raam rechtsboven (klikbaar) */
-            '<g class="svg-clickable" data-focus-card="light">' +
-              '<rect x="466" y="12" width="128" height="12" rx="2" fill="' + (state.lightOk ? '#15803D' : '#F59E0B') + '"/>' +
-              '<rect x="454" y="28" width="152" height="22" rx="4" fill="' + (state.lightOk ? '#ECFDF5' : '#FFFBEB') + '" stroke="' + (state.lightOk ? '#15803D' : '#B45309') + '"/>' +
-              '<text x="530" y="43" fill="' + (state.lightOk ? '#15803D' : '#B45309') + '" font-size="9.5" font-weight="700" text-anchor="middle">' +
-                (state.lightOk ? '✓ DIFFUSIE + 45° HOEK' : '! HARD TEGENLICHT') +
-              '</text>' +
-            '</g>' +
-
-            /* Stroomkabel netjes aangesloten van Podium (154,126) naar Lamp bij Interviewset */
-            '<g class="svg-clickable" data-focus-card="cable">' +
-              (state.cableSafe
-                ? '<path d="M154 126 L166 126 L166 250 L300 250 L300 ' + lampY + ' L' + lampX + ' ' + lampY + '" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linejoin="round"/>' +
-                  '<rect x="190" y="241" width="74" height="18" rx="3" fill="#15803D"/>' +
-                  '<text x="227" y="253" fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">✓ KABELBRUG</text>'
-                : '<path d="M154 126 L' + lampX + ' ' + lampY + '" fill="none" stroke="#991B1B" stroke-width="4" stroke-dasharray="6 4"/>' +
-                  '<rect class="svg-pulse" x="176" y="132" width="104" height="22" rx="4" fill="#FEF2F2" stroke="#991B1B"/>' +
-                  '<text x="228" y="147" fill="#991B1B" font-size="9" font-weight="700" text-anchor="middle">! STRUIKELGEVAAR</text>') +
-            '</g>' +
-
-            /* Airco / Ventilatie-unit rechtsonder (ruim gescheiden op x=500..610!) */
-            '<g class="svg-clickable" data-focus-card="acoustics">' +
-              (!state.acousticsOk
-                ? '<path d="M494 184 Q484 198 494 212 M484 176 Q470 198 484 220" fill="none" stroke="#DC2626" stroke-width="2" class="svg-pulse"/>'
-                : '') +
-              '<rect x="500" y="166" width="110" height="66" rx="6" fill="' + (state.acousticsOk ? '#ECFDF5' : '#FEF2F2') + '" stroke="' + (state.acousticsOk ? '#15803D' : '#991B1B') + '" stroke-width="1.8"/>' +
-              '<text x="555" y="193" fill="#36404D" font-size="10" font-weight="700" text-anchor="middle">AIRCO / VENT.</text>' +
-              '<text x="555" y="211" fill="' + (state.acousticsOk ? '#15803D' : '#991B1B') + '" font-size="9.5" font-weight="700" text-anchor="middle">' +
-                (state.acousticsOk ? '✓ UIT (30 min)' : '! 58 dB BROM') +
-              '</text>' +
-            '</g>' +
-
-            /* Interviewset met camera- & lampicoon (nooit overlappend met Airco!) */
-            '<rect x="' + intX + '" y="' + intY + '" width="134" height="72" rx="8" fill="' + (state.acousticsOk && state.lightOk ? '#ECFDF5' : '#EFF6FF') + '" stroke="' + (state.acousticsOk && state.lightOk ? '#15803D' : '#2563EB') + '" stroke-width="2"/>' +
-            '<circle cx="' + (intX + 16) + '" cy="' + (intY + 20) + '" r="6" fill="#F59E0B"/>' +
-            '<polygon points="' + (intX + 108) + ',' + (intY + 14) + ' ' + (intX + 124) + ',' + (intY + 14) + ' ' + (intX + 116) + ',' + (intY + 26) + '" fill="#1E293B"/>' +
-            '<text x="' + intCx + '" y="' + (intY + 40) + '" fill="#1E293B" font-size="10.5" font-weight="700" text-anchor="middle">INTERVIEWSET</text>' +
-            '<text x="' + intCx + '" y="' + (intY + 56) + '" fill="#475569" font-size="9" text-anchor="middle">' +
-              (state.acousticsOk ? 'Stille hoek · 45° licht' : 'Dicht bij airco &amp; raam') +
+          '<svg viewBox="0 0 640 296" role="img" aria-label="Interactieve locatieplattegrond met verplaatsbare camera, kabelverloop en looproute-controle">' +
+            '<rect width="640" height="296" fill="#F8FAFC"/>' +
+            '<rect x="14" y="14" width="612" height="268" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>' +
+            '<text x="26" y="34" fill="#36404D" font-size="10.5" font-weight="700">' + C.esc(loc.title) + ' · OPNAME ' + state.shootPhase + ' VAN 2</text>' +
+            '<text x="612" y="34" fill="#475569" font-size="9" font-weight="700" text-anchor="end">' +
+              (state.shootPhase === 1 ? 'Opname 1: Basisopstelling' : 'Opname 2: Klik camera-positie & pas kabel aan') +
             '</text>' +
 
-            /* Portretrecht / AVG-balie linksonder (klikbaar) */
-            '<g class="svg-clickable" data-focus-card="rights">' +
-              '<rect x="28" y="168" width="134" height="72" rx="6" fill="' + (state.rightsOk ? '#ECFDF5' : '#FEF2F2') + '" stroke="' + (state.rightsOk ? '#15803D' : '#991B1B') + '" stroke-width="2"/>' +
-              '<text x="95" y="198" fill="#36404D" font-size="10" font-weight="700" text-anchor="middle">PORTRETRECHT / AVG</text>' +
-              '<text x="95" y="217" fill="' + (state.rightsOk ? '#15803D' : '#991B1B') + '" font-size="9" font-weight="700" text-anchor="middle">' +
-                (state.rightsOk ? '✓ QUITCLAIMS OK' : '✕ GEEN TOESTEMMING') +
-              '</text>' +
+            /* Looppad & Nooduitgang */
+            '<rect x="' + w.x + '" y="' + w.y + '" width="' + w.w + '" height="' + w.h + '" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="5 4"/>' +
+            '<rect x="' + (w.x + 8) + '" y="' + (w.y - 4) + '" width="' + (w.w - 16) + '" height="20" rx="3" fill="#065F46"/>' +
+            '<text x="' + walkCx + '" y="' + (w.y + 9) + '" fill="#FFFFFF" font-size="8.2" font-weight="700" text-anchor="middle">NOODUITGANG ↑</text>' +
+            '<line x1="' + walkCx + '" y1="' + (w.entryY - 22) + '" x2="' + walkCx + '" y2="' + (w.exitY + 14) + '" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+            '<text x="' + walkCx + '" y="' + (w.entryY - 6) + '" fill="#475569" font-size="8" font-weight="700" text-anchor="middle">INGANG / LOOPPAD</text>' +
+
+            /* Podium / Werkbank met 230V stroompunt + haspel-icoon */
+            '<rect x="' + st.x + '" y="' + st.y + '" width="' + st.w + '" height="' + st.h + '" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.6"/>' +
+            '<text x="' + (st.x + st.w / 2) + '" y="' + (st.y + 38) + '" fill="#312E81" font-size="10.5" font-weight="700" text-anchor="middle">' + C.esc(st.label) + '</text>' +
+            '<text x="' + (st.x + st.w / 2) + '" y="' + (st.y + 54) + '" fill="#4338CA" font-size="8.5" text-anchor="middle">' + C.esc(st.sub) + '</text>' +
+            /* 230V Haspel */
+            '<circle cx="' + loc.power.x + '" cy="' + loc.power.y + '" r="8" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.5"/>' +
+            '<circle cx="' + loc.power.x + '" cy="' + loc.power.y + '" r="3" fill="#4338CA"/>' +
+
+            /* Status-tegels links/rechts voor Akoestiek/Licht & AVG (neutraal tot gekozen) */
+            '<rect x="' + (loc.id === 'halB' ? '26' : '494') + '" y="162" width="128" height="46" rx="6" fill="#F8FAFC" stroke="' + (state.envChoice === loc.targetEnv ? '#15803D' : '#94A3B8') + '" stroke-width="1.5"/>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="181" fill="#36404D" font-size="8.5" font-weight="700" text-anchor="middle">GELUID &amp; LICHT</text>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="196" fill="#475569" font-size="8" text-anchor="middle">' + (state.envChoice ? (state.envChoice === loc.targetEnv ? '✓ Beheerst' : 'Gekozen') : 'Nog bepalen') + '</text>' +
+
+            '<rect x="' + (loc.id === 'halB' ? '26' : '494') + '" y="216" width="128" height="46" rx="6" fill="#F8FAFC" stroke="' + (state.rightsChoice === loc.targetRights ? '#15803D' : '#94A3B8') + '" stroke-width="1.5"/>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="235" fill="#36404D" font-size="8.5" font-weight="700" text-anchor="middle">PORTRETRECHT / AVG</text>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="250" fill="#475569" font-size="8" text-anchor="middle">' + (state.rightsChoice ? (state.rightsChoice === loc.targetRights ? '✓ Quitclaims OK' : 'Gekozen') : 'Nog bepalen') + '</text>' +
+
+            /* Kabelverloop op de plattegrond */
+            '<path d="' + curPath + '" fill="none" stroke="' + cableStroke + '" stroke-width="4" stroke-linejoin="round" stroke-dasharray="' + cableDash + '"/>' +
+            (route.safe
+              ? '<rect x="' + (walkCx - 34) + '" y="246" width="68" height="16" rx="3" fill="' + (phaseVerified ? '#15803D' : '#0284C7') + '"/><text x="' + walkCx + '" y="257" fill="#FFFFFF" font-size="7.6" font-weight="700" text-anchor="middle">KABELBRUG</text>'
+              : '') +
+
+            /* Camera-posities (klikbaar in Opname 2) + actieve camera met zichtkegel */
+            posMarkers +
+            '<path d="' + cam.fov + '" fill="#2563EB" opacity="0.16"/>' +
+            '<g transform="translate(' + (cam.x - 13) + ',' + (cam.y - 10) + ')">' +
+              '<rect x="0" y="3" width="18" height="13" rx="2" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.2"/>' +
+              '<polygon points="18,6 25,2 25,17 18,13" fill="#2563EB"/>' +
+              '<circle cx="9" cy="9.5" r="3" fill="#38BDF8"/>' +
             '</g>' +
+            (state.shootPhase === 1
+              ? '<text x="' + cam.x + '" y="' + (cam.y + 22) + '" fill="#1E293B" font-size="8" font-weight="700" text-anchor="middle">CAM OPNAME 1</text>'
+              : '') +
+
+            /* Geanimeerde looptest-silhouet */
+            walkerMarkup +
           '</svg>' +
         '</div>'
       );
     }
 
+    function runWalkTest() {
+      stopWalk();
+      var loc = curLoc();
+      var route = loc.cableRoutes[state.cableRoute];
+      var camBlocksExit = state.camPos === 'trap';
+      var camNotMoved = state.shootPhase === 2 && state.camPos === 'pos1';
+
+      if (camNotMoved) {
+        state.errors++;
+        C.playTone('err');
+        state.fb = {
+          type: 'err',
+          title: 'Camera nog niet verplaatst voor Opname 2',
+          text: 'Verplaats de camera eerst op de plattegrond naar het tweede standpunt voordat je het nieuwe kabelverloop en de looproute test.'
+        };
+        render();
+        return;
+      }
+
+      var hasHazard = camBlocksExit || !route.safe;
+      state.walkerStep = 1;
+      state.walkerBlocked = false;
+      render();
+
+      walkTimer = setInterval(function () {
+        if (hasHazard && state.walkerStep >= 2) {
+          stopWalk();
+          state.walkerBlocked = true;
+          state.errors++;
+          if (state.shootPhase === 1) state.routeChecked1 = false;
+          else state.routeChecked2 = false;
+          C.playTone('err');
+          state.fb = {
+            type: 'err',
+            title: camBlocksExit ? 'VEILIGHEIDSBLOKKADE: statief blokkeert nooduitgang!' : 'VEILIGHEIDSBLOKKADE: struikel- of hittegevaar op het looppad!',
+            text: camBlocksExit
+              ? 'Op deze positie blokkeert het camerastatief de vluchtroute naar de nooduitgang. Kies een veilige opnamepositie buiten het looppad.'
+              : 'De looptest stopt op het kabelknelpunt! Een losse kabel, schilderstape of half opgerolde haspel over het looppad is onveilig (Arbo). Pas het kabelverloop aan en test opnieuw.'
+          };
+          render();
+          return;
+        }
+        if (state.walkerStep < 5) {
+          state.walkerStep++;
+          render();
+        } else {
+          stopWalk();
+          if (state.shootPhase === 1) {
+            state.routeChecked1 = true;
+            state.fb = {
+              type: 'ok',
+              title: 'Looproute Opname 1 veilig vrij! Ga door naar Opname 2',
+              text: 'De vluchtroute is vrij en de kabel ligt veilig. Klik nu op "Opname 2: Camera verplaatsen →" om de set voor het tweede standpunt aan te passen.'
+            };
+          } else {
+            state.routeChecked2 = true;
+            state.fb = {
+              type: 'ok',
+              title: 'Looproute Opname 2 veilig vrij na cameraverplaatsing!',
+              text: 'Camera staat buiten de vluchtroute en het nieuwe kabelverloop houdt de nooduitgang vrij. Rond nu eventueel nog de overige punten af en geef de draaidag vrij.'
+            };
+          }
+          C.playTone('ok');
+          render();
+        }
+      }, 140);
+    }
+
     function renderCallsheet() {
       var labels = {
-        setup: 'Opbouw licht, camera & soundcheck (Daan + Laila)',
-        interview: 'Interview festivaldirecteur + dialoogopname',
-        broll: 'B-roll publiek & podiumsfeer'
+        setup: 'Opbouw, kabelbrug & soundcheck (Daan + Laila)',
+        interview: 'Opname 1: Interview / hoofdshot',
+        broll: 'Opname 2: Verplaatst standpunt & B-roll'
       };
       var times = ['09:00–10:30', '10:30–12:00', '12:30–14:30'];
       return (
         '<div class="card">' +
-          '<h3 class="card-title">5. Callsheet-tijdlijn &amp; teamafstemming <span class="pill ' + (callsheetOk() ? 'pill-ok' : 'pill-warn') + '">' + (callsheetOk() ? '✓ Afgestemd' : '! Volgorde') + '</span></h3>' +
-          '<p class="card-sub">Zet de draaiblokken logisch (zonder slepen: Eerder/Later) en bevestig het overleg met regisseur Daan Hofman en geluidstechnicus Laila Yilmaz.</p>' +
+          '<h3 class="card-title">4. Callsheet &amp; crew-overleg <span class="pill ' + (callsheetOk() ? 'pill-ok' : 'pill-warn') + '">' + (callsheetOk() ? '✓ Afgestemd' : 'Volgorde') + '</span></h3>' +
           '<div class="choice-list">' +
             state.callsheetOrder.map(function (id, idx) {
               return (
-                '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;">' +
-                  '<div style="font-size:.9rem;"><strong>' + times[idx] + '</strong> — ' + C.esc(labels[id]) + '</div>' +
-                  '<div style="display:flex;gap:6px;">' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;">' +
+                  '<div style="font-size:.86rem;"><strong>' + times[idx] + '</strong> — ' + C.esc(labels[id]) + '</div>' +
+                  '<div style="display:flex;gap:5px;">' +
                     '<button type="button" class="btn btn-sm btn-secondary" data-move-cs="' + idx + ':-1"' + (idx === 0 ? ' disabled' : '') + ' data-testid="ex2-cs-up-' + idx + '">← Eerder</button>' +
                     '<button type="button" class="btn btn-sm btn-secondary" data-move-cs="' + idx + ':1"' + (idx === 2 ? ' disabled' : '') + ' data-testid="ex2-cs-down-' + idx + '">Later →</button>' +
                   '</div>' +
@@ -1552,9 +1776,9 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
               );
             }).join('') +
           '</div>' +
-          '<div style="margin-top:10px;">' +
+          '<div style="margin-top:8px;">' +
             '<button type="button" class="btn btn-sm ' + (state.crewSynced ? 'btn-ok' : 'btn-tech') + '" data-action="sync-crew" data-testid="ex2-sync-crew">' +
-              (state.crewSynced ? '✓ Callsheet bevestigd met Daan & Laila' : 'Bevestig callsheet-overleg met Daan & Laila') +
+              (state.crewSynced ? '✓ Callsheet bevestigd met Daan & Laila' : 'Bevestig callsheet met Daan & Laila') +
             '</button>' +
           '</div>' +
         '</div>'
@@ -1562,6 +1786,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     }
 
     function render() {
+      var loc = curLoc();
       var html = C.renderChrome({
         code: 'B1-K1-W1 · B1-K1-W5',
         pdfPage: 'p. 8–9, 11',
@@ -1572,78 +1797,103 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         onBack: opts.onBack
       });
 
+      /* Locatievariant + Opname-schakelaar + optionele hint */
+      html +=
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Locatie en opname">' +
+            '<button type="button" class="btn btn-sm ' + (state.locId === 'halB' ? 'btn-tech' : 'btn-secondary') + '" data-switch-loc="halB" data-testid="ex2-loc-halB">' + C.esc(LOCATIONS.halB.tabLabel) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.locId === 'halC' ? 'btn-tech' : 'btn-secondary') + '" data-switch-loc="halC" data-testid="ex2-loc-halC">' + C.esc(LOCATIONS.halC.tabLabel) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.shootPhase === 1 ? 'btn-tech' : 'btn-secondary') + '" data-set-phase="1" data-testid="ex2-phase-1">' + (state.routeChecked1 ? '✓ ' : '') + 'Opname 1</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.shootPhase === 2 ? 'btn-tech' : 'btn-secondary') + '" data-set-phase="2" data-testid="ex2-phase-2">' + (state.routeChecked2 ? '✓ ' : '') + 'Opname 2 (verplaats camera)</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex2-hint-btn">' +
+            (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
+          '</button>' +
+        '</div>';
+
+      if (state.showHint) {
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex2-hint-panel"><strong>Hint:</strong> Houd het middenpad naar de nooduitgang altijd vrij van kabels en statieven. Verplaats in Opname 2 eerst de camera naar het veilige tweede standpunt, leg de kabel opnieuw langs de wand met kabelbrug en voer de looptest uit.</div>';
+      }
+
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
           renderFloorplanSvg() +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
+            '<button type="button" class="btn btn-sm btn-tech" data-action="test-walk" data-testid="ex2-test-walk">▶ Looproute controleren (Opname ' + state.shootPhase + ')</button>' +
+            (state.shootPhase === 1 && state.routeChecked1
+              ? '<button type="button" class="btn btn-sm btn-primary" data-set-phase="2" data-testid="ex2-go-phase2">Opname 2: Camera verplaatsen →</button>'
+              : '') +
+          '</div>' +
           (!state.done
-            ? '<div class="card" style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-                '<div><strong>Vrijgave draaidag (veiligheids- &amp; rechtengate):</strong><br><small style="color:#5A6676">Kabelveiligheid (Arbo) én portretrecht (AVG) zijn verplicht vóór vrijgave.</small></div>' +
+            ? '<div class="card" style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+                '<div><strong>Vrijgave draaidag (veiligheids- &amp; rechtengate):</strong><br><small style="color:#5A6676">Beide opnames (incl. looptest) en portretrecht moeten akkoord zijn.</small></div>' +
                 '<button type="button" class="btn btn-primary" data-action="release-shoot" data-testid="ex2-release">Draaidag vrijgeven ✓</button>' +
               '</div>'
             : '') +
-          '<div class="card" style="margin-top:12px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex2') + '</div>' +
+          '<div class="card" style="margin-top:10px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex2') + '</div>' +
         '</div>';
 
       var rightCol;
       if (state.done) {
+        var otherLoc = state.locId === 'halB' ? 'halC' : 'halB';
         rightCol =
-          '<div class="card">' +
-            '<h3 class="card-title">✓ Draaidag Hal B veilig en compleet vrijgegeven!</h3>' +
-            '<p>Stroomkabels zijn veilig omgelegd en afgedekt, akoestiek en tegenlicht zijn opgelost, AVG-portretrechten zijn geborgd en de callsheet is afgestemd met de crew.</p>' +
+          '<div class="card" data-testid="ex2-complete">' +
+            '<h3 class="card-title">✓ Draaidag ' + C.esc(loc.tabLabel) + ' veilig vrijgegeven!</h3>' +
+            '<p>Je hebt voor zowel Opname 1 als de verplaatste camera bij Opname 2 het kabelverloop veilig aangepast, de looproute op de plattegrond gecontroleerd, licht/geluid en AVG geregeld en de callsheet afgestemd.</p>' +
             '<p><strong>Resultaat:</strong> 5/5 preproductiepunten groen · Fouten: ' + state.errors + '</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="reset-ex">Nogmaals oefenen</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-switch-loc="' + otherLoc + '" data-testid="ex2-try-other">Oefen variant: ' + C.esc(LOCATIONS[otherLoc].tabLabel) + ' →</button>' +
+              '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
       } else {
-        /* Gehusselde posities (B / A / B / A) — opgeloste kaarten klappen compact & veilig dicht */
+        var routeList = Object.keys(loc.cableRoutes).map(function (rk) { return loc.cableRoutes[rk]; });
         rightCol =
-          (state.cableSafe
-            ? '<div class="card card-resolved" data-card-id="cable"><div class="card-title" style="margin:0;">✓ 1. Stroom &amp; kabelveiligheid <span class="pill pill-ok">Veilig (Arbo)</span></div><small style="color:#166534;">Haspel afgerold, kabel langs wand en afgedekt met kabelbrug.</small></div>'
-            : '<div class="card' + (state.focusCard === 'cable' ? ' highlight-focus' : '') + '" data-card-id="cable">' +
-                '<h3 class="card-title">1. Stroom &amp; kabelveiligheid <span class="pill pill-err">✕ Verplicht herstel</span></h3>' +
-                '<p class="card-sub">De 230V-kabel vanaf het podium kruist het crewlooppad.</p>' +
+          (state.shootPhase === 2
+            ? '<div class="card">' +
+                '<h3 class="card-title">1. Verplaats camera voor Opname 2 <span class="pill ' + (state.camPos === loc.targetCam2 ? 'pill-ok' : 'pill-warn') + '">' + (state.camPos === 'pos1' ? 'Nog op Pos A' : C.esc(loc.camPositions[state.camPos].short)) + '</span></h3>' +
+                '<p class="card-sub">Klik op een positie in de plattegrond of kies hieronder. Let op de nooduitgang!</p>' +
                 '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="cable:bad" data-testid="ex2-cable-bad"><span class="choice-marker">A</span><span>Kabel dwars over het looppad vastplakken met schilderstape en de haspel half opgerold laten.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="cable:ok" data-testid="ex2-cable-ok"><span class="choice-marker">B</span><span>Haspel volledig afrollen, kabel langs de wand omleggen en afdekken met kabelbrug/gaffertape.</span></button>' +
+                  ['pos2', 'trap'].map(function (pid, idx) {
+                    var p = loc.camPositions[pid];
+                    var sel = state.camPos === pid;
+                    return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-cam="' + pid + '" data-testid="ex2-cam-' + pid + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B'][idx] + '</span><span>' + C.esc(p.label) + '</span></button>';
+                  }).join('') +
                 '</div>' +
-              '</div>') +
+              '</div>'
+            : '') +
 
-          (state.rightsOk
-            ? '<div class="card card-resolved" data-card-id="rights"><div class="card-title" style="margin:0;">✓ 2. Portretrecht / AVG <span class="pill pill-ok">Geregeld</span></div><small style="color:#166534;">Quitclaims en zichtbare opnamemelding bij de ingang geborgd.</small></div>'
-            : '<div class="card' + (state.focusCard === 'rights' ? ' highlight-focus' : '') + '" data-card-id="rights">' +
-                '<h3 class="card-title">2. Portretrecht / AVG <span class="pill pill-err">✕ Verplicht herstel</span></h3>' +
-                '<p class="card-sub">Bezoekers en geïnterviewden komen herkenbaar in beeld voor de online promo.</p>' +
-                '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="rights:ok" data-testid="ex2-rights-ok"><span class="choice-marker">A</span><span>Quitclaims laten tekenen door geïnterviewden/figuranten + duidelijke opnamemelding bij de ingang.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="rights:bad" data-testid="ex2-rights-bad"><span class="choice-marker">B</span><span>Alleen de festivaldirecteur laten tekenen; herkenbare bezoekers vallen onder de sfeerbeelden.</span></button>' +
-                '</div>' +
-              '</div>') +
+          '<div class="card">' +
+            '<h3 class="card-title">' + (state.shootPhase === 2 ? '2.' : '1.') + ' Kabelverloop (Opname ' + state.shootPhase + ') <span class="pill ' + ((state.shootPhase === 1 ? state.routeChecked1 : state.routeChecked2) ? 'pill-ok' : 'pill-warn') + '">' + ((state.shootPhase === 1 ? state.routeChecked1 : state.routeChecked2) ? '✓ Getest & vrij' : 'Test looproute') + '</span></h3>' +
+            '<p class="card-sub">Pas het kabelverloop vanaf het 230V-stroompunt aan en klik links op <em>Looproute controleren</em>.</p>' +
+            '<div class="choice-list">' +
+              routeList.map(function (r, idx) {
+                var sel = state.cableRoute === r.id;
+                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-cable="' + r.id + '" data-testid="ex2-cable-' + r.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B', 'C'][idx] + '</span><span>' + C.esc(r.label) + '</span></button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
 
-          (state.acousticsOk
-            ? '<div class="card card-resolved" data-card-id="acoustics"><div class="card-title" style="margin:0;">✓ 3. Akoestiek <span class="pill pill-ok">Stil</span></div><small style="color:#166534;">Interviewset verplaatst naar stille hoek en airco 30 min uitgezet met Laila.</small></div>'
-            : '<div class="card' + (state.focusCard === 'acoustics' ? ' highlight-focus' : '') + '" data-card-id="acoustics">' +
-                '<h3 class="card-title">3. Akoestiek <span class="pill pill-warn">! Brom 58 dB</span></h3>' +
-                '<p class="card-sub">De ventilatie-unit naast de interviewhoek geeft een constante lage brom.</p>' +
-                '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="acoustics:bad" data-testid="ex2-acoustics-bad"><span class="choice-marker">A</span><span>Op dezelfde plek opnemen met een extra harde ruisonderdrukking (denoiser) in de montage.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="acoustics:ok" data-testid="ex2-acoustics-ok"><span class="choice-marker">B</span><span>Interview verplaatsen naar de stille hoek + met locatiebeheer en Laila de airco 30 min uitzetten.</span></button>' +
-                '</div>' +
-              '</div>') +
-
-          (state.lightOk
-            ? '<div class="card card-resolved" data-card-id="light"><div class="card-title" style="margin:0;">✓ 4. Licht &amp; tegenlicht <span class="pill pill-ok">Beheerst</span></div><small style="color:#166534;">Diffusiedoek geplaatst en opstelling 45° gedraaid met eigen key- en fill-licht.</small></div>'
-            : '<div class="card' + (state.focusCard === 'light' ? ' highlight-focus' : '') + '" data-card-id="light">' +
-                '<h3 class="card-title">4. Licht &amp; tegenlicht <span class="pill pill-warn">! Tegenlicht</span></h3>' +
-                '<p class="card-sub">Felle middagzon schijnt recht achter de geïnterviewde door het raam.</p>' +
-                '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="light:ok" data-testid="ex2-light-ok"><span class="choice-marker">A</span><span>Diffusie-/verduisteringsdoek plaatsen en opstelling 45° draaien met eigen key- en fill-licht.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="light:bad" data-testid="ex2-light-bad"><span class="choice-marker">B</span><span>Automatische belichting op het raam zetten zodat de achtergrond niet uitbrandt.</span></button>' +
-                '</div>' +
-              '</div>') +
+          '<div class="card">' +
+            '<h3 class="card-title">3. Geluid/licht &amp; Portretrecht (AVG)</h3>' +
+            '<div style="display:grid;gap:10px;">' +
+              '<div><strong style="font-size:.86rem;">Akoestiek &amp; licht op locatie:</strong><div class="choice-list" style="margin-top:6px;">' +
+                loc.envOpts.map(function (o, idx) {
+                  var sel = state.envChoice === o.id;
+                  return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-env="' + o.id + '" data-testid="ex2-' + o.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B'][idx] + '</span><span>' + C.esc(o.text) + '</span></button>';
+                }).join('') +
+              '</div></div>' +
+              '<div><strong style="font-size:.86rem;">Portretrecht / AVG (verplichte gate):</strong><div class="choice-list" style="margin-top:6px;">' +
+                loc.rightsOpts.map(function (o, idx) {
+                  var sel = state.rightsChoice === o.id;
+                  return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-rights="' + o.id + '" data-testid="ex2-' + o.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B'][idx] + '</span><span>' + C.esc(o.text) + '</span></button>';
+                }).join('') +
+              '</div></div>' +
+            '</div>' +
+          '</div>' +
           renderCallsheet();
       }
 
@@ -1652,8 +1902,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { resetState(); render(); },
-        onBack: opts.onBack
+        onReset: function () { resetState(state.locId); render(); },
+        onBack: opts.onBack ? function () { stopWalk(); opts.onBack(); } : null
       });
 
       root.querySelectorAll('[data-term-toggle]').forEach(function (btn) {
@@ -1665,36 +1915,89 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      /* Directe klik op hotspots in de SVG-plattegrond */
-      root.querySelectorAll('[data-focus-card]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          state.focusCard = el.getAttribute('data-focus-card');
+      var hintBtn = root.querySelector('[data-action="toggle-hint"]');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
           C.playTone('click');
           render();
-          var target = root.querySelector('[data-card-id="' + state.focusCard + '"]');
-          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      root.querySelectorAll('[data-switch-loc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          C.playTone('click');
+          resetState(btn.getAttribute('data-switch-loc'));
+          render();
         });
       });
 
-      root.querySelectorAll('[data-fix]').forEach(function (btn) {
+      root.querySelectorAll('[data-set-phase]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var parts = btn.getAttribute('data-fix').split(':');
-          var cat = parts[0], res = parts[1];
-          state.focusCard = cat;
-          if (res === 'ok') {
-            if (cat === 'cable') { state.cableSafe = true; state.fb = { type: 'ok', title: 'Kabelveiligheid hersteld', text: 'De 230V-kabel loopt veilig langs de wand met kabelbrug en de haspel is volledig afgerold.' }; }
-            if (cat === 'rights') { state.rightsOk = true; state.fb = { type: 'ok', title: 'Portretrecht / AVG geregeld', text: 'Quitclaims en opnamemelding zijn geborgd vóór de opnames.' }; }
-            if (cat === 'acoustics') { state.acousticsOk = true; state.fb = { type: 'ok', title: 'Akoestiek opgelost', text: 'De interviewset staat in de stille hoek en de airco staat uit tijdens het opnemen.' }; }
-            if (cat === 'light') { state.lightOk = true; state.fb = { type: 'ok', title: 'Tegenlicht onder controle', text: 'Met diffusie en een 45°-hoek blijft het gezicht mooi doortekend.' }; }
-            C.playTone('ok');
-          } else {
-            state.errors++;
-            C.playTone('err');
-            if (cat === 'cable') state.fb = { type: 'err', title: 'Veiligheidsfout (Arbo) — herstel vereist!', text: 'Schilderstape laat los (struikelgevaar) en een half opgerolde haspel kan door spoelwerking oververhit raken. Kies optie B.' };
-            if (cat === 'rights') state.fb = { type: 'err', title: 'Rechtenfout (AVG/portretrecht) — herstel vereist!', text: 'Ook herkenbare bezoekers in een commerciële promo vallen onder portretrecht/AVG. Zorg voor quitclaims én opnamemelding (optie A).' };
-            if (cat === 'acoustics') state.fb = { type: 'err', title: 'Geluidsfout: brom is niet schoon weg te filteren', text: 'Zware denoiser op 58 dB brom vervormt de stem ("onderwatergeluid"). Los het op de set op (optie B).' };
-            if (cat === 'light') state.fb = { type: 'err', title: 'Belichtingsfout: donker silhouet', text: 'Belichten op het felle raam maakt het gezicht van de geïnterviewde veel te donker. Kies optie A.' };
+          stopWalk();
+          var ph = parseInt(btn.getAttribute('data-set-phase'), 10);
+          state.shootPhase = ph;
+          state.walkerStep = 0;
+          state.walkerBlocked = false;
+          if (ph === 1) {
+            state.camPos = 'pos1';
+          } else if (ph === 2 && !state.routeChecked2) {
+            /* Bij overgang naar Opname 2 moet de student de camera verplaatsen én het nieuwe kabelverloop aanpassen */
+            state.cableRoute = 'direct';
           }
+          C.playTone('click');
+          state.fb = ph === 2
+            ? { type: 'warn', title: 'Opname 2 gestart — verplaats de camera en pas het kabelverloop aan!', text: 'Klik op een nieuwe camerapositie op de plattegrond. Let op: na verplaatsen loopt de kabel opnieuw over het pad tot je hem omlegt en de looproute test.' }
+            : { type: 'info', title: 'Opname 1 actief', text: 'Controleer kabelverloop en looproute voor het eerste opnamestandpunt.' };
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-cam]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          stopWalk();
+          state.camPos = el.getAttribute('data-set-cam');
+          state.walkerStep = 0;
+          state.walkerBlocked = false;
+          if (state.shootPhase === 2) {
+            state.routeChecked2 = false;
+            /* Zodra de camera verplaatst wordt, zie je het kabelverloop direct meeverschuiven */
+          }
+          C.playTone('click');
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-cable]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopWalk();
+          state.cableRoute = btn.getAttribute('data-set-cable');
+          state.walkerStep = 0;
+          state.walkerBlocked = false;
+          if (state.shootPhase === 1) state.routeChecked1 = false;
+          else state.routeChecked2 = false;
+          C.playTone('click');
+          render();
+        });
+      });
+
+      var walkBtn = root.querySelector('[data-action="test-walk"]');
+      if (walkBtn) {
+        walkBtn.addEventListener('click', runWalkTest);
+      }
+
+      root.querySelectorAll('[data-set-env]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.envChoice = btn.getAttribute('data-set-env');
+          C.playTone('click');
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-rights]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.rightsChoice = btn.getAttribute('data-set-rights');
+          C.playTone('click');
           render();
         });
       });
@@ -1708,8 +2011,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             var tmp = state.callsheetOrder[idx];
             state.callsheetOrder[idx] = state.callsheetOrder[target];
             state.callsheetOrder[target] = tmp;
+            state.crewSynced = false;
             C.playTone('click');
-            state.fb = { type: 'info', title: 'Callsheet bijgewerkt', text: 'Controleer of eerst opbouw/soundcheck staat, daarna interview en daarna B-roll.' };
             render();
           }
         });
@@ -1721,7 +2024,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           if (state.callsheetOrder[0] !== 'setup' || state.callsheetOrder[1] !== 'interview') {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Callsheet-volgorde klopt nog niet', text: 'Zet eerst Opbouw & soundcheck op 09:00–10:30, daarna Interview (10:30–12:00) en B-roll (12:30–14:30).' };
+            state.fb = { type: 'err', title: 'Callsheet-volgorde klopt nog niet', text: 'Plan eerst de opbouw & soundcheck, daarna Opname 1 en pas als laatste de verplaatste Opname 2.' };
           } else {
             state.crewSynced = true;
             C.playTone('ok');
@@ -1734,21 +2037,22 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var relBtn = root.querySelector('[data-action="release-shoot"]');
       if (relBtn) {
         relBtn.addEventListener('click', function () {
+          var l = curLoc();
           var blocks = [];
-          if (!state.cableSafe) blocks.push('VEILIGHEIDSBLOKKADE: herstel eerst de 230V-kabel (Arbo).');
-          if (!state.rightsOk) blocks.push('RECHTENBLOKKADE: regel eerst portretrecht/quitclaims (AVG).');
-          if (!state.acousticsOk) blocks.push('Los eerst de ventilatie-brom bij de interviewhoek op.');
-          if (!state.lightOk) blocks.push('Beheers eerst het tegenlicht door het raam.');
-          if (!callsheetOk()) blocks.push('Zet de callsheet in juiste volgorde en bevestig het crew-overleg.');
+          if (!state.routeChecked1) blocks.push('VEILIGHEIDSBLOKKADE (Opname 1): leg de kabel veilig om en doorloop de looptest voor Opname 1.');
+          if (!state.routeChecked2) blocks.push('VEILIGHEIDSBLOKKADE (Opname 2): verplaats de camera, pas het kabelverloop opnieuw aan en doorloop de looptest voor Opname 2.');
+          if (state.rightsChoice !== l.targetRights) blocks.push('RECHTENBLOKKADE: borg eerst portretrecht/quitclaims (AVG) vóór vrijgave.');
+          if (state.envChoice !== l.targetEnv) blocks.push('Los eerst stoorgeluid en verlichting op de set op in plaats van achteraf te corrigeren.');
+          if (!callsheetOk()) blocks.push('Zet de callsheet in logische volgorde en bevestig het crew-overleg.');
           if (blocks.length) {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Vrijgave geblokkeerd — herstel openstaande fouten', text: blocks.join(' ') };
+            state.fb = { type: 'err', title: 'Vrijgave geblokkeerd — herstel openstaande punten', text: blocks.join(' ') };
           } else {
             state.done = true;
             C.playTone('win');
             C.markCompleted('ex2', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 2 voltooid!', text: 'De opnames in Hal B zijn technisch, veilig en organisatorisch voorbereid.' };
+            state.fb = { type: 'ok', title: 'Oefening 2 voltooid!', text: 'Beide cameraposities, het aangepaste kabelverloop, de gecontroleerde vluchtroute, AVG en callsheet zijn volledig op orde.' };
           }
           render();
         });

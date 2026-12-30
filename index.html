@@ -4,9 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AV-productie · Onderwijsgames (KD 23294) · MBO College Hilversum</title>
-  
-  
-  
   <style>
 /* MBO College Hilversum — AV-productie (KD 23294 · P4 AV-specialist 25717) */
 :root {
@@ -60,7 +57,7 @@ html, body {
   padding: 0;
   background: var(--brand-bg);
   color: var(--brand-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -1398,38 +1395,63 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 1: Van briefing naar AV-concept (P4-K1-W1, P4-K1-W2 · PDF p. 20-21) — H33 */
+/* Oefening 1: Van briefing naar AV-concept & storyboard (P4-K1-W1, P4-K1-W2 · PDF p. 20-21) — H87 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
+    { k: 'storyboard', label: 'Storyboard & kadrering', desc: 'Visuele shotvolgorde waarin je per beeld het kader (9:16 / 16:9), de kadrering (WS/MS/CU) en de tijdsduur vooraf vastlegt.' },
     { k: 'debriefing', label: 'Debriefing', desc: 'Korte terugkoppeling waarin je vastlegt wat de opdracht vraagt en welke ontbrekende kaders eerst met de opdrachtgever moeten worden verhelderd.' },
-    { k: 'kader', label: 'Beeldkader (9:16 / 16:9)', desc: 'De beeldverhouding die aansluit bij het hoofdplatform: verticaal (9:16) voor Reels/TikTok, breedbeeld (16:9) voor YouTube en websites.' },
-    { k: 'safezone', label: 'Safe zone', desc: 'Het veilige gebied in het kader waarin tekst, ondertitels en knoppen zichtbaar blijven zonder overlap met app-iconen.' }
+    { k: 'safezone', label: 'Safe zone', desc: 'Het veilige gebied in het kader waarin tekst, ondertitels en knoppen zichtbaar blijven zonder overlap met app-iconen of spelers.' }
   ];
 
-  /* 4 beelden met vergelijkbare tekstlengte (geen lengte- of kleurweggever) */
+  /* 6 gedetailleerde opnamebeelden met zichtbare kadrering (WS / MS / CU) */
   var VISUALS = [
-    { id: 'img-lab', short: 'Werkplaats-totaal', label: 'Rustig totaalshot werkplaats met monteur', role: 'B1' },
-    { id: 'img-crowd', short: 'Podium & publiek', label: 'Snelle openingsbeat bij podium met publiek', role: 'A1' },
-    { id: 'img-demo', short: 'Machine & afspraak', label: 'Close-up machine-uitleg met afspraaklink', role: 'B2' },
-    { id: 'img-ticket', short: 'Quotes & tickets', label: 'Korte bezoekersquotes met ticket-oproep', role: 'A2' }
+    { id: 'img-crowd', short: 'Podium & publiek', scale: 'WS · Totaal', label: 'Totaalshot podium met lichtstralen en publiek' },
+    { id: 'img-backstage', short: 'Artiest & sfeer', scale: 'MS · Medium', label: 'Mediumshot artiest opkomend richting publiek' },
+    { id: 'img-ticket', short: 'Hook & tickets', scale: 'CU · Close-up', label: 'Close-up bezoekersquote met ticket-oproep' },
+    { id: 'img-lab', short: 'Werkplaats-totaal', scale: 'WS · Totaal', label: 'Rustig totaalshot werkplaats met monteur' },
+    { id: 'img-cnc', short: 'CNC-precisie', scale: 'CU · Close-up', label: 'Close-up freesspil en meetklok op metaal' },
+    { id: 'img-demo', short: 'Klant & afspraak', scale: 'MS · Medium', label: 'Mediumshot uitleg met rondleidingslink' }
   ];
 
-  /* Twee casussen met andere doelgroep, ander platform/kader, andere 2 beelden en andere ontbrekende klantvraag */
+  /* Twee casussen met elk twee duren: een gewijzigde duur raakt zichtbaar zowel de volgorde als de opnamekeuze! */
   var CASES = {
     festival: {
       id: 'festival',
       tabLabel: 'Casus A: Spoorpark Festival',
       client: 'Stichting Spoorpark Festival (Sanne Vermeer)',
-      briefing: '“We willen een korte 30s-aftermovie voor bezoekers van 16–24 jaar om volgend jaar tickets te verkopen. De video verschijnt primair op Instagram Reels en TikTok. Over portretrechten en muzieklicenties staat nog niets op papier.”',
-      hint: 'Let op twee zaken in de briefing: (1) op welk scherm kijkt de kijker vooral, en (2) welke juridische randvoorwaarde ontbreekt nog op papier?',
+      visualPool: ['img-crowd', 'img-backstage', 'img-ticket', 'img-lab'],
       targetFrame: '9:16',
-      targetSlot0: 'img-crowd',
-      targetSlot1: 'img-ticket',
       targetQuestion: 'q-rights',
-      /* Opties expres van vrijwel gelijke lengte (~62-68 tekens) en zonder vaste volgorde */
+      durations: {
+        long: {
+          id: 'long',
+          badge: '30s Aftermovie (3 shots)',
+          shortBadge: '30s',
+          briefing: '“We willen een 30s-aftermovie voor bezoekers van 16–24 jaar om volgend jaar tickets te verkopen. De video verschijnt primair op Instagram Reels en TikTok. Bouw de sfeer rustig op (opening → artiestbeleving → ticket-oproep). Over portretrechten en muzieklicenties staat nog niets op papier.”',
+          hint: 'Kijk welk scherm de kijker gebruikt, bouw in 30s op van totaal (sfeer) via medium (beleving) naar close-up (actie), en check wat juridisch nog ontbreekt.',
+          slotCount: 3,
+          timecodes: ['00:00–00:10', '00:10–00:22', '00:22–00:30'],
+          rulerMarks: ['00:00', '00:10', '00:20', '00:30'],
+          slotLabels: ['1. Opening', '2. Opbouw', '3. Actie/CTA'],
+          targetOrder: ['img-crowd', 'img-backstage', 'img-ticket']
+        },
+        short: {
+          id: 'short',
+          badge: '10s Bumper (2 shots)',
+          shortBadge: '10s',
+          briefing: '“DUURWIJZIGING: de klant kort de Reels-video in naar een 10s-bumper! Kijkers scrollen binnen 2 seconden weg. Open direct met de quote/ticket-hook, sluit af met een krachtige podium-knaller en schrap de rustige opbouw. Portretrechten en muzieklicenties staan nog steeds niet op papier.”',
+          hint: 'Bij 10 seconden vervalt het opbouwshot en draait de volgorde om: begin direct met de directe quote/actie-hook en eindig met de energieke totaalshot.',
+          slotCount: 2,
+          timecodes: ['00:00–00:04', '00:04–00:10'],
+          rulerMarks: ['00:00', '00:04', '00:07', '00:10'],
+          slotLabels: ['1. Directe hook', '2. Eindknaller'],
+          targetOrder: ['img-ticket', 'img-crowd']
+        }
+      },
+      /* Opties van vergelijkbare lengte; langste is niet juist */
       questions: [
         { id: 'q-gear', text: 'Welk statiefmerk en welke cameratas verkiest het team op locatie?' },
         { id: 'q-rights', text: 'Zijn quitclaims voor bezoekers en muzieklicenties vooraf geregeld?' },
@@ -1440,12 +1462,35 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       id: 'techniek',
       tabLabel: 'Casus B: TechniekHuis Gooi',
       client: 'TechniekHuis Gooi (Rik van Dijk)',
-      briefing: '“We zoeken een heldere 60s-bedrijfsvideo voor regionale mkb-opdrachtgevers (35–55 jaar) op YouTube en onze website om een rondleiding aan te vragen. Quitclaims en muzieklicentie zijn al rond; opleverdatum en draaihal ontbreken nog.”',
-      hint: 'Vergelijk het hoofdkanaal en de kijker met de vorige casus. Kijk daarna welk praktisch kader in de laatste zin nog openstaat.',
+      visualPool: ['img-lab', 'img-cnc', 'img-demo', 'img-crowd'],
       targetFrame: '16:9',
-      targetSlot0: 'img-lab',
-      targetSlot1: 'img-demo',
       targetQuestion: 'q-plan',
+      durations: {
+        long: {
+          id: 'long',
+          badge: '60s Bedrijfsvideo (3 shots)',
+          shortBadge: '60s',
+          briefing: '“We zoeken een 60s-bedrijfsvideo voor regionale mkb-opdrachtgevers (35–55 jaar) op YouTube en onze website om een rondleiding aan te vragen. Start rustig met overzicht van de werkplaats, toon daarna precisiewerk van dichtbij en sluit af met uitleg + afspraaklink. Rechten zijn rond; opleverdatum en draaihal ontbreken nog.”',
+          hint: 'Kies het breedbeeldkader voor YouTube/website, bouw op van werkplaats-totaal naar CNC-detail en afspraak-CTA, en check het ontbrekende planningskader.',
+          slotCount: 3,
+          timecodes: ['00:00–00:18', '00:18–00:44', '00:44–01:00'],
+          rulerMarks: ['00:00', '00:20', '00:40', '01:00'],
+          slotLabels: ['1. Overzicht', '2. Vakwerk', '3. Afspraak'],
+          targetOrder: ['img-lab', 'img-cnc', 'img-demo']
+        },
+        short: {
+          id: 'short',
+          badge: '15s Teaser (2 shots)',
+          shortBadge: '15s',
+          briefing: '“DUURWIJZIGING: de opdrachtgever wil nu een snelle 15s-website/LinkedIn-teaser (16:9)! Geen tijd voor een lange werkplaats-intro: pak direct aandacht met de close-up precisiefrees en schakel meteen door naar uitleg met rondleidingslink. Opleverdatum en draaihal staan nog open.”',
+          hint: 'Door de kortere duur valt het brede overzichtsshot af: begin direct met de opvallende close-up van het vakwerk en eindig met de afspraaklink.',
+          slotCount: 2,
+          timecodes: ['00:00–00:06', '00:06–00:15'],
+          rulerMarks: ['00:00', '00:05', '00:10', '00:15'],
+          slotLabels: ['1. Aandachtstrekker', '2. Afspraak'],
+          targetOrder: ['img-cnc', 'img-demo']
+        }
+      },
       questions: [
         { id: 'q-known2', text: 'Zijn de portretrechten en muzieklicentie voor deze video al rond?' },
         { id: 'q-edit', text: 'Welke montagesoftware en kleurprofielen gebruikt het AV-montageteam?' },
@@ -1456,124 +1501,214 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
   C.exercises.ex1 = function mountEx1(root, opts) {
     var state;
-    function initCase(caseId, keepConcept) {
+    var playTimer = null;
+
+    function stopPreview() {
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      if (state) state.playing = false;
+    }
+
+    function initState(caseId, durId, keepConcept) {
+      stopPreview();
       var prevFrame = keepConcept && state ? state.frame : '';
-      var prevSlots = keepConcept && state ? state.slots.slice() : [null, null];
-      var prevSolved = state ? Object.assign({}, state.solvedCases) : {};
+      var prevSlots = keepConcept && state ? state.slots.slice() : [null, null, null];
+      var prevQuestion = keepConcept && state ? state.question : '';
+      var prevSolved = state ? Object.assign({}, state.solvedMap) : {};
       var prevErr = keepConcept && state ? state.errors : 0;
+      var sameCase = keepConcept && state && state.caseId === caseId;
+
       state = {
         caseId: caseId,
+        durId: durId || 'long',
         errors: prevErr,
         term: null,
         showHint: false,
+        playing: false,
         frame: prevFrame,
         activeSlot: 0,
         slots: prevSlots,
-        question: '',
+        question: sameCase ? prevQuestion : '',
         doneCurrent: false,
-        solvedCases: prevSolved,
+        solvedMap: prevSolved,
         fb: keepConcept
-          ? { type: 'warn', title: 'Nieuwe briefing geladen — toets je huidige concept!', text: 'Platform en doelgroep zijn gewisseld. Controleer of je kader, twee geplaatste beelden en ontbrekende klantvraag nog passen bij deze nieuwe opdracht.' }
-          : { type: 'info', title: 'Opdracht — Van briefing naar AV-concept (P4-K1-W1 & P4-K1-W2)', text: 'Kies een passend beeldkader, plaats zelf 2 beelden op het storyboard (Opening en Kern/Actie) en kies één ontbrekende klantvraag.' }
+          ? (sameCase
+              ? { type: 'warn', title: 'Duur gewijzigd — herzie je volgorde en opnamekeuze!', text: 'De klant heeft de speelduur aangepast. Controleer direct in je storyboard of het aantal shots, de volgorde en de gekozen opnames nog passen.' }
+              : { type: 'warn', title: 'Nieuwe briefing geladen — toets je huidige concept!', text: 'Platform en doelgroep zijn gewisseld. Controleer of je kader, storyboard-shots en ontbrekende klantvraag nog passen bij deze opdracht.' })
+          : { type: 'info', title: 'Opdracht — Van briefing naar AV-concept & storyboard (P4-K1-W1 & P4-K1-W2)', text: 'Kies het passende beeldkader, plaats je opnames in de juiste storyboard-volgorde (inclusief kadrering) en kies één ontbrekende klantvraag.' }
       };
     }
-    initCase('festival', false);
+    initState('festival', 'long', false);
 
     function curCase() { return CASES[state.caseId]; }
+    function curDur() { return curCase().durations[state.durId]; }
+    function visById(id) { return VISUALS.find(function (v) { return v.id === id; }) || null; }
 
     function doneCount() {
+      var d = curDur();
+      var filled = 0;
+      for (var i = 0; i < d.slotCount; i++) if (state.slots[i]) filled++;
       var n = 0;
       if (state.frame) n++;
-      if (state.slots[0] && state.slots[1]) n++;
+      if (filled === d.slotCount) n++;
       if (state.question) n++;
       return state.doneCurrent ? 3 : Math.min(2, n);
     }
 
-    function drawMiniShot(id, x, y, w, h) {
+    /* Handgetekende AV-scènes met herkenbare kadrering (WS / MS / CU) */
+    function drawSceneArt(id, x, y, w, h) {
       var cx = x + w / 2;
+      var cy = y + h / 2;
       if (!id) {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#0F172A" stroke="#475569" stroke-dasharray="4 3"/>' +
-          '<text x="' + cx + '" y="' + (y + h / 2 + 4) + '" fill="#94A3B8" font-size="9.5" font-weight="700" text-anchor="middle">Leeg beeldslot</text>';
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#0B1220" stroke="#475569" stroke-dasharray="4 3"/>' +
+          '<text x="' + cx + '" y="' + (cy + 3) + '" fill="#64748B" font-size="8.5" font-weight="700" text-anchor="middle">Leeg shot</text>';
       }
       if (id === 'img-crowd') {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#312E81" stroke="#F59E0B" stroke-width="1.5"/>' +
-          '<polygon points="' + (x + 8) + ',' + (y + 4) + ' ' + (cx + 6) + ',' + (y + h - 18) + ' ' + (cx - 12) + ',' + (y + h - 18) + '" fill="#F59E0B" opacity="0.28"/>' +
-          '<polygon points="' + (x + w - 8) + ',' + (y + 4) + ' ' + (cx + 12) + ',' + (y + h - 18) + ' ' + (cx - 6) + ',' + (y + h - 18) + '" fill="#EC4899" opacity="0.24"/>' +
-          '<circle cx="' + (cx - 16) + '" cy="' + (y + h - 14) + '" r="6" fill="#E2E8F0"/><circle cx="' + cx + '" cy="' + (y + h - 16) + '" r="7" fill="#FFFFFF"/><circle cx="' + (cx + 16) + '" cy="' + (y + h - 14) + '" r="6" fill="#E2E8F0"/>';
+        /* WS Totaal: truss + podium + lichtbundels + publiekssilhouetten */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#1E1B4B"/>' +
+          '<rect x="' + (x + 4) + '" y="' + (y + 3) + '" width="' + (w - 8) + '" height="5" fill="#334155"/>' +
+          '<polygon points="' + (x + 12) + ',' + (y + 8) + ' ' + (cx + 12) + ',' + (y + h - 14) + ' ' + (cx - 18) + ',' + (y + h - 14) + '" fill="#F59E0B" opacity="0.28"/>' +
+          '<polygon points="' + (x + w - 12) + ',' + (y + 8) + ' ' + (cx + 18) + ',' + (y + h - 14) + ' ' + (cx - 12) + ',' + (y + h - 14) + '" fill="#EC4899" opacity="0.25"/>' +
+          '<rect x="' + (x + 8) + '" y="' + (y + h - 18) + '" width="' + (w - 16) + '" height="6" rx="1" fill="#4338CA"/>' +
+          '<circle cx="' + (cx - 18) + '" cy="' + (y + h - 8) + '" r="5" fill="#E2E8F0"/>' +
+          '<circle cx="' + (cx - 6) + '" cy="' + (y + h - 10) + '" r="5.5" fill="#FFFFFF"/>' +
+          '<circle cx="' + (cx + 6) + '" cy="' + (y + h - 10) + '" r="5.5" fill="#FFFFFF"/>' +
+          '<circle cx="' + (cx + 18) + '" cy="' + (y + h - 8) + '" r="5" fill="#CBD5E1"/>';
+      }
+      if (id === 'img-backstage') {
+        /* MS Medium: artiest half-totaal met microfoon + warme rimlight */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#172554"/>' +
+          '<circle cx="' + (x + w - 12) + '" cy="' + (y + 12) + '" r="9" fill="#38BDF8" opacity="0.28"/>' +
+          '<circle cx="' + (cx - 2) + '" cy="' + (y + h * 0.38) + '" r="' + Math.max(7, Math.min(12, h * 0.16)) + '" fill="#F3C9A6"/>' +
+          '<path d="M' + (cx - 18) + ' ' + (y + h - 2) + ' Q' + (cx - 2) + ' ' + (y + h * 0.56) + ' ' + (cx + 14) + ' ' + (y + h - 2) + ' Z" fill="#0EA5E9"/>' +
+          '<line x1="' + (cx + 12) + '" y1="' + (y + h - 4) + '" x2="' + (cx + 6) + '" y2="' + (y + h * 0.44) + '" stroke="#CBD5E1" stroke-width="2"/>' +
+          '<circle cx="' + (cx + 6) + '" cy="' + (y + h * 0.42) + '" r="3.2" fill="#F8FAFC"/>';
       }
       if (id === 'img-ticket') {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#4C1D95" stroke="#A855F7" stroke-width="1.5"/>' +
-          '<rect x="' + (x + 10) + '" y="' + (y + 12) + '" width="' + (w - 20) + '" height="18" rx="3" fill="#0F172A" opacity="0.88"/>' +
-          '<text x="' + cx + '" y="' + (y + 24) + '" fill="#FDE047" font-size="8" font-weight="700" text-anchor="middle">“Topsfeer!”</text>' +
-          '<rect x="' + (cx - 28) + '" y="' + (y + h - 24) + '" width="56" height="15" rx="3" fill="#2563EB"/>' +
-          '<text x="' + cx + '" y="' + (y + h - 13) + '" fill="#FFFFFF" font-size="7.8" font-weight="700" text-anchor="middle">TICKETS →</text>';
+        /* CU Close-up: groot gezicht + quote + CTA-knop binnen safe zone */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#4C1D95"/>' +
+          '<rect x="' + (x + 6) + '" y="' + (y + 8) + '" width="' + (w - 12) + '" height="16" rx="3" fill="#0F172A" opacity="0.9"/>' +
+          '<text x="' + cx + '" y="' + (y + 19) + '" fill="#FDE047" font-size="7.5" font-weight="700" text-anchor="middle">“Eén grote energie!”</text>' +
+          '<rect x="' + (cx - Math.min(34, (w - 14) / 2)) + '" y="' + (y + h - 22) + '" width="' + Math.min(68, w - 14) + '" height="14" rx="3" fill="#E4002B"/>' +
+          '<text x="' + cx + '" y="' + (y + h - 12) + '" fill="#FFFFFF" font-size="7.2" font-weight="700" text-anchor="middle">TICKETS →</text>';
       }
       if (id === 'img-lab') {
-        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>' +
-          '<rect x="' + (x + 8) + '" y="' + (y + h - 22) + '" width="' + (w - 16) + '" height="16" rx="2" fill="#334155"/>' +
-          '<circle cx="' + (cx - 14) + '" cy="' + (y + 24) + '" r="8" fill="#F3C9A6"/>' +
-          '<rect x="' + (cx - 22) + '" y="' + (y + 32) + '" width="16" height="14" rx="3" fill="#0284C7"/>' +
-          '<rect x="' + (cx + 4) + '" y="' + (y + 18) + '" width="26" height="28" rx="3" fill="#475569" stroke="#94A3B8"/>';
+        /* WS Totaal: lichte werkplaats, werkbank, machine + monteur */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#1E293B"/>' +
+          '<rect x="' + (x + 5) + '" y="' + (y + 5) + '" width="' + (w - 10) + '" height="9" rx="2" fill="#BAE6FD" opacity="0.4"/>' +
+          '<rect x="' + (x + 6) + '" y="' + (y + h - 16) + '" width="' + (w - 12) + '" height="12" rx="2" fill="#334155"/>' +
+          '<circle cx="' + (cx - 14) + '" cy="' + (y + h * 0.42) + '" r="7" fill="#F3C9A6"/>' +
+          '<rect x="' + (cx - 21) + '" y="' + (y + h * 0.54) + '" width="14" height="14" rx="2" fill="#0284C7"/>' +
+          '<rect x="' + (cx + 4) + '" y="' + (y + h * 0.34) + '" width="24" height="24" rx="2" fill="#475569" stroke="#94A3B8"/>';
       }
-      /* img-demo */
-      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="#0F172A" stroke="#2DD4BF" stroke-width="1.5"/>' +
-        '<circle cx="' + cx + '" cy="' + (y + 24) + '" r="12" fill="none" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="6 3"/>' +
-        '<rect x="' + (cx - 32) + '" y="' + (y + h - 24) + '" width="64" height="15" rx="3" fill="#0D9488"/>' +
-        '<text x="' + cx + '" y="' + (y + h - 13) + '" fill="#FFFFFF" font-size="7.5" font-weight="700" text-anchor="middle">RONDLEIDING</text>';
+      if (id === 'img-cnc') {
+        /* CU Close-up: draaiende CNC-freesspil + glimmend metaal + meetklok */
+        return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#0F172A"/>' +
+          '<rect x="' + (cx - 8) + '" y="' + (y + 4) + '" width="16" height="' + Math.round(h * 0.38) + '" rx="2" fill="#64748B" stroke="#CBD5E1"/>' +
+          '<polygon points="' + (cx - 4) + ',' + (y + Math.round(h * 0.42)) + ' ' + (cx + 4) + ',' + (y + Math.round(h * 0.42)) + ' ' + cx + ',' + (y + Math.round(h * 0.62)) + '" fill="#38BDF8"/>' +
+          '<circle class="svg-pulse" cx="' + cx + '" cy="' + (y + Math.round(h * 0.63)) + '" r="4.5" fill="#FDE047" opacity="0.85"/>' +
+          '<rect x="' + (x + 10) + '" y="' + (y + Math.round(h * 0.66)) + '" width="' + (w - 20) + '" height="' + Math.round(h * 0.24) + '" rx="2" fill="#334155" stroke="#2DD4BF"/>';
+      }
+      /* img-demo: MS Medium uitleg + afspraaklink */
+      return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#134E4A"/>' +
+        '<circle cx="' + (cx - 12) + '" cy="' + (y + 18) + '" r="7" fill="#F3C9A6"/>' +
+        '<circle cx="' + (cx + 12) + '" cy="' + (y + 18) + '" r="7" fill="#E2B08A"/>' +
+        '<rect x="' + (cx - Math.min(36, (w - 12) / 2)) + '" y="' + (y + h - 22) + '" width="' + Math.min(72, w - 12) + '" height="14" rx="3" fill="#0D9488"/>' +
+        '<text x="' + cx + '" y="' + (y + h - 12) + '" fill="#FFFFFF" font-size="7" font-weight="700" text-anchor="middle">RONDLEIDING →</text>';
     }
 
     function renderSvgBoard() {
+      var d = curDur();
       var fr = state.frame || '?';
       var is916 = fr === '9:16';
       var is11 = fr === '1:1';
-      var fx = is916 ? 78 : (is11 ? 52 : 18);
-      var fy = is916 ? 14 : (is11 ? 24 : 42);
-      var fw = is916 ? 108 : (is11 ? 160 : 228);
-      var fh = is916 ? 192 : (is11 ? 160 : 128);
-      var activeId = state.slots[state.activeSlot];
-      var s0Vis = VISUALS.find(function (v) { return v.id === state.slots[0]; });
-      var s1Vis = VISUALS.find(function (v) { return v.id === state.slots[1]; });
+      var fx = is916 ? 82 : (is11 ? 54 : 18);
+      var fy = is916 ? 34 : (is11 ? 42 : 58);
+      var fw = is916 ? 98 : (is11 ? 152 : 224);
+      var fh = is916 ? 186 : (is11 ? 152 : 126);
+
+      var safeSlot = Math.min(state.activeSlot, d.slotCount - 1);
+      var activeId = state.slots[safeSlot];
+      var activeVis = visById(activeId);
+      var activeTC = d.timecodes[safeSlot] || '00:00';
+
+      /* 3 storyboard-slots rechts (slot 3 uitgeschakeld bij korte duur!) */
+      var slotBoxes = '';
+      for (var i = 0; i < 3; i++) {
+        var sx = 274 + i * 106;
+        var isCut = i >= d.slotCount;
+        var isActive = !isCut && safeSlot === i;
+        var vis = isCut ? null : visById(state.slots[i]);
+        if (isCut) {
+          slotBoxes +=
+            '<g opacity="0.52">' +
+              '<rect x="' + sx + '" y="62" width="98" height="106" rx="6" fill="#0B1220" stroke="#475569" stroke-dasharray="4 3"/>' +
+              '<line x1="' + (sx + 6) + '" y1="68" x2="' + (sx + 92) + '" y2="162" stroke="#64748B" stroke-width="1.2"/>' +
+              '<rect x="' + (sx + 8) + '" y="100" width="82" height="28" rx="4" fill="#1E293B"/>' +
+              '<text x="' + (sx + 49) + '" y="113" fill="#CBD5E1" font-size="7.5" font-weight="700" text-anchor="middle">GESCHRAPT</text>' +
+              '<text x="' + (sx + 49) + '" y="123" fill="#94A3B8" font-size="7" text-anchor="middle">' + C.esc(d.shortBadge) + '-limiet</text>' +
+            '</g>';
+        } else {
+          slotBoxes +=
+            '<g class="svg-clickable" data-select-slot="' + i + '">' +
+              '<rect x="' + sx + '" y="62" width="98" height="106" rx="6" fill="#0B1220" stroke="' + (isActive ? '#FACC15' : '#475569') + '" stroke-width="' + (isActive ? '2.2' : '1.4') + '"/>' +
+              '<text x="' + (sx + 49) + '" y="75" fill="#94A3B8" font-size="7.3" font-weight="700" text-anchor="middle">' + C.esc(d.timecodes[i]) + '</text>' +
+              drawSceneArt(state.slots[i], sx + 6, 80, 86, 56) +
+              '<text x="' + (sx + 49) + '" y="149" fill="#F8FAFC" font-size="7.8" font-weight="700" text-anchor="middle">' + C.esc(vis ? vis.short : d.slotLabels[i]) + '</text>' +
+              '<text x="' + (sx + 49) + '" y="161" fill="#38BDF8" font-size="7.2" text-anchor="middle">' + C.esc(vis ? vis.scale : 'Kies beeld') + '</text>' +
+            '</g>';
+        }
+      }
+
+      /* Tijdliniaal boven de storyboard-slots (binnen 274..580) */
+      var rulerTicks = d.rulerMarks.map(function (m, idx) {
+        var rx = 276 + idx * 100;
+        var anchor = idx === 3 ? 'end' : 'start';
+        var tx = idx === 3 ? 578 : rx;
+        return '<line x1="' + (idx === 3 ? 578 : rx) + '" y1="46" x2="' + (idx === 3 ? 578 : rx) + '" y2="54" stroke="#64748B"/>' +
+          '<text x="' + tx + '" y="43" fill="#94A3B8" font-size="7.8" text-anchor="' + anchor + '">' + m + '</text>';
+      }).join('');
 
       return (
         '<div class="svg-frame">' +
-          '<svg viewBox="0 0 564 224" role="img" aria-label="Live beeldkader-preview en 2-beeld concept-tijdlijn">' +
-            '<rect width="564" height="224" fill="#0F172A"/>' +
-            /* Linker Live Kader-Monitor */
-            '<rect x="10" y="8" width="244" height="208" rx="8" fill="#020617" stroke="#334155"/>' +
+          '<svg viewBox="0 0 600 244" role="img" aria-label="Live camerazoeker met kadrering en bewerkbaar storyboard op tijdliniaal">' +
+            '<rect width="600" height="244" fill="#0B1220"/>' +
+
+            /* Linker Studio-Zoeker met echte kadrering & regel-van-derden */
+            '<rect x="10" y="10" width="244" height="224" rx="8" fill="#020617" stroke="#334155"/>' +
+            '<circle class="svg-rec-dot" cx="24" cy="24" r="3.5" fill="' + (state.playing ? '#EF4444' : '#64748B') + '"/>' +
+            '<text x="33" y="27" fill="#CBD5E1" font-size="8" font-weight="700">' + (state.playing ? 'PREVIEW' : 'ZOEKER') + ' · ' + C.esc(activeTC) + '</text>' +
+            '<text x="244" y="27" fill="#38BDF8" font-size="8" font-weight="700" text-anchor="end">' + C.esc(activeVis ? activeVis.scale : 'KADER') + '</text>' +
+
             (state.frame
-              ? '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>' +
-                drawMiniShot(activeId, fx + 6, fy + 22, fw - 12, fh - 46) +
-                '<rect x="' + (fx + 8) + '" y="' + (fy + 22) + '" width="' + (fw - 16) + '" height="' + (fh - 46) + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/>' +
-                (is916 ? '<rect x="' + (fx + fw - 16) + '" y="' + (fy + fh - 74) + '" width="10" height="44" rx="2" fill="#020617" opacity="0.7"/>' : '') +
-                '<text x="' + (fx + fw / 2) + '" y="' + (fy + 15) + '" fill="#E2E8F0" font-size="9" font-weight="700" text-anchor="middle">KADER ' + C.esc(fr) + ' · SAFE ZONE</text>' +
-                '<text x="' + (fx + fw / 2) + '" y="' + (fy + fh - 7) + '" fill="#CBD5E1" font-size="8.5" font-weight="700" text-anchor="middle">Beeld ' + (state.activeSlot + 1) + ' van 2</text>'
-              : '<rect x="34" y="54" width="196" height="112" rx="6" fill="#111827" stroke="#475569" stroke-dasharray="5 4"/>' +
-                '<text x="132" y="106" fill="#CBD5E1" font-size="10.5" font-weight="700" text-anchor="middle">Kies eerst een beeldkader</text>' +
-                '<text x="132" y="124" fill="#94A3B8" font-size="9" text-anchor="middle">(9:16 · 16:9 · 1:1)</text>') +
+              ? '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>' +
+                drawSceneArt(activeId, fx + 5, fy + 18, fw - 10, fh - 38) +
+                /* Regel van derden hulplijnen */
+                '<line x1="' + (fx + Math.round(fw / 3)) + '" y1="' + (fy + 18) + '" x2="' + (fx + Math.round(fw / 3)) + '" y2="' + (fy + fh - 20) + '" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="2 2"/>' +
+                '<line x1="' + (fx + Math.round(fw * 2 / 3)) + '" y1="' + (fy + 18) + '" x2="' + (fx + Math.round(fw * 2 / 3)) + '" y2="' + (fy + fh - 20) + '" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="2 2"/>' +
+                '<line x1="' + (fx + 5) + '" y1="' + (fy + 18 + Math.round((fh - 38) / 3)) + '" x2="' + (fx + fw - 5) + '" y2="' + (fy + 18 + Math.round((fh - 38) / 3)) + '" stroke="#FFFFFF" stroke-opacity="0.18" stroke-dasharray="2 2"/>' +
+                /* Safe zone kader */
+                '<rect x="' + (fx + 8) + '" y="' + (fy + 20) + '" width="' + (fw - 16) + '" height="' + (fh - 42) + '" fill="none" stroke="#94A3B8" stroke-dasharray="4 3"/>' +
+                /* Platform-UI overlay (9:16 app-iconen of 16:9 afspeelbalk) */
+                (is916
+                  ? '<rect x="' + (fx + fw - 15) + '" y="' + (fy + fh - 68) + '" width="9" height="40" rx="2" fill="#020617" opacity="0.72"/>'
+                  : (!is11 ? '<rect x="' + (fx + 8) + '" y="' + (fy + fh - 28) + '" width="' + (fw - 16) + '" height="6" rx="2" fill="#020617" opacity="0.65"/>' : '')) +
+                '<text x="' + (fx + fw / 2) + '" y="' + (fy + 13) + '" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">KADER ' + C.esc(fr) + ' · SAFE ZONE</text>' +
+                '<text x="' + (fx + fw / 2) + '" y="' + (fy + fh - 6) + '" fill="#CBD5E1" font-size="8" font-weight="700" text-anchor="middle">Shot ' + (safeSlot + 1) + '/' + d.slotCount + ' · ' + C.esc(d.shortBadge) + '</text>'
+              : '<rect x="34" y="64" width="196" height="114" rx="6" fill="#111827" stroke="#475569" stroke-dasharray="5 4"/>' +
+                '<text x="132" y="114" fill="#CBD5E1" font-size="10" font-weight="700" text-anchor="middle">Kies eerst een beeldkader</text>' +
+                '<text x="132" y="132" fill="#94A3B8" font-size="8.8" text-anchor="middle">(9:16 · 16:9 · 1:1)</text>') +
 
-            /* Rechter 2-Beelden Storyboard-Tijdlijn (klikbaar) */
-            '<rect x="264" y="8" width="290" height="208" rx="8" fill="#111827" stroke="#334155"/>' +
-            '<text x="276" y="28" fill="#94A3B8" font-size="10" font-weight="700">STORYBOARD-TIJDLIJN (2 BEELDEN)</text>' +
-            '<line x1="276" y1="42" x2="542" y2="42" stroke="#334155"/>' +
-            '<text x="276" y="38" fill="#64748B" font-size="8.5">00:00 Opening</text>' +
-            '<text x="414" y="38" fill="#64748B" font-size="8.5">Kern &amp; Actie</text>' +
+            /* Rechter Storyboard-Tijdlijn */
+            '<rect x="264" y="10" width="326" height="224" rx="8" fill="#111827" stroke="#334155"/>' +
+            '<text x="274" y="27" fill="#94A3B8" font-size="9.5" font-weight="700">STORYBOARD-TIJDLIJN · ' + C.esc(d.badge.toUpperCase()) + '</text>' +
+            '<line x1="274" y1="50" x2="580" y2="50" stroke="#334155"/>' +
+            rulerTicks +
+            slotBoxes +
 
-            '<g class="svg-clickable" data-select-slot="0">' +
-              '<rect x="276" y="48" width="126" height="96" rx="6" fill="#0B1220" stroke="' + (state.activeSlot === 0 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              drawMiniShot(state.slots[0], 282, 54, 114, 62) +
-              '<text x="339" y="130" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">1. ' + C.esc(s0Vis ? s0Vis.short : 'Kies beeld 1') + '</text>' +
-            '</g>' +
-
-            '<g class="svg-clickable" data-select-slot="1">' +
-              '<rect x="414" y="48" width="128" height="96" rx="6" fill="#0B1220" stroke="' + (state.activeSlot === 1 ? '#FACC15' : '#475569') + '" stroke-width="2"/>' +
-              drawMiniShot(state.slots[1], 420, 54, 116, 62) +
-              '<text x="478" y="130" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">2. ' + C.esc(s1Vis ? s1Vis.short : 'Kies beeld 2') + '</text>' +
-            '</g>' +
-
-            /* Status onderaan tijdlijn (neutraal, verklapt niets!) */
-            '<rect x="276" y="156" width="266" height="48" rx="6" fill="#0B1220" stroke="#263244"/>' +
-            '<text x="286" y="175" fill="#CBD5E1" font-size="9.5" font-weight="700">Kader: ' + (state.frame ? state.frame : 'nog niet gekozen') + '</text>' +
-            '<text x="286" y="193" fill="#94A3B8" font-size="9">Klantvraag: ' + (state.question ? '1 vraag geselecteerd' : 'nog niet gekozen') + '</text>' +
+            /* Neutrale statusbalk onderaan */
+            '<rect x="274" y="178" width="306" height="46" rx="6" fill="#0B1220" stroke="#263244"/>' +
+            '<text x="284" y="197" fill="#CBD5E1" font-size="9" font-weight="700">Kader: ' + (state.frame ? state.frame : 'nog kiezen') + ' · Duur: ' + C.esc(d.badge) + '</text>' +
+            '<text x="284" y="213" fill="#94A3B8" font-size="8.6">Klantvraag: ' + (state.question ? '1 vraag gekozen' : 'nog kiezen') + ' · Klik een shot of gebruik ← / →</text>' +
           '</svg>' +
         '</div>'
       );
@@ -1581,26 +1716,32 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
     function render() {
       var cc = curCase();
+      var d = curDur();
+      if (state.activeSlot >= d.slotCount) state.activeSlot = d.slotCount - 1;
+
       var html = C.renderChrome({
         code: 'P4-K1-W1 · P4-K1-W2',
         pdfPage: 'p. 20–21',
-        title: 'Oefening 1 — Briefing → debriefing & AV-concept',
+        title: 'Oefening 1 — Briefing → debriefing & storyboard',
         done: doneCount(),
         total: 3,
         errors: state.errors,
         onBack: opts.onBack
       });
 
-      /* Casusschakelaar voor directe hertest op andere doelgroep & ander platform */
+      /* Casus- én duurschakelaar bovenaan */
+      var otherDur = state.durId === 'long' ? 'short' : 'long';
       html +=
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Kies casus">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Kies casus en speelduur">' +
             '<button type="button" class="btn btn-sm ' + (state.caseId === 'festival' ? 'btn-tech' : 'btn-secondary') + '" data-switch-case="festival" data-testid="ex1-case-festival">' +
-              (state.solvedCases.festival ? '✓ ' : '') + C.esc(CASES.festival.tabLabel) +
+              (state.solvedMap['festival:long'] ? '✓ ' : '') + C.esc(CASES.festival.tabLabel) +
             '</button>' +
             '<button type="button" class="btn btn-sm ' + (state.caseId === 'techniek' ? 'btn-tech' : 'btn-secondary') + '" data-switch-case="techniek" data-testid="ex1-case-techniek">' +
-              (state.solvedCases.techniek ? '✓ ' : '') + C.esc(CASES.techniek.tabLabel) +
+              (state.solvedMap['techniek:long'] ? '✓ ' : '') + C.esc(CASES.techniek.tabLabel) +
             '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.durId === 'long' ? 'btn-tech' : 'btn-secondary') + '" data-switch-dur="long" data-testid="ex1-dur-long">' + C.esc(cc.durations.long.badge) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.durId === 'short' ? 'btn-tech' : 'btn-secondary') + '" data-switch-dur="short" data-testid="ex1-dur-short">' + C.esc(cc.durations.short.badge) + '</button>' +
           '</div>' +
           '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex1-hint-btn">' +
             (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
@@ -1608,34 +1749,48 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         '</div>';
 
       if (state.showHint) {
-        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex1-hint-panel"><strong>Hint:</strong> ' + C.esc(cc.hint) + '</div>';
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex1-hint-panel"><strong>Hint:</strong> ' + C.esc(d.hint) + '</div>';
       }
 
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
-          '<div class="client-spec" style="margin-bottom:10px;"><strong>Fictieve briefing — ' + C.esc(cc.client) + ':</strong><br>' + C.esc(cc.briefing) + '</div>' +
+          '<div class="client-spec" style="margin-bottom:10px;"><strong>Fictieve briefing — ' + C.esc(cc.client) + ' (' + C.esc(d.badge) + '):</strong><br>' + C.esc(d.briefing) + '</div>' +
           renderSvgBoard() +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
+            '<button type="button" class="btn btn-sm btn-tech" data-action="play-sb" data-testid="ex1-play-sb">' + (state.playing ? '■ Stop preview' : '▶ Speel storyboard af') + '</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-swap-slot="-1" data-testid="ex1-move-left"' + (state.activeSlot === 0 ? ' disabled' : '') + '>← Shot eerder</button>' +
+            '<button type="button" class="btn btn-sm btn-secondary" data-swap-slot="1" data-testid="ex1-move-right"' + (state.activeSlot >= d.slotCount - 1 ? ' disabled' : '') + '>Shot later →</button>' +
+          '</div>' +
           '<div class="card" style="margin-top:10px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex1') + '</div>' +
         '</div>';
 
       var rightCol;
       if (state.doneCurrent) {
-        var otherId = state.caseId === 'festival' ? 'techniek' : 'festival';
-        var otherLabel = CASES[otherId].tabLabel;
+        var otherCaseId = state.caseId === 'festival' ? 'techniek' : 'festival';
         rightCol =
           '<div class="card" data-testid="ex1-complete">' +
-            '<h3 class="card-title">✓ AV-concept en klantvraag kloppen bij ' + C.esc(cc.tabLabel) + '!</h3>' +
-            '<p>Je gekozen kader (<strong>' + C.esc(state.frame) + '</strong>), je twee geplaatste beelden en je verhelderingsvraag sluiten direct aan op de briefing van <em>' + C.esc(cc.client) + '</em>.</p>' +
+            '<h3 class="card-title">✓ Storyboard en klantvraag kloppen bij ' + C.esc(cc.tabLabel) + ' (' + C.esc(d.shortBadge) + ')!</h3>' +
+            '<p>Je kader (<strong>' + C.esc(state.frame) + '</strong>), je shotvolgorde voor <strong>' + C.esc(d.badge) + '</strong> en je verhelderingsvraag sluiten direct aan op de briefing van <em>' + C.esc(cc.client) + '</em>.</p>' +
             '<p><strong>Fouten:</strong> ' + state.errors + '</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-test-other="' + otherId + '" data-testid="ex1-test-other">Wissel naar ' + C.esc(otherLabel) + ' (toets je concept) →</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-test-dur="' + otherDur + '" data-testid="ex1-test-dur">Wijzig duur naar ' + C.esc(cc.durations[otherDur].badge) + ' →</button>' +
+              '<button type="button" class="btn btn-secondary" data-test-other="' + otherCaseId + '" data-testid="ex1-test-other">Wissel naar ' + C.esc(CASES[otherCaseId].tabLabel) + ' →</button>' +
               '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
       } else {
+        var slotTabs = '';
+        for (var si = 0; si < d.slotCount; si++) {
+          var sv = visById(state.slots[si]);
+          slotTabs +=
+            '<button type="button" class="btn btn-sm ' + (state.activeSlot === si ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="' + si + '" data-testid="ex1-slot-' + si + '" aria-pressed="' + (state.activeSlot === si ? 'true' : 'false') + '">' +
+              C.esc(d.slotLabels[si]) + (sv ? ': ' + C.esc(sv.short) : '') +
+            '</button>';
+        }
+
         rightCol =
           '<div class="card">' +
             '<h3 class="card-title">1. Kies passend beeldkader</h3>' +
@@ -1648,37 +1803,39 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           '</div>' +
 
           '<div class="card">' +
-            '<h3 class="card-title">2. Plaats 2 beelden in het storyboard-kader</h3>' +
-            '<p class="card-sub">Selecteer eerst Beeld 1 of Beeld 2 (hier of direct in het SVG) en klik daarna een beeld uit de bak.</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">' +
-              '<button type="button" class="btn btn-sm ' + (state.activeSlot === 0 ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="0" data-testid="ex1-slot-0">Beeld 1: Opening' + (state.slots[0] ? ' (gevuld)' : '') + '</button>' +
-              '<button type="button" class="btn btn-sm ' + (state.activeSlot === 1 ? 'btn-tech' : 'btn-secondary') + '" data-select-slot="1" data-testid="ex1-slot-1">Beeld 2: Kern &amp; Actie' + (state.slots[1] ? ' (gevuld)' : '') + '</button>' +
-            '</div>' +
+            '<h3 class="card-title">2. Vul het storyboard (' + d.slotCount + ' shots voor ' + C.esc(d.shortBadge) + ')</h3>' +
+            '<p class="card-sub">Kies een storyboard-vak (of klik in de tijdlijn) en plaats de juiste opname. Met ← / → wissel je de volgorde.</p>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;" role="group" aria-label="Actief storyboard-vak">' + slotTabs + '</div>' +
             '<div class="choice-list">' +
-              VISUALS.map(function (v, idx) {
-                var inCur = state.slots[state.activeSlot] === v.id;
-                var inOther = state.slots[1 - state.activeSlot] === v.id;
-                return '<button type="button" class="choice-btn' + (inCur ? ' selected' : '') + '" data-place-img="' + v.id + '" data-testid="ex1-img-' + v.id + '" aria-pressed="' + (inCur ? 'true' : 'false') + '">' +
-                  '<span class="choice-marker">' + (inCur ? 'B' + (state.activeSlot + 1) : (inOther ? 'B' + (2 - state.activeSlot) : String.fromCharCode(65 + idx))) + '</span>' +
-                  '<span>' + C.esc(v.label) + '</span>' +
-                '</button>';
+              cc.visualPool.map(function (vid, idx) {
+                var v = visById(vid);
+                var usedAt = -1;
+                for (var k = 0; k < d.slotCount; k++) if (state.slots[k] === vid) usedAt = k;
+                return (
+                  '<button type="button" class="choice-btn' + (usedAt !== -1 ? ' selected' : '') + '" data-pick-img="' + v.id + '" data-testid="ex1-img-' + v.id + '">' +
+                    '<span class="choice-marker">' + (idx + 1) + '</span>' +
+                    '<span><strong>' + C.esc(v.scale) + '</strong> — ' + C.esc(v.label) + (usedAt !== -1 ? ' <em>(Shot ' + (usedAt + 1) + ')</em>' : '') + '</span>' +
+                  '</button>'
+                );
               }).join('') +
             '</div>' +
           '</div>' +
 
           '<div class="card">' +
-            '<h3 class="card-title">3. Kies één ontbrekende klantvraag</h3>' +
+            '<h3 class="card-title">3. Kies één ontbrekende klantvraag voor de debriefing</h3>' +
             '<div class="choice-list">' +
-              cc.questions.map(function (q, qi) {
+              cc.questions.map(function (q, idx) {
                 var sel = state.question === q.id;
-                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-q="' + q.id + '" data-testid="ex1-q-' + q.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
-                  '<span class="choice-marker">' + String.fromCharCode(65 + qi) + '</span>' +
-                  '<span>' + C.esc(q.text) + '</span>' +
-                '</button>';
+                return (
+                  '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-q="' + q.id + '" data-testid="ex1-q-' + q.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+                    '<span class="choice-marker">' + ['A', 'B', 'C'][idx] + '</span>' +
+                    '<span>' + C.esc(q.text) + '</span>' +
+                  '</button>'
+                );
               }).join('') +
             '</div>' +
             '<div style="margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="check-concept" data-testid="ex1-check">Concept &amp; klantvraag controleren ✓</button>' +
+              '<button type="button" class="btn btn-primary" data-action="check-concept" data-testid="ex1-check">Controleer storyboard &amp; klantvraag →</button>' +
             '</div>' +
           '</div>';
       }
@@ -1688,8 +1845,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { initCase(state.caseId, false); render(); },
-        onBack: opts.onBack
+        onReset: function () { initState(state.caseId, state.durId, false); render(); },
+        onBack: opts.onBack ? function () { stopPreview(); opts.onBack(); } : null
       });
 
       root.querySelectorAll('[data-term-toggle]').forEach(function (btn) {
@@ -1713,23 +1870,40 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       root.querySelectorAll('[data-switch-case]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var cid = btn.getAttribute('data-switch-case');
-          if (cid !== state.caseId) {
-            C.playTone('click');
-            initCase(cid, false);
-            render();
-          }
-        });
-      });
-
-      /* Belangrijk voor hertest: wissel naar andere casus MET behoud van oud kader & beelden om direct te ervaren of het oude concept nog past! */
-      root.querySelectorAll('[data-test-other]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var cid = btn.getAttribute('data-test-other');
+          if (cid === state.caseId) return;
           C.playTone('click');
-          initCase(cid, true);
+          initState(cid, 'long', Boolean(state.frame || state.slots[0] || state.slots[1]));
           render();
         });
       });
+
+      root.querySelectorAll('[data-switch-dur]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var did = btn.getAttribute('data-switch-dur');
+          if (did === state.durId) return;
+          C.playTone('click');
+          initState(state.caseId, did, Boolean(state.frame || state.slots[0] || state.slots[1]));
+          render();
+        });
+      });
+
+      var testDurBtn = root.querySelector('[data-test-dur]');
+      if (testDurBtn) {
+        testDurBtn.addEventListener('click', function () {
+          C.playTone('click');
+          initState(state.caseId, testDurBtn.getAttribute('data-test-dur'), true);
+          render();
+        });
+      }
+
+      var testOtherBtn = root.querySelector('[data-test-other]');
+      if (testOtherBtn) {
+        testOtherBtn.addEventListener('click', function () {
+          C.playTone('click');
+          initState(testOtherBtn.getAttribute('data-test-other'), 'long', true);
+          render();
+        });
+      }
 
       root.querySelectorAll('[data-set-frame]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -1741,19 +1915,68 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       root.querySelectorAll('[data-select-slot]').forEach(function (el) {
         el.addEventListener('click', function () {
+          stopPreview();
           state.activeSlot = parseInt(el.getAttribute('data-select-slot'), 10);
           C.playTone('click');
           render();
         });
       });
 
-      root.querySelectorAll('[data-place-img]').forEach(function (btn) {
+      root.querySelectorAll('[data-swap-slot]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-place-img');
-          var other = 1 - state.activeSlot;
-          if (state.slots[other] === id) state.slots[other] = null;
-          state.slots[state.activeSlot] = id;
-          if (state.activeSlot === 0 && !state.slots[1]) state.activeSlot = 1;
+          stopPreview();
+          var delta = parseInt(btn.getAttribute('data-swap-slot'), 10);
+          var target = state.activeSlot + delta;
+          var lim = curDur().slotCount;
+          if (target >= 0 && target < lim) {
+            var tmp = state.slots[state.activeSlot];
+            state.slots[state.activeSlot] = state.slots[target];
+            state.slots[target] = tmp;
+            state.activeSlot = target;
+            C.playTone('click');
+            render();
+          }
+        });
+      });
+
+      var playBtn = root.querySelector('[data-action="play-sb"]');
+      if (playBtn) {
+        playBtn.addEventListener('click', function () {
+          if (state.playing) {
+            stopPreview();
+            render();
+            return;
+          }
+          state.playing = true;
+          state.activeSlot = 0;
+          C.playTone('click');
+          render();
+          playTimer = setInterval(function () {
+            var lim = curDur().slotCount;
+            if (state.activeSlot + 1 < lim) {
+              state.activeSlot++;
+              render();
+            } else {
+              stopPreview();
+              render();
+            }
+          }, 850);
+        });
+      }
+
+      root.querySelectorAll('[data-pick-img]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopPreview();
+          var vid = btn.getAttribute('data-pick-img');
+          var lim = curDur().slotCount;
+          for (var k = 0; k < lim; k++) {
+            if (k !== state.activeSlot && state.slots[k] === vid) state.slots[k] = null;
+          }
+          state.slots[state.activeSlot] = vid;
+          /* Spring automatisch naar het eerstvolgende lege vak */
+          for (var nx = 0; nx < lim; nx++) {
+            if (!state.slots[nx]) { state.activeSlot = nx; break; }
+          }
           C.playTone('click');
           render();
         });
@@ -1767,38 +1990,63 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      var chkBtn = root.querySelector('[data-action="check-concept"]');
-      if (chkBtn) {
-        chkBtn.addEventListener('click', function () {
+      var checkBtn = root.querySelector('[data-action="check-concept"]');
+      if (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+          stopPreview();
           var c = curCase();
+          var dur = curDur();
+          var filled = 0;
+          for (var i = 0; i < dur.slotCount; i++) if (state.slots[i]) filled++;
+          if (!state.frame || filled < dur.slotCount || !state.question) {
+            state.errors++;
+            C.playTone('err');
+            state.fb = {
+              type: 'err',
+              title: 'Storyboard nog niet volledig',
+              text: 'Kies eerst een beeldkader, vul alle ' + dur.slotCount + ' storyboard-vakken en selecteer één ontbrekende klantvraag uit de briefing.'
+            };
+            render();
+            return;
+          }
+
           var issues = [];
-          /* Nooit het juiste antwoord, doelgroep of doel voorzeggen in de foutfeedback! */
-          if (!state.frame) {
-            issues.push('Kies eerst een beeldkader voor het hoofdplatform uit de briefing.');
-          } else if (state.frame !== c.targetFrame) {
-            issues.push('Het gekozen kader (' + state.frame + ') benut het hoofdkanaal uit deze briefing niet goed: kijkers zien zwarte randen of afgesneden beeld.');
+          if (state.frame !== c.targetFrame) {
+            issues.push('Het gekozen beeldkader past niet bij het hoofdplatform in deze briefing.');
           }
-          if (!state.slots[0] || !state.slots[1]) {
-            issues.push('Plaats op zowel Beeld 1 (Opening) als Beeld 2 (Kern & Actie) een passend beeld.');
-          } else if (state.slots[0] !== c.targetSlot0 || state.slots[1] !== c.targetSlot1) {
-            issues.push('Eén of beide beelden in je storyboard sluiten qua opbouw of toon niet aan bij deze briefing. Vergelijk beide slots met de opdracht.');
+          var orderMatch = true;
+          var setMatch = true;
+          for (var j = 0; j < dur.slotCount; j++) {
+            if (state.slots[j] !== dur.targetOrder[j]) orderMatch = false;
+            if (dur.targetOrder.indexOf(state.slots[j]) === -1) setMatch = false;
           }
-          if (!state.question) {
-            issues.push('Selecteer één ontbrekende klantvraag.');
-          } else if (state.question !== c.targetQuestion) {
-            issues.push('De gekozen klantvraag vult geen ontbrekende randvoorwaarde aan: dit punt staat al in de briefing of is een eigen vakkeuze.');
+          if (!setMatch) {
+            issues.push('Minstens één gekozen opname past niet bij deze doelgroep of speelduur.');
+          } else if (!orderMatch) {
+            issues.push('De opnames kloppen voor deze duur, maar de volgorde sluit nog niet aan op de vertelboog — gebruik ← / → om shots te verplaatsen.');
+          }
+          if (state.question !== c.targetQuestion) {
+            issues.push('De gekozen klantvraag gaat over iets dat al vaststaat of over interne uitvoering in plaats van het openstaande kader.');
           }
 
           if (issues.length) {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Concept past nog niet bij deze briefing — herstel en controleer opnieuw', text: issues.join(' ') };
+            state.fb = {
+              type: 'err',
+              title: 'Nog niet afgestemd op deze briefing — herstel en probeer opnieuw',
+              text: issues.join(' ')
+            };
           } else {
             state.doneCurrent = true;
-            state.solvedCases[state.caseId] = true;
+            state.solvedMap[state.caseId + ':' + state.durId] = true;
             C.playTone('win');
             C.markCompleted('ex1', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 1 geslaagd voor ' + c.tabLabel + '!', text: 'Kader, twee geplaatste beelden en ontbrekende klantvraag zijn in lijn met de briefing. Test nu eventueel de andere casus.' };
+            state.fb = {
+              type: 'ok',
+              title: 'Storyboard en debriefingvraag akkoord!',
+              text: 'Test nu direct wat er gebeurt als de klant de speelduur verkort/verlengt of het platform en de doelgroep wisselt.'
+            };
           }
           render();
         });
@@ -1810,153 +2058,380 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 2: Preproductie, locatie & setveiligheid (B1-K1-W1 + B1-K1-W5 · PDF p. 8-9, 11) */
+/* Oefening 2: Preproductie, locatie & setveiligheid (B1-K1-W1 + B1-K1-W5 · PDF p. 8-9, 11) — H87 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
-    { k: 'callsheet', label: 'Call sheet', desc: 'Draaidagschema met tijden, locatie, contactpersonen, crewrollen en veiligheidsafspraken voor het hele team.' },
-    { k: 'quitclaim', label: 'Quitclaim (portretrecht/AVG)', desc: 'Schriftelijke toestemmingsverklaring waarin herkenbare personen akkoord geven voor opname en publicatie.' },
-    { k: 'arbo', label: 'Kabelveiligheid (Arbo)', desc: 'Stroomkabels nooit los over looppaden leggen en haspels bij hoge belasting volledig afrollen tegen oververhitting.' }
+    { k: 'kabelplan', label: 'Kabelverloop & haspel', desc: 'Stroom- en signaalkabels lopen langs wanden of onder een kabelbrug — nooit los over een loop- of vluchtroute. Rol een 230V-haspel bij hoge belasting altijd volledig af.' },
+    { k: 'vluchtroute', label: 'Loop- & vluchtroute (Arbo)', desc: 'Bij elke cameraverplaatsing controleer je opnieuw of statieven, lampen en kabels de nooduitgang en looproute vrijhouden.' },
+    { k: 'quitclaim', label: 'Quitclaim (portretrecht/AVG)', desc: 'Schriftelijke toestemmingsverklaring voor herkenbare personen in beeld, aangevuld met een duidelijke opnamemelding bij de ingang.' }
   ];
+
+  /* Twee locatievarianten zodat opnieuw spelen echt een andere opstelling & kabelafweging vraagt */
+  var LOCATIONS = {
+    halB: {
+      id: 'halB',
+      tabLabel: 'Locatie A: Hal B Spoorpark',
+      title: 'HAL B (SPOORPARK — FICTIEF)',
+      power: { x: 148, y: 122, label: '230V Podium' },
+      stage: { x: 26, y: 52, w: 128, h: 88, label: 'PODIUM', sub: '230V stroompunt' },
+      walkway: { x: 174, y: 50, w: 96, h: 212, entryY: 244, exitY: 64 },
+      camPositions: {
+        pos1: { id: 'pos1', x: 356, y: 128, fov: 'M356,128 L292,74 L390,74 Z', label: 'Positie A (Opname 1: Interview)', short: 'Pos A (Interview)' },
+        pos2: { id: 'pos2', x: 468, y: 204, fov: 'M468,204 L374,158 L402,248 Z', label: 'Positie B (Opname 2: Podium-totaal)', short: 'Pos B (Opname 2)' },
+        trap: { id: 'trap', x: 222, y: 92, fov: 'M222,92 L156,64 L156,122 Z', label: 'Positie C (Midden in nooduitgang)', short: 'Pos C (Uitgang)' }
+      },
+      targetCam2: 'pos2',
+      cableRoutes: {
+        direct: {
+          id: 'direct',
+          label: 'Rechtstreeks over looppad met half opgerolde haspel',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 222, y: 152 },
+          path1: 'M148 122 L356 128',
+          path2: 'M148 122 L468 204'
+        },
+        tape: {
+          id: 'tape',
+          label: 'Schilderstape dwars over drempel (korte route)',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 222, y: 196 },
+          path1: 'M148 122 L174 176 L356 128',
+          path2: 'M148 122 L174 206 L468 204'
+        },
+        wallBridge: {
+          id: 'wallBridge',
+          label: 'Haspel afrollen + achterwand met kabelbrug',
+          safe: true,
+          crossesWalkway: false,
+          path1: 'M148 122 L162 122 L162 254 L286 254 L286 128 L356 128',
+          path2: 'M148 122 L162 122 L162 254 L468 254 L468 204'
+        }
+      },
+      targetCable: 'wallBridge',
+      envOpts: [
+        { id: 'env-bad', text: 'Airco aanlaten en achteraf zwaar filteren met denoiser' },
+        { id: 'env-ok', text: 'Airco 30 min uit + diffusiedoek op 45° hoek' }
+      ],
+      targetEnv: 'env-ok',
+      rightsOpts: [
+        { id: 'r-ok', text: 'Quitclaims voor sprekers + opnamemelding bij ingang' },
+        { id: 'r-bad', text: 'Alleen mondeling akkoord; bezoekers gelden als sfeer' }
+      ],
+      targetRights: 'r-ok'
+    },
+    halC: {
+      id: 'halC',
+      tabLabel: 'Locatie B: Werkplaats Gooi',
+      title: 'HAL C (WERKPLAATS — FICTIEF)',
+      power: { x: 500, y: 118, label: '230V Wandkast' },
+      stage: { x: 494, y: 52, w: 120, h: 86, label: 'WERKBANK', sub: '230V wandkast' },
+      walkway: { x: 368, y: 50, w: 96, h: 212, entryY: 244, exitY: 64 },
+      camPositions: {
+        pos1: { id: 'pos1', x: 244, y: 126, fov: 'M244,126 L312,78 L312,162 Z', label: 'Positie A (Opname 1: Monteur-totaal)', short: 'Pos A (Totaal)' },
+        pos2: { id: 'pos2', x: 146, y: 210, fov: 'M146,210 L248,162 L248,248 Z', label: 'Positie B (Opname 2: Detail CNC-hoek)', short: 'Pos B (Detail)' },
+        trap: { id: 'trap', x: 416, y: 94, fov: 'M416,94 L486,66 L486,124 Z', label: 'Positie C (Voor de nooduitgang)', short: 'Pos C (Uitgang)' }
+      },
+      targetCam2: 'pos2',
+      cableRoutes: {
+        direct: {
+          id: 'direct',
+          label: 'Losse verlengkabel schuin over het gangpad heen',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 416, y: 158 },
+          path1: 'M500 118 L244 126',
+          path2: 'M500 118 L146 210'
+        },
+        overhead: {
+          id: 'overhead',
+          label: 'Haspel afrollen + wandgoot zuid & kabelbrug',
+          safe: true,
+          crossesWalkway: false,
+          path1: 'M500 118 L480 118 L480 254 L244 254 L244 126',
+          path2: 'M500 118 L480 118 L480 254 L146 254 L146 210'
+        },
+        tape: {
+          id: 'tape',
+          label: 'Afplaktape over gangpad met opgerolde haspel',
+          safe: false,
+          crossesWalkway: true,
+          tripPt: { x: 416, y: 192 },
+          path1: 'M500 118 L464 176 L244 126',
+          path2: 'M500 118 L464 198 L146 210'
+        }
+      },
+      targetCable: 'overhead',
+      envOpts: [
+        { id: 'env-ok', text: 'Afzuiging tijdelijk pauzeren + koele LED-invul' },
+        { id: 'env-bad', text: 'Afzuiging laten draaien en gain maximaal opendraaien' }
+      ],
+      targetEnv: 'env-ok',
+      rightsOpts: [
+        { id: 'r-bad', text: 'Alleen groepsapp-bericht sturen zonder formulieren' },
+        { id: 'r-ok', text: 'Bedrijfsakkoord + getekende quitclaims medewerkers' }
+      ],
+      targetRights: 'r-ok'
+    }
+  };
 
   C.exercises.ex2 = function mountEx2(root, opts) {
     var state;
-    function resetState() {
+    var walkTimer = null;
+
+    function stopWalk() {
+      if (walkTimer) { clearInterval(walkTimer); walkTimer = null; }
+    }
+
+    function resetState(locId) {
+      stopWalk();
+      var lid = locId || (state ? state.locId : 'halB');
       state = {
+        locId: lid,
+        shootPhase: 1,         // 1 = Opname 1, 2 = Opname 2 (camera verplaatst!)
         errors: 0,
         term: null,
+        showHint: false,
         done: false,
-        focusCard: null,
-        cableSafe: false,     // Verplichte veiligheidsgate
-        rightsOk: false,      // Verplichte rechtengate
-        acousticsOk: false,
-        lightOk: false,
+        // Per opname aparte camera- en kabelstatus
+        camPos: 'pos1',
+        cableRoute: 'direct',
+        routeChecked1: false,
+        routeChecked2: false,
+        walkerStep: 0,         // 0 = idle, 1..5 = geanimeerde looptest op plattegrond
+        walkerBlocked: false,
+        envChoice: '',
+        rightsChoice: '',
         callsheetOrder: ['interview', 'setup', 'broll'],
         crewSynced: false,
         fb: {
           type: 'info',
-          title: 'Preproductie Hal B — Spoorpark (B1-K1-W1 & B1-K1-W5)',
-          text: 'Klik op een knelpunt in de plattegrond of kies rechts de veilige vakkeuze. Veiligheids- en portretrechtfouten blokkeren vrijgave van de draaidag!'
+          title: 'Preproductie & plattegrond — ' + LOCATIONS[lid].tabLabel,
+          text: '1) Pas het kabelverloop voor Opname 1 aan en test de looproute op de plattegrond. 2) Schakel naar Opname 2, verplaats de camera, leg de kabel opnieuw veilig en test de looproute opnieuw!'
         }
       };
     }
-    resetState();
+    resetState('halB');
+
+    function curLoc() { return LOCATIONS[state.locId]; }
+
+    function isPhaseCableSafe() {
+      var loc = curLoc();
+      var route = loc.cableRoutes[state.cableRoute];
+      var camOk = state.shootPhase === 1 ? state.camPos === 'pos1' : state.camPos === loc.targetCam2;
+      return Boolean(route && route.safe && camOk);
+    }
 
     function callsheetOk() {
       return state.callsheetOrder[0] === 'setup' && state.callsheetOrder[1] === 'interview' && state.callsheetOrder[2] === 'broll' && state.crewSynced;
     }
 
     function doneCount() {
-      return (state.cableSafe ? 1 : 0) + (state.acousticsOk ? 1 : 0) + (state.lightOk ? 1 : 0) + (state.rightsOk ? 1 : 0) + (callsheetOk() ? 1 : 0);
+      var loc = curLoc();
+      return (state.routeChecked1 ? 1 : 0) +
+        (state.routeChecked2 ? 1 : 0) +
+        (state.envChoice === loc.targetEnv ? 1 : 0) +
+        (state.rightsChoice === loc.targetRights ? 1 : 0) +
+        (callsheetOk() ? 1 : 0);
     }
 
     function renderFloorplanSvg() {
-      /* Geheel overlapvrij gepositioneerd:
-         Podium: x=28..162, Looppad: x=176..278,
-         Interviewset initieel: x=330..464, y=148..220 (ruim vrij van Airco op x=500..608!)
-         Interviewset na herstel akoestiek: x=312..446, y=68..138 */
-      var intX = state.acousticsOk ? 312 : 330;
-      var intY = state.acousticsOk ? 68 : 148;
-      var intCx = intX + 67;
-      var lampX = intX + 4;
-      var lampY = intY + 34;
+      var loc = curLoc();
+      var w = loc.walkway;
+      var st = loc.stage;
+      var cam = loc.camPositions[state.camPos] || loc.camPositions.pos1;
+      var route = loc.cableRoutes[state.cableRoute] || loc.cableRoutes.direct;
+      var curPath = state.shootPhase === 1 ? route.path1 : route.path2;
+      var phaseVerified = state.shootPhase === 1 ? state.routeChecked1 : state.routeChecked2;
+
+      /* Kabelkleur neutraal vóór looptest (geen vooraf goed/fout kleurweggever!) */
+      var cableStroke = state.walkerBlocked ? '#DC2626' : (phaseVerified ? '#15803D' : '#0284C7');
+      var cableDash = route.id === 'direct' ? '6 4' : (route.id === 'tape' ? '3 3' : '0');
+
+      /* Geanimeerde crew/bezoeker-silhouet langs looppad (y van entryY naar exitY) */
+      var walkCx = w.x + w.w / 2;
+      var walkerMarkup = '';
+      if (state.walkerStep > 0) {
+        var frac = state.walkerStep / 5;
+        var wy = Math.round(w.entryY - frac * (w.entryY - (w.exitY + 26)));
+        if (state.walkerBlocked && route.tripPt) {
+          wy = state.camPos === 'trap' ? 118 : route.tripPt.y;
+        }
+        walkerMarkup =
+          '<g>' +
+            '<circle cx="' + walkCx + '" cy="' + (wy - 9) + '" r="6" fill="' + (state.walkerBlocked ? '#DC2626' : '#15803D') + '"/>' +
+            '<rect x="' + (walkCx - 7) + '" y="' + (wy - 2) + '" width="14" height="14" rx="4" fill="' + (state.walkerBlocked ? '#DC2626' : '#15803D') + '"/>' +
+            (state.walkerBlocked
+              ? '<rect class="svg-pulse" x="' + (walkCx - 48) + '" y="' + (wy + 16) + '" width="96" height="18" rx="4" fill="#FEF2F2" stroke="#DC2626"/>' +
+                '<text x="' + walkCx + '" y="' + (wy + 28) + '" fill="#991B1B" font-size="8.2" font-weight="700" text-anchor="middle">' + (state.camPos === 'trap' ? '! UITGANG BLOK' : '! STRUIKELPUNT') + '</text>'
+              : (state.walkerStep === 5
+                  ? '<rect x="' + (walkCx - 44) + '" y="' + (wy + 16) + '" width="88" height="17" rx="4" fill="#ECFDF5" stroke="#15803D"/>' +
+                    '<text x="' + walkCx + '" y="' + (wy + 27.5) + '" fill="#15803D" font-size="8" font-weight="700" text-anchor="middle">✓ ROUTE VRIJ</text>'
+                  : '')) +
+          '</g>';
+      }
+
+      /* Klikbare camera-doelstippen op de plattegrond tijdens Opname 2 */
+      var posMarkers = '';
+      if (state.shootPhase === 2) {
+        ['pos1', 'pos2', 'trap'].forEach(function (pid) {
+          var p = loc.camPositions[pid];
+          var isHere = state.camPos === pid;
+          posMarkers +=
+            '<g class="svg-clickable" data-set-cam="' + pid + '">' +
+              '<circle cx="' + p.x + '" cy="' + p.y + '" r="16" fill="' + (isHere ? '#DBEAFE' : '#F8FAFC') + '" stroke="' + (isHere ? '#1D4ED8' : '#64748B') + '" stroke-width="' + (isHere ? '2.4' : '1.4') + '" stroke-dasharray="' + (isHere ? '0' : '3 2') + '"/>' +
+              '<text x="' + p.x + '" y="' + (p.y + 26) + '" fill="#1E293B" font-size="7.6" font-weight="700" text-anchor="middle">' + C.esc(p.short) + '</text>' +
+            '</g>';
+        });
+      }
 
       return (
         '<div class="svg-frame light">' +
-          '<svg viewBox="0 0 640 282" role="img" aria-label="Klikbare locatieplattegrond Hal B Spoorpark zonder overlap">' +
-            '<rect width="640" height="282" fill="#F8FAFC"/>' +
-            '<rect x="16" y="16" width="608" height="250" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>' +
-            '<text x="30" y="36" fill="#36404D" font-size="11.5" font-weight="700">HAL B (SPOORPARK — FICTIEF) · KLIK OP EEN KNELPUNT</text>' +
-
-            /* Podium links */
-            '<rect x="28" y="52" width="134" height="90" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.5"/>' +
-            '<text x="95" y="92" fill="#312E81" font-size="11.5" font-weight="700" text-anchor="middle">PODIUM</text>' +
-            '<text x="95" y="108" fill="#4338CA" font-size="9.5" text-anchor="middle">230V stroompunt</text>' +
-            '<circle cx="154" cy="126" r="5" fill="#4338CA"/>' +
-
-            /* Looppad midden */
-            '<rect x="176" y="52" width="102" height="198" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="5 4"/>' +
-            '<text x="227" y="70" fill="#475569" font-size="9.5" font-weight="700" text-anchor="middle">LOOPPAD CREW</text>' +
-            '<text x="227" y="228" fill="#475569" font-size="9.5" font-weight="700" text-anchor="middle">INGANG HAL B</text>' +
-
-            /* Zonlichtstralen vanaf raam rechtsboven */
-            (!state.lightOk
-              ? '<polygon points="468,26 592,26 484,154 366,154" fill="#F59E0B" opacity="0.16"/>'
-              : '<polygon points="468,26 592,26 540,92 430,92" fill="#22C55E" opacity="0.10"/>') +
-
-            /* Raam rechtsboven (klikbaar) */
-            '<g class="svg-clickable" data-focus-card="light">' +
-              '<rect x="466" y="12" width="128" height="12" rx="2" fill="' + (state.lightOk ? '#15803D' : '#F59E0B') + '"/>' +
-              '<rect x="454" y="28" width="152" height="22" rx="4" fill="' + (state.lightOk ? '#ECFDF5' : '#FFFBEB') + '" stroke="' + (state.lightOk ? '#15803D' : '#B45309') + '"/>' +
-              '<text x="530" y="43" fill="' + (state.lightOk ? '#15803D' : '#B45309') + '" font-size="9.5" font-weight="700" text-anchor="middle">' +
-                (state.lightOk ? '✓ DIFFUSIE + 45° HOEK' : '! HARD TEGENLICHT') +
-              '</text>' +
-            '</g>' +
-
-            /* Stroomkabel netjes aangesloten van Podium (154,126) naar Lamp bij Interviewset */
-            '<g class="svg-clickable" data-focus-card="cable">' +
-              (state.cableSafe
-                ? '<path d="M154 126 L166 126 L166 250 L300 250 L300 ' + lampY + ' L' + lampX + ' ' + lampY + '" fill="none" stroke="#15803D" stroke-width="3.5" stroke-linejoin="round"/>' +
-                  '<rect x="190" y="241" width="74" height="18" rx="3" fill="#15803D"/>' +
-                  '<text x="227" y="253" fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">✓ KABELBRUG</text>'
-                : '<path d="M154 126 L' + lampX + ' ' + lampY + '" fill="none" stroke="#991B1B" stroke-width="4" stroke-dasharray="6 4"/>' +
-                  '<rect class="svg-pulse" x="176" y="132" width="104" height="22" rx="4" fill="#FEF2F2" stroke="#991B1B"/>' +
-                  '<text x="228" y="147" fill="#991B1B" font-size="9" font-weight="700" text-anchor="middle">! STRUIKELGEVAAR</text>') +
-            '</g>' +
-
-            /* Airco / Ventilatie-unit rechtsonder (ruim gescheiden op x=500..610!) */
-            '<g class="svg-clickable" data-focus-card="acoustics">' +
-              (!state.acousticsOk
-                ? '<path d="M494 184 Q484 198 494 212 M484 176 Q470 198 484 220" fill="none" stroke="#DC2626" stroke-width="2" class="svg-pulse"/>'
-                : '') +
-              '<rect x="500" y="166" width="110" height="66" rx="6" fill="' + (state.acousticsOk ? '#ECFDF5' : '#FEF2F2') + '" stroke="' + (state.acousticsOk ? '#15803D' : '#991B1B') + '" stroke-width="1.8"/>' +
-              '<text x="555" y="193" fill="#36404D" font-size="10" font-weight="700" text-anchor="middle">AIRCO / VENT.</text>' +
-              '<text x="555" y="211" fill="' + (state.acousticsOk ? '#15803D' : '#991B1B') + '" font-size="9.5" font-weight="700" text-anchor="middle">' +
-                (state.acousticsOk ? '✓ UIT (30 min)' : '! 58 dB BROM') +
-              '</text>' +
-            '</g>' +
-
-            /* Interviewset met camera- & lampicoon (nooit overlappend met Airco!) */
-            '<rect x="' + intX + '" y="' + intY + '" width="134" height="72" rx="8" fill="' + (state.acousticsOk && state.lightOk ? '#ECFDF5' : '#EFF6FF') + '" stroke="' + (state.acousticsOk && state.lightOk ? '#15803D' : '#2563EB') + '" stroke-width="2"/>' +
-            '<circle cx="' + (intX + 16) + '" cy="' + (intY + 20) + '" r="6" fill="#F59E0B"/>' +
-            '<polygon points="' + (intX + 108) + ',' + (intY + 14) + ' ' + (intX + 124) + ',' + (intY + 14) + ' ' + (intX + 116) + ',' + (intY + 26) + '" fill="#1E293B"/>' +
-            '<text x="' + intCx + '" y="' + (intY + 40) + '" fill="#1E293B" font-size="10.5" font-weight="700" text-anchor="middle">INTERVIEWSET</text>' +
-            '<text x="' + intCx + '" y="' + (intY + 56) + '" fill="#475569" font-size="9" text-anchor="middle">' +
-              (state.acousticsOk ? 'Stille hoek · 45° licht' : 'Dicht bij airco &amp; raam') +
+          '<svg viewBox="0 0 640 296" role="img" aria-label="Interactieve locatieplattegrond met verplaatsbare camera, kabelverloop en looproute-controle">' +
+            '<rect width="640" height="296" fill="#F8FAFC"/>' +
+            '<rect x="14" y="14" width="612" height="268" rx="10" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>' +
+            '<text x="26" y="34" fill="#36404D" font-size="10.5" font-weight="700">' + C.esc(loc.title) + ' · OPNAME ' + state.shootPhase + ' VAN 2</text>' +
+            '<text x="612" y="34" fill="#475569" font-size="9" font-weight="700" text-anchor="end">' +
+              (state.shootPhase === 1 ? 'Opname 1: Basisopstelling' : 'Opname 2: Klik camera-positie & pas kabel aan') +
             '</text>' +
 
-            /* Portretrecht / AVG-balie linksonder (klikbaar) */
-            '<g class="svg-clickable" data-focus-card="rights">' +
-              '<rect x="28" y="168" width="134" height="72" rx="6" fill="' + (state.rightsOk ? '#ECFDF5' : '#FEF2F2') + '" stroke="' + (state.rightsOk ? '#15803D' : '#991B1B') + '" stroke-width="2"/>' +
-              '<text x="95" y="198" fill="#36404D" font-size="10" font-weight="700" text-anchor="middle">PORTRETRECHT / AVG</text>' +
-              '<text x="95" y="217" fill="' + (state.rightsOk ? '#15803D' : '#991B1B') + '" font-size="9" font-weight="700" text-anchor="middle">' +
-                (state.rightsOk ? '✓ QUITCLAIMS OK' : '✕ GEEN TOESTEMMING') +
-              '</text>' +
+            /* Looppad & Nooduitgang */
+            '<rect x="' + w.x + '" y="' + w.y + '" width="' + w.w + '" height="' + w.h + '" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="5 4"/>' +
+            '<rect x="' + (w.x + 8) + '" y="' + (w.y - 4) + '" width="' + (w.w - 16) + '" height="20" rx="3" fill="#065F46"/>' +
+            '<text x="' + walkCx + '" y="' + (w.y + 9) + '" fill="#FFFFFF" font-size="8.2" font-weight="700" text-anchor="middle">NOODUITGANG ↑</text>' +
+            '<line x1="' + walkCx + '" y1="' + (w.entryY - 22) + '" x2="' + walkCx + '" y2="' + (w.exitY + 14) + '" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+            '<text x="' + walkCx + '" y="' + (w.entryY - 6) + '" fill="#475569" font-size="8" font-weight="700" text-anchor="middle">INGANG / LOOPPAD</text>' +
+
+            /* Podium / Werkbank met 230V stroompunt + haspel-icoon */
+            '<rect x="' + st.x + '" y="' + st.y + '" width="' + st.w + '" height="' + st.h + '" rx="6" fill="#E0E7FF" stroke="#4F46E5" stroke-width="1.6"/>' +
+            '<text x="' + (st.x + st.w / 2) + '" y="' + (st.y + 38) + '" fill="#312E81" font-size="10.5" font-weight="700" text-anchor="middle">' + C.esc(st.label) + '</text>' +
+            '<text x="' + (st.x + st.w / 2) + '" y="' + (st.y + 54) + '" fill="#4338CA" font-size="8.5" text-anchor="middle">' + C.esc(st.sub) + '</text>' +
+            /* 230V Haspel */
+            '<circle cx="' + loc.power.x + '" cy="' + loc.power.y + '" r="8" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.5"/>' +
+            '<circle cx="' + loc.power.x + '" cy="' + loc.power.y + '" r="3" fill="#4338CA"/>' +
+
+            /* Status-tegels links/rechts voor Akoestiek/Licht & AVG (neutraal tot gekozen) */
+            '<rect x="' + (loc.id === 'halB' ? '26' : '494') + '" y="162" width="128" height="46" rx="6" fill="#F8FAFC" stroke="' + (state.envChoice === loc.targetEnv ? '#15803D' : '#94A3B8') + '" stroke-width="1.5"/>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="181" fill="#36404D" font-size="8.5" font-weight="700" text-anchor="middle">GELUID &amp; LICHT</text>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="196" fill="#475569" font-size="8" text-anchor="middle">' + (state.envChoice ? (state.envChoice === loc.targetEnv ? '✓ Beheerst' : 'Gekozen') : 'Nog bepalen') + '</text>' +
+
+            '<rect x="' + (loc.id === 'halB' ? '26' : '494') + '" y="216" width="128" height="46" rx="6" fill="#F8FAFC" stroke="' + (state.rightsChoice === loc.targetRights ? '#15803D' : '#94A3B8') + '" stroke-width="1.5"/>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="235" fill="#36404D" font-size="8.5" font-weight="700" text-anchor="middle">PORTRETRECHT / AVG</text>' +
+            '<text x="' + (loc.id === 'halB' ? '90' : '558') + '" y="250" fill="#475569" font-size="8" text-anchor="middle">' + (state.rightsChoice ? (state.rightsChoice === loc.targetRights ? '✓ Quitclaims OK' : 'Gekozen') : 'Nog bepalen') + '</text>' +
+
+            /* Kabelverloop op de plattegrond */
+            '<path d="' + curPath + '" fill="none" stroke="' + cableStroke + '" stroke-width="4" stroke-linejoin="round" stroke-dasharray="' + cableDash + '"/>' +
+            (route.safe
+              ? '<rect x="' + (walkCx - 34) + '" y="246" width="68" height="16" rx="3" fill="' + (phaseVerified ? '#15803D' : '#0284C7') + '"/><text x="' + walkCx + '" y="257" fill="#FFFFFF" font-size="7.6" font-weight="700" text-anchor="middle">KABELBRUG</text>'
+              : '') +
+
+            /* Camera-posities (klikbaar in Opname 2) + actieve camera met zichtkegel */
+            posMarkers +
+            '<path d="' + cam.fov + '" fill="#2563EB" opacity="0.16"/>' +
+            '<g transform="translate(' + (cam.x - 13) + ',' + (cam.y - 10) + ')">' +
+              '<rect x="0" y="3" width="18" height="13" rx="2" fill="#1E293B" stroke="#FFFFFF" stroke-width="1.2"/>' +
+              '<polygon points="18,6 25,2 25,17 18,13" fill="#2563EB"/>' +
+              '<circle cx="9" cy="9.5" r="3" fill="#38BDF8"/>' +
             '</g>' +
+            (state.shootPhase === 1
+              ? '<text x="' + cam.x + '" y="' + (cam.y + 22) + '" fill="#1E293B" font-size="8" font-weight="700" text-anchor="middle">CAM OPNAME 1</text>'
+              : '') +
+
+            /* Geanimeerde looptest-silhouet */
+            walkerMarkup +
           '</svg>' +
         '</div>'
       );
     }
 
+    function runWalkTest() {
+      stopWalk();
+      var loc = curLoc();
+      var route = loc.cableRoutes[state.cableRoute];
+      var camBlocksExit = state.camPos === 'trap';
+      var camNotMoved = state.shootPhase === 2 && state.camPos === 'pos1';
+
+      if (camNotMoved) {
+        state.errors++;
+        C.playTone('err');
+        state.fb = {
+          type: 'err',
+          title: 'Camera nog niet verplaatst voor Opname 2',
+          text: 'Verplaats de camera eerst op de plattegrond naar het tweede standpunt voordat je het nieuwe kabelverloop en de looproute test.'
+        };
+        render();
+        return;
+      }
+
+      var hasHazard = camBlocksExit || !route.safe;
+      state.walkerStep = 1;
+      state.walkerBlocked = false;
+      render();
+
+      walkTimer = setInterval(function () {
+        if (hasHazard && state.walkerStep >= 2) {
+          stopWalk();
+          state.walkerBlocked = true;
+          state.errors++;
+          if (state.shootPhase === 1) state.routeChecked1 = false;
+          else state.routeChecked2 = false;
+          C.playTone('err');
+          state.fb = {
+            type: 'err',
+            title: camBlocksExit ? 'VEILIGHEIDSBLOKKADE: statief blokkeert nooduitgang!' : 'VEILIGHEIDSBLOKKADE: struikel- of hittegevaar op het looppad!',
+            text: camBlocksExit
+              ? 'Op deze positie blokkeert het camerastatief de vluchtroute naar de nooduitgang. Kies een veilige opnamepositie buiten het looppad.'
+              : 'De looptest stopt op het kabelknelpunt! Een losse kabel, schilderstape of half opgerolde haspel over het looppad is onveilig (Arbo). Pas het kabelverloop aan en test opnieuw.'
+          };
+          render();
+          return;
+        }
+        if (state.walkerStep < 5) {
+          state.walkerStep++;
+          render();
+        } else {
+          stopWalk();
+          if (state.shootPhase === 1) {
+            state.routeChecked1 = true;
+            state.fb = {
+              type: 'ok',
+              title: 'Looproute Opname 1 veilig vrij! Ga door naar Opname 2',
+              text: 'De vluchtroute is vrij en de kabel ligt veilig. Klik nu op "Opname 2: Camera verplaatsen →" om de set voor het tweede standpunt aan te passen.'
+            };
+          } else {
+            state.routeChecked2 = true;
+            state.fb = {
+              type: 'ok',
+              title: 'Looproute Opname 2 veilig vrij na cameraverplaatsing!',
+              text: 'Camera staat buiten de vluchtroute en het nieuwe kabelverloop houdt de nooduitgang vrij. Rond nu eventueel nog de overige punten af en geef de draaidag vrij.'
+            };
+          }
+          C.playTone('ok');
+          render();
+        }
+      }, 140);
+    }
+
     function renderCallsheet() {
       var labels = {
-        setup: 'Opbouw licht, camera & soundcheck (Daan + Laila)',
-        interview: 'Interview festivaldirecteur + dialoogopname',
-        broll: 'B-roll publiek & podiumsfeer'
+        setup: 'Opbouw, kabelbrug & soundcheck (Daan + Laila)',
+        interview: 'Opname 1: Interview / hoofdshot',
+        broll: 'Opname 2: Verplaatst standpunt & B-roll'
       };
       var times = ['09:00–10:30', '10:30–12:00', '12:30–14:30'];
       return (
         '<div class="card">' +
-          '<h3 class="card-title">5. Callsheet-tijdlijn &amp; teamafstemming <span class="pill ' + (callsheetOk() ? 'pill-ok' : 'pill-warn') + '">' + (callsheetOk() ? '✓ Afgestemd' : '! Volgorde') + '</span></h3>' +
-          '<p class="card-sub">Zet de draaiblokken logisch (zonder slepen: Eerder/Later) en bevestig het overleg met regisseur Daan Hofman en geluidstechnicus Laila Yilmaz.</p>' +
+          '<h3 class="card-title">4. Callsheet &amp; crew-overleg <span class="pill ' + (callsheetOk() ? 'pill-ok' : 'pill-warn') + '">' + (callsheetOk() ? '✓ Afgestemd' : 'Volgorde') + '</span></h3>' +
           '<div class="choice-list">' +
             state.callsheetOrder.map(function (id, idx) {
               return (
-                '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 11px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;">' +
-                  '<div style="font-size:.9rem;"><strong>' + times[idx] + '</strong> — ' + C.esc(labels[id]) + '</div>' +
-                  '<div style="display:flex;gap:6px;">' +
+                '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;border:1px solid #CBD5E1;border-radius:8px;background:#F8FAFC;">' +
+                  '<div style="font-size:.86rem;"><strong>' + times[idx] + '</strong> — ' + C.esc(labels[id]) + '</div>' +
+                  '<div style="display:flex;gap:5px;">' +
                     '<button type="button" class="btn btn-sm btn-secondary" data-move-cs="' + idx + ':-1"' + (idx === 0 ? ' disabled' : '') + ' data-testid="ex2-cs-up-' + idx + '">← Eerder</button>' +
                     '<button type="button" class="btn btn-sm btn-secondary" data-move-cs="' + idx + ':1"' + (idx === 2 ? ' disabled' : '') + ' data-testid="ex2-cs-down-' + idx + '">Later →</button>' +
                   '</div>' +
@@ -1964,9 +2439,9 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
               );
             }).join('') +
           '</div>' +
-          '<div style="margin-top:10px;">' +
+          '<div style="margin-top:8px;">' +
             '<button type="button" class="btn btn-sm ' + (state.crewSynced ? 'btn-ok' : 'btn-tech') + '" data-action="sync-crew" data-testid="ex2-sync-crew">' +
-              (state.crewSynced ? '✓ Callsheet bevestigd met Daan & Laila' : 'Bevestig callsheet-overleg met Daan & Laila') +
+              (state.crewSynced ? '✓ Callsheet bevestigd met Daan & Laila' : 'Bevestig callsheet met Daan & Laila') +
             '</button>' +
           '</div>' +
         '</div>'
@@ -1974,6 +2449,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
     }
 
     function render() {
+      var loc = curLoc();
       var html = C.renderChrome({
         code: 'B1-K1-W1 · B1-K1-W5',
         pdfPage: 'p. 8–9, 11',
@@ -1984,78 +2460,103 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         onBack: opts.onBack
       });
 
+      /* Locatievariant + Opname-schakelaar + optionele hint */
+      html +=
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Locatie en opname">' +
+            '<button type="button" class="btn btn-sm ' + (state.locId === 'halB' ? 'btn-tech' : 'btn-secondary') + '" data-switch-loc="halB" data-testid="ex2-loc-halB">' + C.esc(LOCATIONS.halB.tabLabel) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.locId === 'halC' ? 'btn-tech' : 'btn-secondary') + '" data-switch-loc="halC" data-testid="ex2-loc-halC">' + C.esc(LOCATIONS.halC.tabLabel) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.shootPhase === 1 ? 'btn-tech' : 'btn-secondary') + '" data-set-phase="1" data-testid="ex2-phase-1">' + (state.routeChecked1 ? '✓ ' : '') + 'Opname 1</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.shootPhase === 2 ? 'btn-tech' : 'btn-secondary') + '" data-set-phase="2" data-testid="ex2-phase-2">' + (state.routeChecked2 ? '✓ ' : '') + 'Opname 2 (verplaats camera)</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex2-hint-btn">' +
+            (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
+          '</button>' +
+        '</div>';
+
+      if (state.showHint) {
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex2-hint-panel"><strong>Hint:</strong> Houd het middenpad naar de nooduitgang altijd vrij van kabels en statieven. Verplaats in Opname 2 eerst de camera naar het veilige tweede standpunt, leg de kabel opnieuw langs de wand met kabelbrug en voer de looptest uit.</div>';
+      }
+
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
           renderFloorplanSvg() +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">' +
+            '<button type="button" class="btn btn-sm btn-tech" data-action="test-walk" data-testid="ex2-test-walk">▶ Looproute controleren (Opname ' + state.shootPhase + ')</button>' +
+            (state.shootPhase === 1 && state.routeChecked1
+              ? '<button type="button" class="btn btn-sm btn-primary" data-set-phase="2" data-testid="ex2-go-phase2">Opname 2: Camera verplaatsen →</button>'
+              : '') +
+          '</div>' +
           (!state.done
-            ? '<div class="card" style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-                '<div><strong>Vrijgave draaidag (veiligheids- &amp; rechtengate):</strong><br><small style="color:#5A6676">Kabelveiligheid (Arbo) én portretrecht (AVG) zijn verplicht vóór vrijgave.</small></div>' +
+            ? '<div class="card" style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
+                '<div><strong>Vrijgave draaidag (veiligheids- &amp; rechtengate):</strong><br><small style="color:#5A6676">Beide opnames (incl. looptest) en portretrecht moeten akkoord zijn.</small></div>' +
                 '<button type="button" class="btn btn-primary" data-action="release-shoot" data-testid="ex2-release">Draaidag vrijgeven ✓</button>' +
               '</div>'
             : '') +
-          '<div class="card" style="margin-top:12px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex2') + '</div>' +
+          '<div class="card" style="margin-top:10px;"><strong>Vaktermen (klik of tik):</strong>' + C.renderGlossary(TERMS, state.term, 'ex2') + '</div>' +
         '</div>';
 
       var rightCol;
       if (state.done) {
+        var otherLoc = state.locId === 'halB' ? 'halC' : 'halB';
         rightCol =
-          '<div class="card">' +
-            '<h3 class="card-title">✓ Draaidag Hal B veilig en compleet vrijgegeven!</h3>' +
-            '<p>Stroomkabels zijn veilig omgelegd en afgedekt, akoestiek en tegenlicht zijn opgelost, AVG-portretrechten zijn geborgd en de callsheet is afgestemd met de crew.</p>' +
+          '<div class="card" data-testid="ex2-complete">' +
+            '<h3 class="card-title">✓ Draaidag ' + C.esc(loc.tabLabel) + ' veilig vrijgegeven!</h3>' +
+            '<p>Je hebt voor zowel Opname 1 als de verplaatste camera bij Opname 2 het kabelverloop veilig aangepast, de looproute op de plattegrond gecontroleerd, licht/geluid en AVG geregeld en de callsheet afgestemd.</p>' +
             '<p><strong>Resultaat:</strong> 5/5 preproductiepunten groen · Fouten: ' + state.errors + '</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="reset-ex">Nogmaals oefenen</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-switch-loc="' + otherLoc + '" data-testid="ex2-try-other">Oefen variant: ' + C.esc(LOCATIONS[otherLoc].tabLabel) + ' →</button>' +
+              '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
       } else {
-        /* Gehusselde posities (B / A / B / A) — opgeloste kaarten klappen compact & veilig dicht */
+        var routeList = Object.keys(loc.cableRoutes).map(function (rk) { return loc.cableRoutes[rk]; });
         rightCol =
-          (state.cableSafe
-            ? '<div class="card card-resolved" data-card-id="cable"><div class="card-title" style="margin:0;">✓ 1. Stroom &amp; kabelveiligheid <span class="pill pill-ok">Veilig (Arbo)</span></div><small style="color:#166534;">Haspel afgerold, kabel langs wand en afgedekt met kabelbrug.</small></div>'
-            : '<div class="card' + (state.focusCard === 'cable' ? ' highlight-focus' : '') + '" data-card-id="cable">' +
-                '<h3 class="card-title">1. Stroom &amp; kabelveiligheid <span class="pill pill-err">✕ Verplicht herstel</span></h3>' +
-                '<p class="card-sub">De 230V-kabel vanaf het podium kruist het crewlooppad.</p>' +
+          (state.shootPhase === 2
+            ? '<div class="card">' +
+                '<h3 class="card-title">1. Verplaats camera voor Opname 2 <span class="pill ' + (state.camPos === loc.targetCam2 ? 'pill-ok' : 'pill-warn') + '">' + (state.camPos === 'pos1' ? 'Nog op Pos A' : C.esc(loc.camPositions[state.camPos].short)) + '</span></h3>' +
+                '<p class="card-sub">Klik op een positie in de plattegrond of kies hieronder. Let op de nooduitgang!</p>' +
                 '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="cable:bad" data-testid="ex2-cable-bad"><span class="choice-marker">A</span><span>Kabel dwars over het looppad vastplakken met schilderstape en de haspel half opgerold laten.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="cable:ok" data-testid="ex2-cable-ok"><span class="choice-marker">B</span><span>Haspel volledig afrollen, kabel langs de wand omleggen en afdekken met kabelbrug/gaffertape.</span></button>' +
+                  ['pos2', 'trap'].map(function (pid, idx) {
+                    var p = loc.camPositions[pid];
+                    var sel = state.camPos === pid;
+                    return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-cam="' + pid + '" data-testid="ex2-cam-' + pid + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B'][idx] + '</span><span>' + C.esc(p.label) + '</span></button>';
+                  }).join('') +
                 '</div>' +
-              '</div>') +
+              '</div>'
+            : '') +
 
-          (state.rightsOk
-            ? '<div class="card card-resolved" data-card-id="rights"><div class="card-title" style="margin:0;">✓ 2. Portretrecht / AVG <span class="pill pill-ok">Geregeld</span></div><small style="color:#166534;">Quitclaims en zichtbare opnamemelding bij de ingang geborgd.</small></div>'
-            : '<div class="card' + (state.focusCard === 'rights' ? ' highlight-focus' : '') + '" data-card-id="rights">' +
-                '<h3 class="card-title">2. Portretrecht / AVG <span class="pill pill-err">✕ Verplicht herstel</span></h3>' +
-                '<p class="card-sub">Bezoekers en geïnterviewden komen herkenbaar in beeld voor de online promo.</p>' +
-                '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="rights:ok" data-testid="ex2-rights-ok"><span class="choice-marker">A</span><span>Quitclaims laten tekenen door geïnterviewden/figuranten + duidelijke opnamemelding bij de ingang.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="rights:bad" data-testid="ex2-rights-bad"><span class="choice-marker">B</span><span>Alleen de festivaldirecteur laten tekenen; herkenbare bezoekers vallen onder de sfeerbeelden.</span></button>' +
-                '</div>' +
-              '</div>') +
+          '<div class="card">' +
+            '<h3 class="card-title">' + (state.shootPhase === 2 ? '2.' : '1.') + ' Kabelverloop (Opname ' + state.shootPhase + ') <span class="pill ' + ((state.shootPhase === 1 ? state.routeChecked1 : state.routeChecked2) ? 'pill-ok' : 'pill-warn') + '">' + ((state.shootPhase === 1 ? state.routeChecked1 : state.routeChecked2) ? '✓ Getest & vrij' : 'Test looproute') + '</span></h3>' +
+            '<p class="card-sub">Pas het kabelverloop vanaf het 230V-stroompunt aan en klik links op <em>Looproute controleren</em>.</p>' +
+            '<div class="choice-list">' +
+              routeList.map(function (r, idx) {
+                var sel = state.cableRoute === r.id;
+                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-cable="' + r.id + '" data-testid="ex2-cable-' + r.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B', 'C'][idx] + '</span><span>' + C.esc(r.label) + '</span></button>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
 
-          (state.acousticsOk
-            ? '<div class="card card-resolved" data-card-id="acoustics"><div class="card-title" style="margin:0;">✓ 3. Akoestiek <span class="pill pill-ok">Stil</span></div><small style="color:#166534;">Interviewset verplaatst naar stille hoek en airco 30 min uitgezet met Laila.</small></div>'
-            : '<div class="card' + (state.focusCard === 'acoustics' ? ' highlight-focus' : '') + '" data-card-id="acoustics">' +
-                '<h3 class="card-title">3. Akoestiek <span class="pill pill-warn">! Brom 58 dB</span></h3>' +
-                '<p class="card-sub">De ventilatie-unit naast de interviewhoek geeft een constante lage brom.</p>' +
-                '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="acoustics:bad" data-testid="ex2-acoustics-bad"><span class="choice-marker">A</span><span>Op dezelfde plek opnemen met een extra harde ruisonderdrukking (denoiser) in de montage.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="acoustics:ok" data-testid="ex2-acoustics-ok"><span class="choice-marker">B</span><span>Interview verplaatsen naar de stille hoek + met locatiebeheer en Laila de airco 30 min uitzetten.</span></button>' +
-                '</div>' +
-              '</div>') +
-
-          (state.lightOk
-            ? '<div class="card card-resolved" data-card-id="light"><div class="card-title" style="margin:0;">✓ 4. Licht &amp; tegenlicht <span class="pill pill-ok">Beheerst</span></div><small style="color:#166534;">Diffusiedoek geplaatst en opstelling 45° gedraaid met eigen key- en fill-licht.</small></div>'
-            : '<div class="card' + (state.focusCard === 'light' ? ' highlight-focus' : '') + '" data-card-id="light">' +
-                '<h3 class="card-title">4. Licht &amp; tegenlicht <span class="pill pill-warn">! Tegenlicht</span></h3>' +
-                '<p class="card-sub">Felle middagzon schijnt recht achter de geïnterviewde door het raam.</p>' +
-                '<div class="choice-list">' +
-                  '<button type="button" class="choice-btn" data-fix="light:ok" data-testid="ex2-light-ok"><span class="choice-marker">A</span><span>Diffusie-/verduisteringsdoek plaatsen en opstelling 45° draaien met eigen key- en fill-licht.</span></button>' +
-                  '<button type="button" class="choice-btn" data-fix="light:bad" data-testid="ex2-light-bad"><span class="choice-marker">B</span><span>Automatische belichting op het raam zetten zodat de achtergrond niet uitbrandt.</span></button>' +
-                '</div>' +
-              '</div>') +
+          '<div class="card">' +
+            '<h3 class="card-title">3. Geluid/licht &amp; Portretrecht (AVG)</h3>' +
+            '<div style="display:grid;gap:10px;">' +
+              '<div><strong style="font-size:.86rem;">Akoestiek &amp; licht op locatie:</strong><div class="choice-list" style="margin-top:6px;">' +
+                loc.envOpts.map(function (o, idx) {
+                  var sel = state.envChoice === o.id;
+                  return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-env="' + o.id + '" data-testid="ex2-' + o.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B'][idx] + '</span><span>' + C.esc(o.text) + '</span></button>';
+                }).join('') +
+              '</div></div>' +
+              '<div><strong style="font-size:.86rem;">Portretrecht / AVG (verplichte gate):</strong><div class="choice-list" style="margin-top:6px;">' +
+                loc.rightsOpts.map(function (o, idx) {
+                  var sel = state.rightsChoice === o.id;
+                  return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-set-rights="' + o.id + '" data-testid="ex2-' + o.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B'][idx] + '</span><span>' + C.esc(o.text) + '</span></button>';
+                }).join('') +
+              '</div></div>' +
+            '</div>' +
+          '</div>' +
           renderCallsheet();
       }
 
@@ -2064,8 +2565,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { resetState(); render(); },
-        onBack: opts.onBack
+        onReset: function () { resetState(state.locId); render(); },
+        onBack: opts.onBack ? function () { stopWalk(); opts.onBack(); } : null
       });
 
       root.querySelectorAll('[data-term-toggle]').forEach(function (btn) {
@@ -2077,36 +2578,89 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      /* Directe klik op hotspots in de SVG-plattegrond */
-      root.querySelectorAll('[data-focus-card]').forEach(function (el) {
-        el.addEventListener('click', function () {
-          state.focusCard = el.getAttribute('data-focus-card');
+      var hintBtn = root.querySelector('[data-action="toggle-hint"]');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
           C.playTone('click');
           render();
-          var target = root.querySelector('[data-card-id="' + state.focusCard + '"]');
-          if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+
+      root.querySelectorAll('[data-switch-loc]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          C.playTone('click');
+          resetState(btn.getAttribute('data-switch-loc'));
+          render();
         });
       });
 
-      root.querySelectorAll('[data-fix]').forEach(function (btn) {
+      root.querySelectorAll('[data-set-phase]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var parts = btn.getAttribute('data-fix').split(':');
-          var cat = parts[0], res = parts[1];
-          state.focusCard = cat;
-          if (res === 'ok') {
-            if (cat === 'cable') { state.cableSafe = true; state.fb = { type: 'ok', title: 'Kabelveiligheid hersteld', text: 'De 230V-kabel loopt veilig langs de wand met kabelbrug en de haspel is volledig afgerold.' }; }
-            if (cat === 'rights') { state.rightsOk = true; state.fb = { type: 'ok', title: 'Portretrecht / AVG geregeld', text: 'Quitclaims en opnamemelding zijn geborgd vóór de opnames.' }; }
-            if (cat === 'acoustics') { state.acousticsOk = true; state.fb = { type: 'ok', title: 'Akoestiek opgelost', text: 'De interviewset staat in de stille hoek en de airco staat uit tijdens het opnemen.' }; }
-            if (cat === 'light') { state.lightOk = true; state.fb = { type: 'ok', title: 'Tegenlicht onder controle', text: 'Met diffusie en een 45°-hoek blijft het gezicht mooi doortekend.' }; }
-            C.playTone('ok');
-          } else {
-            state.errors++;
-            C.playTone('err');
-            if (cat === 'cable') state.fb = { type: 'err', title: 'Veiligheidsfout (Arbo) — herstel vereist!', text: 'Schilderstape laat los (struikelgevaar) en een half opgerolde haspel kan door spoelwerking oververhit raken. Kies optie B.' };
-            if (cat === 'rights') state.fb = { type: 'err', title: 'Rechtenfout (AVG/portretrecht) — herstel vereist!', text: 'Ook herkenbare bezoekers in een commerciële promo vallen onder portretrecht/AVG. Zorg voor quitclaims én opnamemelding (optie A).' };
-            if (cat === 'acoustics') state.fb = { type: 'err', title: 'Geluidsfout: brom is niet schoon weg te filteren', text: 'Zware denoiser op 58 dB brom vervormt de stem ("onderwatergeluid"). Los het op de set op (optie B).' };
-            if (cat === 'light') state.fb = { type: 'err', title: 'Belichtingsfout: donker silhouet', text: 'Belichten op het felle raam maakt het gezicht van de geïnterviewde veel te donker. Kies optie A.' };
+          stopWalk();
+          var ph = parseInt(btn.getAttribute('data-set-phase'), 10);
+          state.shootPhase = ph;
+          state.walkerStep = 0;
+          state.walkerBlocked = false;
+          if (ph === 1) {
+            state.camPos = 'pos1';
+          } else if (ph === 2 && !state.routeChecked2) {
+            /* Bij overgang naar Opname 2 moet de student de camera verplaatsen én het nieuwe kabelverloop aanpassen */
+            state.cableRoute = 'direct';
           }
+          C.playTone('click');
+          state.fb = ph === 2
+            ? { type: 'warn', title: 'Opname 2 gestart — verplaats de camera en pas het kabelverloop aan!', text: 'Klik op een nieuwe camerapositie op de plattegrond. Let op: na verplaatsen loopt de kabel opnieuw over het pad tot je hem omlegt en de looproute test.' }
+            : { type: 'info', title: 'Opname 1 actief', text: 'Controleer kabelverloop en looproute voor het eerste opnamestandpunt.' };
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-cam]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          stopWalk();
+          state.camPos = el.getAttribute('data-set-cam');
+          state.walkerStep = 0;
+          state.walkerBlocked = false;
+          if (state.shootPhase === 2) {
+            state.routeChecked2 = false;
+            /* Zodra de camera verplaatst wordt, zie je het kabelverloop direct meeverschuiven */
+          }
+          C.playTone('click');
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-cable]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopWalk();
+          state.cableRoute = btn.getAttribute('data-set-cable');
+          state.walkerStep = 0;
+          state.walkerBlocked = false;
+          if (state.shootPhase === 1) state.routeChecked1 = false;
+          else state.routeChecked2 = false;
+          C.playTone('click');
+          render();
+        });
+      });
+
+      var walkBtn = root.querySelector('[data-action="test-walk"]');
+      if (walkBtn) {
+        walkBtn.addEventListener('click', runWalkTest);
+      }
+
+      root.querySelectorAll('[data-set-env]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.envChoice = btn.getAttribute('data-set-env');
+          C.playTone('click');
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-set-rights]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.rightsChoice = btn.getAttribute('data-set-rights');
+          C.playTone('click');
           render();
         });
       });
@@ -2120,8 +2674,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             var tmp = state.callsheetOrder[idx];
             state.callsheetOrder[idx] = state.callsheetOrder[target];
             state.callsheetOrder[target] = tmp;
+            state.crewSynced = false;
             C.playTone('click');
-            state.fb = { type: 'info', title: 'Callsheet bijgewerkt', text: 'Controleer of eerst opbouw/soundcheck staat, daarna interview en daarna B-roll.' };
             render();
           }
         });
@@ -2133,7 +2687,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           if (state.callsheetOrder[0] !== 'setup' || state.callsheetOrder[1] !== 'interview') {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Callsheet-volgorde klopt nog niet', text: 'Zet eerst Opbouw & soundcheck op 09:00–10:30, daarna Interview (10:30–12:00) en B-roll (12:30–14:30).' };
+            state.fb = { type: 'err', title: 'Callsheet-volgorde klopt nog niet', text: 'Plan eerst de opbouw & soundcheck, daarna Opname 1 en pas als laatste de verplaatste Opname 2.' };
           } else {
             state.crewSynced = true;
             C.playTone('ok');
@@ -2146,21 +2700,22 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var relBtn = root.querySelector('[data-action="release-shoot"]');
       if (relBtn) {
         relBtn.addEventListener('click', function () {
+          var l = curLoc();
           var blocks = [];
-          if (!state.cableSafe) blocks.push('VEILIGHEIDSBLOKKADE: herstel eerst de 230V-kabel (Arbo).');
-          if (!state.rightsOk) blocks.push('RECHTENBLOKKADE: regel eerst portretrecht/quitclaims (AVG).');
-          if (!state.acousticsOk) blocks.push('Los eerst de ventilatie-brom bij de interviewhoek op.');
-          if (!state.lightOk) blocks.push('Beheers eerst het tegenlicht door het raam.');
-          if (!callsheetOk()) blocks.push('Zet de callsheet in juiste volgorde en bevestig het crew-overleg.');
+          if (!state.routeChecked1) blocks.push('VEILIGHEIDSBLOKKADE (Opname 1): leg de kabel veilig om en doorloop de looptest voor Opname 1.');
+          if (!state.routeChecked2) blocks.push('VEILIGHEIDSBLOKKADE (Opname 2): verplaats de camera, pas het kabelverloop opnieuw aan en doorloop de looptest voor Opname 2.');
+          if (state.rightsChoice !== l.targetRights) blocks.push('RECHTENBLOKKADE: borg eerst portretrecht/quitclaims (AVG) vóór vrijgave.');
+          if (state.envChoice !== l.targetEnv) blocks.push('Los eerst stoorgeluid en verlichting op de set op in plaats van achteraf te corrigeren.');
+          if (!callsheetOk()) blocks.push('Zet de callsheet in logische volgorde en bevestig het crew-overleg.');
           if (blocks.length) {
             state.errors++;
             C.playTone('err');
-            state.fb = { type: 'err', title: 'Vrijgave geblokkeerd — herstel openstaande fouten', text: blocks.join(' ') };
+            state.fb = { type: 'err', title: 'Vrijgave geblokkeerd — herstel openstaande punten', text: blocks.join(' ') };
           } else {
             state.done = true;
             C.playTone('win');
             C.markCompleted('ex2', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 2 voltooid!', text: 'De opnames in Hal B zijn technisch, veilig en organisatorisch voorbereid.' };
+            state.fb = { type: 'ok', title: 'Oefening 2 voltooid!', text: 'Beide cameraposities, het aangepaste kabelverloop, de gecontroleerde vluchtroute, AVG en callsheet zijn volledig op orde.' };
           }
           render();
         });
@@ -3201,28 +3756,70 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 5: Audiomix, rechten & multi-platform oplevering (B1-K1-W3, B1-K1-W4 · PDF p. 10-11) */
+/* Oefening 5: Audiomix, rechten & multi-platform oplevering (B1-K1-W3, B1-K1-W4 · PDF p. 10-11) — H87 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
-    { k: 'lufs', label: 'LUFS (loudness)', desc: 'Loudness Units Full Scale: meet hoe luid audio gemiddeld klinkt. Fictieve klanteis online hier: -14 LUFS (±1 LU). Voor Nederlandse broadcast-tv geldt vaak -23 LUFS (EBU R128).' },
-    { k: 'ducking', label: 'Audio ducking', desc: 'De muziek automatisch of met keyframes zachter zetten (bijv. -15 dB) zodra er gesproken wordt, zodat dialoog altijd goed verstaanbaar blijft.' },
-    { k: 'rechten', label: 'Auteurs- & gebruiksrechten', desc: 'Commerciële muziek zonder licentie mag niet worden gepubliceerd; platforms blokkeren de video of er volgt een claim. Gebruik altijd gelicentieerde/rechtenvrije audio.' }
+    { k: 'lufs', label: 'LUFS & True Peak', desc: 'LUFS meet de gemiddelde luidheid (-14 LUFS online klanteis; -23 LUFS EBU R128 broadcast). True Peak (dBTP) moet onder -1,0 dBTP blijven om hoorbare vervorming (CLIP) te voorkomen.' },
+    { k: 'verstaanbaarheid', label: 'Spraakverstaanbaarheid', desc: 'Dialoog moet ruim (≥ 12 dB) boven muziekbed en omgevingsgeluid uitkomen, zonder oversturing op de pieken.' },
+    { k: 'rechten', label: 'Rechten & gebruiksdoel', desc: 'Controleer naast of audio een licentie heeft ook het toegestane gebruiksdoel (intern vs. openbaar online/broadcast). Alle sporen hier zijn lokaal gesimuleerd.' }
   ];
+
+  /* 3 fictieve gesimuleerde A2-muziekbedjes met verschillende rechten & gebruiksdoelen (geen bestaande muziek) */
+  var MUSIC_TRACKS = [
+    { id: 'none', short: '“Neon Pulse”', name: 'Synth-demo “Neon Pulse”', rights: 'Geen gebruiksrecht', usage: 'Publicatie verboden', okOnline: false, okBroadcast: false },
+    { id: 'internal', short: '“Foyer Bed”', name: 'Synth-loop “Foyer Bed”', rights: 'Licentie: alleen intern', usage: 'Geen openbare uitgave', okOnline: false, okBroadcast: false },
+    { id: 'cleared', short: '“Gooi Pulse”', name: 'Eigen synth-bed “Gooi Pulse”', rights: 'Vrijgegeven (#AV-2026)', usage: 'Online & broadcast OK', okOnline: true, okBroadcast: true }
+  ];
+
+  /* Twee wisselbare fictieve audiobronnen met totaal ander startniveau, piekgedrag, ruis en doelluidheid */
+  var SOURCES = {
+    festival: {
+      id: 'festival',
+      tabLabel: 'Bron A: Buiteninterview Festival (-14 LUFS)',
+      shortName: 'Buiteninterview (Online)',
+      targetLufs: -14,
+      lufsTol: 1.0,
+      specText: 'Fictieve online klanteis Spoorpark Festival: -14 LUFS (±1 LU), piek ≤ -1,0 dBTP (geen CLIP), spraak ≥ 12 dB boven muziek én publieksruis, openbare muzieklicentie, 9:16 safe zone + SRT, 16:9 & 9:16 H.264 25fps + archief.',
+      init: { track: 'none', a1: 3, a2: -5, a3: -4, limiter: false },
+      a1PeakOffset: -2.2,  // Buiteninterview heeft felle pieken -> bij +3 dB = +0.8 dBTP CLIP!
+      a1BaseLufs: -14.0,
+      a3Label: 'A3 Publiek/wind',
+      usageType: 'online'
+    },
+    reportage: {
+      id: 'reportage',
+      tabLabel: 'Bron B: Voice-over Museum (-23 LUFS Broadcast)',
+      shortName: 'Voice-over (Broadcast)',
+      targetLufs: -23,
+      lufsTol: 1.0,
+      specText: 'Fictieve broadcast-eis Museum Gooiland (EBU R128): -23 LUFS (±1 LU), piek ≤ -1,0 dBTP (geen CLIP), spraak ≥ 12 dB boven muziek én zaalgalm, openbare broadcast-licentie (intern volstaat niet), 9:16 safe zone + SRT, 16:9 & 9:16 H.264 25fps + archief.',
+      init: { track: 'internal', a1: -8, a2: -10, a3: -14, limiter: false },
+      a1PeakOffset: -5.0,
+      a1BaseLufs: -19.0,
+      a3Label: 'A3 Zaalgalm',
+      usageType: 'broadcast'
+    }
+  };
 
   C.exercises.ex5 = function mountEx5(root, opts) {
     var state;
-    function resetState() {
+    function resetState(srcId) {
+      var sid = srcId || (state ? state.srcId : 'festival');
+      var src = SOURCES[sid];
       state = {
+        srcId: sid,
         errors: 0,
         term: null,
+        showHint: false,
         done: false,
-        musicLicensed: false, // VERPLICHTE RECHTENGATE
-        a1Gain: -2,
-        a2Gain: -4,
-        a3Gain: -10,
+        track: src.init.track,
+        a1Gain: src.init.a1,
+        a2Gain: src.init.a2,
+        a3Gain: src.init.a3,
+        limiterOn: src.init.limiter,
         titlePos: 'bottom',
         srtOn: false,
         preset169: '',
@@ -3232,138 +3829,233 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         archiveRights: false,
         fb: {
           type: 'info',
-          title: 'Audiomix, rechten & multi-platform oplevering (B1-K1-W3 & B1-K1-W4)',
-          text: 'Herstel de muziekrechten op A2 (verplicht), mix de gesimuleerde sporen naar -14 LUFS (±1 LU, fictieve online klanteis), zet de 9:16-titel in de safe zone met SRT en stel exports + archief in.'
+          title: 'AV-audiomixer & aflevering — ' + src.shortName,
+          text: 'Controleer rechten & gebruiksdoel op A2, los zichtbare pieken (CLIP) op, breng loudness en spraakverstaanbaarheid op norm en stel 9:16 safe zone + exports in.'
         }
       };
     }
-    resetState();
+    resetState('festival');
 
-    function calcLufs() {
-      var base = -14 + (state.a1Gain * 0.65) + ((state.a2Gain + 15) * 0.45) + ((state.a3Gain + 10) * 0.15);
-      return Math.round(base * 10) / 10;
-    }
+    function curSrc() { return SOURCES[state.srcId]; }
+    function curTrack() { return MUSIC_TRACKS.find(function (t) { return t.id === state.track; }) || MUSIC_TRACKS[0]; }
 
-    function checks() {
-      var lufs = calcLufs();
-      var lufsOk = lufs >= -15 && lufs <= -13;
-      var speechClear = (state.a1Gain - state.a2Gain) >= 12 && state.a1Gain >= -2 && state.a1Gain <= 3;
-      var mixOk = lufsOk && speechClear;
+    function calcMetrics() {
+      var src = curSrc();
+      var tr = curTrack();
+
+      /* Kanaalpieken in dBFS (met realistische dynamiek per bron) */
+      var p1 = Math.round((state.a1Gain + src.a1PeakOffset) * 10) / 10;
+      var p2 = Math.round((state.a2Gain + 0.5) * 10) / 10;
+      var p3 = Math.round((state.a3Gain - 0.5) * 10) / 10;
+
+      /* Master True Peak (dBTP): combinatie van hoogste piek + sommatie; limiter begrenst veilig op -1.2 dBTP */
+      var rawMasterPeak = Math.max(p1, p2, p3) + (state.a2Gain > -10 || state.a3Gain > -10 ? 0.9 : 0.3);
+      var masterPeak = state.limiterOn ? Math.min(-1.2, rawMasterPeak) : rawMasterPeak;
+      masterPeak = Math.round(masterPeak * 10) / 10;
+      var clipping = masterPeak > -1.0;
+
+      /* Master LUFS (reageert op alle 3 faders + bronbasis) */
+      var lufs = src.a1BaseLufs + (state.a1Gain * 0.7) + ((state.a2Gain + 16) * 0.35) + ((state.a3Gain + 14) * 0.2);
+      lufs = Math.round(lufs * 10) / 10;
+      var lufsOk = Math.abs(lufs - src.targetLufs) <= src.lufsTol;
+
+      /* Spraakverstaanbaarheid (SNR: A1 minus hoogste achtergrondspoor A2/A3) */
+      var bgMax = Math.max(state.a2Gain, state.a3Gain);
+      var snr = Math.round((state.a1Gain - bgMax) * 10) / 10;
+      var speechClear = snr >= 12 && state.a1Gain >= -6;
+
+      var rightsOk = src.usageType === 'broadcast' ? tr.okBroadcast : tr.okOnline;
+      var mixOk = lufsOk && speechClear && !clipping;
       var safeOk = state.titlePos === 'safe' && state.srtOn;
       var exportOk = state.preset169 === 'h264-1080p-25' && state.preset916 === 'h264-1080x1920-25';
       var archiveOk = state.archiveRaw && state.archiveProj && state.archiveRights;
-      var count = (state.musicLicensed ? 1 : 0) + (mixOk ? 1 : 0) + (safeOk ? 1 : 0) + (exportOk ? 1 : 0) + (archiveOk ? 1 : 0);
+      var count = (rightsOk ? 1 : 0) + (mixOk ? 1 : 0) + (safeOk ? 1 : 0) + (exportOk ? 1 : 0) + (archiveOk ? 1 : 0);
+
       return {
-        lufs: lufs, lufsOk: lufsOk, speechClear: speechClear, mixOk: mixOk,
-        safeOk: safeOk, exportOk: exportOk, archiveOk: archiveOk, rightsOk: state.musicLicensed, count: count
+        p1: p1, p2: p2, p3: p3,
+        masterPeak: masterPeak, clipping: clipping,
+        lufs: lufs, lufsOk: lufsOk,
+        snr: snr, speechClear: speechClear,
+        rightsOk: rightsOk, mixOk: mixOk,
+        safeOk: safeOk, exportOk: exportOk, archiveOk: archiveOk,
+        count: count
       };
     }
 
-    function waveformSvg(y, h, ampScale, color, count, phase) {
-      var out = '';
-      for (var i = 0; i < count; i++) {
-        var raw = (Math.sin(i * 1.15 + phase) * 0.45 + 0.55) * h * ampScale;
-        var bh = Math.max(3, Math.min(h, Math.round(raw)));
-        var bx = 122 + i * 10.5;
-        var delay = ((i % 8) * 0.12).toFixed(2);
-        out += '<rect class="svg-wave-bar" style="animation-delay:' + delay + 's" x="' + bx + '" y="' + (y + Math.round((h - bh) / 2)) + '" width="6.5" height="' + bh + '" rx="2" fill="' + color + '"/>';
-      }
-      return out;
+    /* Compacte verticale LED-piekmeter per mixerkanaal */
+    function peakBarSvg(x, y, w, h, peakDb, isClip) {
+      var norm = Math.max(0.06, Math.min(1, (peakDb + 30) / 31));
+      var fillH = Math.round(h * norm);
+      var fy = y + h - fillH;
+      var col = isClip || peakDb > -1 ? '#EF4444' : (peakDb > -6 ? '#F59E0B' : '#22C55E');
+      var peakLineY = Math.max(y + 1, fy - 2);
+      return (
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#020617" stroke="#334155"/>' +
+        '<rect x="' + (x + 2) + '" y="' + fy + '" width="' + (w - 4) + '" height="' + Math.max(3, fillH - 1) + '" rx="2" fill="' + col + '"/>' +
+        '<rect class="svg-pulse" x="' + (x + 1) + '" y="' + peakLineY + '" width="' + (w - 2) + '" height="2.5" fill="#F8FAFC"/>'
+      );
     }
 
-    function renderStudioSvg(chk) {
-      var a1Amp = Math.max(0.25, Math.min(1, (state.a1Gain + 12) / 15));
-      var a2Amp = Math.max(0.15, Math.min(1, (state.a2Gain + 24) / 22));
-      var a3Amp = Math.max(0.15, Math.min(1, (state.a3Gain + 24) / 22));
-      var lufsPct = Math.max(6, Math.min(100, Math.round(((chk.lufs + 26) / 18) * 100)));
-      var lufsCol = chk.lufsOk ? '#22C55E' : (chk.lufs > -13 ? '#EF4444' : '#F59E0B');
+    function renderMixerSvg(m) {
+      var src = curSrc();
+      var tr = curTrack();
+
+      var lufsDelta = m.lufs - src.targetLufs;
+      var lufsPct = Math.max(5, Math.min(100, Math.round(((m.lufs + 32) / 24) * 100)));
+      var targetPct = Math.max(8, Math.min(92, Math.round(((src.targetLufs + 32) / 24) * 100)));
+      var lufsCol = m.lufsOk ? '#22C55E' : (lufsDelta > src.lufsTol ? '#EF4444' : '#F59E0B');
+
+      var snrPct = Math.max(4, Math.min(100, Math.round(((m.snr + 4) / 22) * 100)));
+      var snrCol = m.speechClear ? '#22C55E' : (m.snr >= 6 ? '#F59E0B' : '#EF4444');
+      var snrLabel = m.speechClear ? 'HELDER (+' + m.snr + ' dB)' : (m.snr >= 6 ? 'MATIG (+' + m.snr + ' dB)' : 'GEMASKEERD (' + m.snr + ' dB)');
+
+      var rightStroke = m.rightsOk ? '#22C55E' : '#EF4444';
+      var rightFill = m.rightsOk ? '#052E16' : '#450A0A';
 
       return (
-        '<svg viewBox="0 0 640 245" role="img" aria-label="Gesimuleerde audiosporen A1-A3, LUFS-meter en 9:16 safe-zone preview">' +
-          '<rect width="640" height="245" fill="#0B1220"/>' +
-          '<text x="16" y="24" fill="#94A3B8" font-size="10" font-weight="700">GESIMULEERDE AUDIOSPOREN (ZONDER MUZIEKBESTANDEN)</text>' +
+        '<svg viewBox="0 0 640 278" role="img" aria-label="Interactieve AV-mixer met piekmeters, spraakverstaanbaarheid, rechtenstatus en 9:16 preview">' +
+          '<rect width="640" height="278" fill="#0B1220"/>' +
+          '<text x="16" y="22" fill="#94A3B8" font-size="9.5" font-weight="700">AV-MIXER (GESIMULEERDE SPOREN) · ' + C.esc(src.shortName.toUpperCase()) + '</text>' +
 
-          '<rect x="14" y="34" width="440" height="44" rx="6" fill="#111827" stroke="#16A34A"/>' +
-          '<text x="22" y="54" fill="#4ADE80" font-size="10" font-weight="700">A1 DIALOOG</text>' +
-          '<text x="22" y="68" fill="#CBD5E1" font-size="9.5">' + state.a1Gain + ' dB</text>' +
-          waveformSvg(41, 30, a1Amp, '#22C55E', 30, 0) +
+          /* 4 Mixer-kanaalstrips links (A1, A2+Rechten, A3, Master Peak) */
+          /* CH1: A1 Spraak */
+          '<rect x="14" y="32" width="96" height="148" rx="6" fill="#111827" stroke="#16A34A"/>' +
+          '<text x="62" y="48" fill="#4ADE80" font-size="9" font-weight="700" text-anchor="middle">CH1 · A1</text>' +
+          '<text x="62" y="60" fill="#CBD5E1" font-size="7.8" text-anchor="middle">Spraak / VO</text>' +
+          peakBarSvg(34, 68, 18, 72, m.p1, m.p1 > -1) +
+          '<text x="76" y="92" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + state.a1Gain + ' dB</text>' +
+          '<text x="76" y="106" fill="' + (m.p1 > -1 ? '#FCA5A5' : '#94A3B8') + '" font-size="7.5" text-anchor="middle">Piek ' + m.p1.toFixed(1) + '</text>' +
+          '<rect x="22" y="152" width="80" height="19" rx="3" fill="#052E16" stroke="#16A34A"/>' +
+          '<text x="62" y="164" fill="#86EFAC" font-size="7.2" font-weight="700" text-anchor="middle">Eigen opname ✓</text>' +
 
-          '<rect x="14" y="86" width="440" height="44" rx="6" fill="' + (state.musicLicensed ? '#111827' : '#450A0A') + '" stroke="' + (state.musicLicensed ? '#0284C7' : '#EF4444') + '" stroke-width="1.8"/>' +
-          '<text x="22" y="105" fill="' + (state.musicLicensed ? '#38BDF8' : '#FCA5A5') + '" font-size="10" font-weight="700">A2 MUZIEK</text>' +
-          '<text x="22" y="120" fill="#E2E8F0" font-size="9">' + (state.musicLicensed ? '✓ Licentie' : '✕ GEEN RECHT') + ' · ' + state.a2Gain + ' dB</text>' +
-          waveformSvg(93, 30, a2Amp, state.musicLicensed ? '#38BDF8' : '#F87171', 30, 1.2) +
+          /* CH2: A2 Muziekbed + Rechten & Gebruik */
+          '<rect x="118" y="32" width="122" height="148" rx="6" fill="#111827" stroke="' + rightStroke + '" stroke-width="1.6"/>' +
+          '<text x="179" y="48" fill="#38BDF8" font-size="9" font-weight="700" text-anchor="middle">CH2 · A2 MUZIEK</text>' +
+          '<text x="179" y="60" fill="#CBD5E1" font-size="7.5" text-anchor="middle">' + C.esc(tr.short) + '</text>' +
+          peakBarSvg(130, 68, 18, 62, m.p2, m.p2 > -1) +
+          '<text x="192" y="90" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + state.a2Gain + ' dB</text>' +
+          '<text x="192" y="104" fill="#94A3B8" font-size="7.5" text-anchor="middle">Piek ' + m.p2.toFixed(1) + '</text>' +
+          '<rect x="125" y="136" width="108" height="36" rx="4" fill="' + rightFill + '" stroke="' + rightStroke + '"/>' +
+          '<text x="179" y="151" fill="#FFFFFF" font-size="7.4" font-weight="700" text-anchor="middle">' + C.esc(tr.rights) + '</text>' +
+          '<text x="179" y="164" fill="#E2E8F0" font-size="7" text-anchor="middle">' + C.esc(tr.usage) + '</text>' +
 
-          '<rect x="14" y="138" width="440" height="44" rx="6" fill="#111827" stroke="#D97706"/>' +
-          '<text x="22" y="158" fill="#FBBF24" font-size="10" font-weight="700">A3 SFX</text>' +
-          '<text x="22" y="172" fill="#CBD5E1" font-size="9.5">' + state.a3Gain + ' dB</text>' +
-          waveformSvg(145, 30, a3Amp, '#F59E0B', 30, 2.4) +
+          /* CH3: A3 Sfeer/Ruis */
+          '<rect x="248" y="32" width="96" height="148" rx="6" fill="#111827" stroke="#D97706"/>' +
+          '<text x="296" y="48" fill="#FBBF24" font-size="9" font-weight="700" text-anchor="middle">CH3 · A3</text>' +
+          '<text x="296" y="60" fill="#CBD5E1" font-size="7.5" text-anchor="middle">' + C.esc(src.a3Label.replace('A3 ', '')) + '</text>' +
+          peakBarSvg(264, 68, 18, 72, m.p3, m.p3 > -1) +
+          '<text x="312" y="92" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + state.a3Gain + ' dB</text>' +
+          '<text x="312" y="106" fill="#94A3B8" font-size="7.5" text-anchor="middle">Piek ' + m.p3.toFixed(1) + '</text>' +
+          '<rect x="256" y="152" width="80" height="19" rx="3" fill="#1E293B" stroke="#475569"/>' +
+          '<text x="296" y="164" fill="#CBD5E1" font-size="7.2" text-anchor="middle">Locatiesfeer</text>' +
 
-          '<rect x="14" y="192" width="440" height="42" rx="6" fill="#020617" stroke="#334155"/>' +
-          '<text x="24" y="209" fill="#94A3B8" font-size="9.2" font-weight="700">MASTER LOUDNESS (FICTIEVE ONLINE KLANTEIS: -14 LUFS ±1 LU)</text>' +
-          '<rect x="24" y="216" width="310" height="10" rx="4" fill="#1E293B"/>' +
-          '<rect x="24" y="216" width="' + Math.round(3.1 * lufsPct) + '" height="10" rx="4" fill="' + lufsCol + '"/>' +
-          '<text x="444" y="225" fill="' + lufsCol + '" font-size="12" font-weight="700" text-anchor="end">' + chk.lufs.toFixed(1) + ' LUFS</text>' +
+          /* MASTER BUS met zichtbare CLIP-LED & True Peak */
+          '<rect x="352" y="32" width="108" height="148" rx="6" fill="#020617" stroke="' + (m.clipping ? '#EF4444' : '#38BDF8') + '" stroke-width="1.8"/>' +
+          '<text x="406" y="48" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">MASTER BUS</text>' +
+          '<rect class="' + (m.clipping ? 'svg-pulse' : '') + '" x="366" y="54" width="80" height="16" rx="3" fill="' + (m.clipping ? '#DC2626' : '#052E16') + '" stroke="' + (m.clipping ? '#FCA5A5' : '#22C55E') + '"/>' +
+          '<text x="406" y="65" fill="#FFFFFF" font-size="7.6" font-weight="700" text-anchor="middle">' + (m.clipping ? '✕ CLIP PIEK!' : '✓ PEAK OK') + '</text>' +
+          peakBarSvg(368, 76, 20, 68, m.masterPeak, m.clipping) +
+          '<text x="424" y="100" fill="' + (m.clipping ? '#FCA5A5' : '#F8FAFC') + '" font-size="9.5" font-weight="700" text-anchor="middle">' + m.masterPeak.toFixed(1) + '</text>' +
+          '<text x="424" y="113" fill="#94A3B8" font-size="7.5" text-anchor="middle">dBTP</text>' +
+          '<text x="424" y="132" fill="#38BDF8" font-size="7.2" font-weight="700" text-anchor="middle">' + (state.limiterOn ? 'Limiter: AAN' : 'Limiter: UIT') + '</text>' +
+          '<text x="406" y="166" fill="#94A3B8" font-size="7.4" text-anchor="middle">Grens ≤ -1,0 dBTP</text>' +
 
-          '<rect x="472" y="14" width="154" height="220" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
-          '<text x="549" y="32" fill="#E2E8F0" font-size="10" font-weight="700" text-anchor="middle">9:16 REELS PREVIEW</text>' +
-          '<rect x="484" y="42" width="110" height="128" fill="none" stroke="#22C55E" stroke-dasharray="4 3"/>' +
-          '<rect x="598" y="96" width="20" height="78" rx="4" fill="#0F172A" opacity="0.85"/>' +
-          '<circle cx="608" cy="112" r="5" fill="#94A3B8"/><circle cx="608" cy="134" r="5" fill="#94A3B8"/><circle cx="608" cy="156" r="5" fill="#94A3B8"/>' +
-          '<rect x="480" y="182" width="138" height="42" rx="4" fill="#7F1D1D" opacity="0.7"/>' +
-          '<text x="549" y="217" fill="#FECACA" font-size="8.5" text-anchor="middle">App-UI / onderschrift</text>' +
+          /* Onderste 2 meters: Spraakverstaanbaarheid (SNR) + Master Loudness (LUFS) */
+          '<rect x="14" y="188" width="446" height="36" rx="6" fill="#111827" stroke="#334155"/>' +
+          '<text x="24" y="203" fill="#CBD5E1" font-size="8.5" font-weight="700">SPRAAKVERSTAANBAARHEID (A1 BOVEN MUZIEK &amp; SFEER · EIS ≥ +12 dB)</text>' +
+          '<rect x="24" y="209" width="286" height="9" rx="4" fill="#1E293B"/>' +
+          '<rect x="24" y="209" width="' + Math.round(2.86 * snrPct) + '" height="9" rx="4" fill="' + snrCol + '"/>' +
+          '<text x="450" y="217" fill="' + snrCol + '" font-size="9.2" font-weight="700" text-anchor="end">' + snrLabel + '</text>' +
+
+          '<rect x="14" y="232" width="446" height="36" rx="6" fill="#020617" stroke="#334155"/>' +
+          '<text x="24" y="247" fill="#94A3B8" font-size="8.5" font-weight="700">MASTER LOUDNESS (DOEL: ' + src.targetLufs + ' LUFS ±1 LU)</text>' +
+          '<rect x="24" y="253" width="286" height="9" rx="4" fill="#1E293B"/>' +
+          '<rect x="24" y="253" width="' + Math.round(2.86 * lufsPct) + '" height="9" rx="4" fill="' + lufsCol + '"/>' +
+          '<line x1="' + (24 + Math.round(2.86 * targetPct)) + '" y1="250" x2="' + (24 + Math.round(2.86 * targetPct)) + '" y2="265" stroke="#F8FAFC" stroke-width="2"/>' +
+          '<text x="450" y="261" fill="' + lufsCol + '" font-size="10.5" font-weight="700" text-anchor="end">' + m.lufs.toFixed(1) + ' LUFS</text>' +
+
+          /* Rechter 9:16 Safe-zone Preview */
+          '<rect x="474" y="14" width="152" height="254" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
+          '<text x="550" y="34" fill="#E2E8F0" font-size="9.5" font-weight="700" text-anchor="middle">9:16 SAFE ZONE</text>' +
+          '<rect x="486" y="44" width="108" height="146" fill="none" stroke="#22C55E" stroke-dasharray="4 3"/>' +
+          '<rect x="598" y="102" width="20" height="84" rx="4" fill="#0F172A" opacity="0.85"/>' +
+          '<circle cx="608" cy="118" r="5" fill="#94A3B8"/><circle cx="608" cy="140" r="5" fill="#94A3B8"/><circle cx="608" cy="162" r="5" fill="#94A3B8"/>' +
+          '<rect x="482" y="206" width="136" height="48" rx="4" fill="#7F1D1D" opacity="0.72"/>' +
+          '<text x="550" y="245" fill="#FECACA" font-size="8.2" text-anchor="middle">App-UI / onderschrift</text>' +
           (state.titlePos === 'safe'
-            ? '<rect x="490" y="88" width="98" height="26" rx="4" fill="#2563EB"/><text x="539" y="105" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">SPOORPARK 2027</text>'
-            : '<rect class="svg-pulse" x="490" y="186" width="110" height="22" rx="4" fill="#EF4444"/><text x="545" y="201" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
+            ? '<rect x="492" y="96" width="96" height="26" rx="4" fill="#2563EB"/><text x="540" y="113" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">' + (state.srcId === 'festival' ? 'SPOORPARK' : 'GOOILAND') + '</text>'
+            : '<rect class="svg-pulse" x="492" y="210" width="108" height="22" rx="4" fill="#EF4444"/><text x="546" y="224" fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
           (state.srtOn
-            ? '<rect x="490" y="142" width="98" height="18" rx="3" fill="#020617"/><text x="539" y="154" fill="#FDE047" font-size="8.5" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
-            : '<text x="539" y="154" fill="#FCA5A5" font-size="8.5" font-weight="700" text-anchor="middle">✕ Geen SRT</text>') +
+            ? '<rect x="492" y="158" width="96" height="19" rx="3" fill="#020617"/><text x="540" y="171" fill="#FDE047" font-size="8.2" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
+            : '<text x="540" y="171" fill="#FCA5A5" font-size="8.2" font-weight="700" text-anchor="middle">✕ Geen SRT</text>') +
         '</svg>'
       );
     }
 
-    /* Gerichte update bij slider-beweging zodat focus 100% behouden blijft! */
+    /* Gerichte update bij slider-beweging zodat toetsenbordfocus 100% behouden blijft! */
     function updateLiveMix() {
-      var chk = checks();
+      var m = calcMetrics();
       var svgBox = root.querySelector('[data-live="ex5-svg"]');
-      if (svgBox) svgBox.innerHTML = renderStudioSvg(chk);
+      if (svgBox) svgBox.innerHTML = renderMixerSvg(m);
       ['a1Gain', 'a2Gain', 'a3Gain'].forEach(function (k) {
         var el = root.querySelector('[data-live="val-' + k + '"]');
         if (el) el.textContent = state[k] + ' dB';
       });
       var pill = root.querySelector('[data-live="ex5-lufs-pill"]');
       if (pill) {
-        pill.className = 'pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn');
-        pill.textContent = chk.lufs.toFixed(1) + ' LUFS' + (chk.mixOk ? ' ✓' : '');
+        pill.className = 'pill ' + (m.mixOk ? 'pill-ok' : 'pill-warn');
+        pill.textContent = m.lufs.toFixed(1) + ' LUFS · ' + m.masterPeak.toFixed(1) + ' dBTP' + (m.mixOk ? ' ✓' : '');
       }
       var hint = root.querySelector('[data-live="ex5-mix-hint"]');
-      if (hint) hint.textContent = chk.speechClear ? '✓ Dialoog ruim boven muziek' : '! Muziek overstemt spraak nog';
+      if (hint) {
+        hint.textContent = m.clipping
+          ? '✕ CLIP op master! Verlaag piek of schakel limiter in.'
+          : (m.speechClear ? '✓ Spraak helder (+' + m.snr + ' dB)' : '! Achtergrond overstemt spraak (+' + m.snr + ' dB)');
+      }
       var prog = root.querySelector('[data-testid="progress-stat"]');
-      if (prog) prog.textContent = 'Voortgang: ' + chk.count + '/5';
+      if (prog) prog.textContent = 'Voortgang: ' + m.count + '/5';
       var fill = root.querySelector('[data-role="progress-fill"]');
-      if (fill) fill.style.width = Math.round((chk.count / 5) * 100) + '%';
+      if (fill) fill.style.width = Math.round((m.count / 5) * 100) + '%';
     }
 
     function render() {
-      var chk = checks();
+      var src = curSrc();
+      var m = calcMetrics();
       var html = C.renderChrome({
         code: 'B1-K1-W3 · B1-K1-W4',
         pdfPage: 'p. 10–11',
         title: 'Oefening 5 — Audiomix, rechten & multi-platform oplevering',
-        done: chk.count,
+        done: m.count,
         total: 5,
         errors: state.errors,
         onBack: opts.onBack
       });
 
+      /* Bron-schakelaar (Wissel de bron!) + optionele hint */
+      html +=
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Wissel audiobron">' +
+            '<button type="button" class="btn btn-sm ' + (state.srcId === 'festival' ? 'btn-tech' : 'btn-secondary') + '" data-switch-src="festival" data-testid="ex5-src-festival">' + C.esc(SOURCES.festival.tabLabel) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.srcId === 'reportage' ? 'btn-tech' : 'btn-secondary') + '" data-switch-src="reportage" data-testid="ex5-src-reportage">' + C.esc(SOURCES.reportage.tabLabel) + '</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex5-hint-btn">' +
+            (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
+          '</button>' +
+        '</div>';
+
+      if (state.showHint) {
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex5-hint-panel"><strong>Hint:</strong> Kies een A2-muziekbed met licentie voor openbaar gebruik, houd zowel A2 als A3 minimaal 12 dB onder A1, voorkom CLIP (> -1,0 dBTP) met faders/limiter en stuur Master Loudness op ' + src.targetLufs + ' LUFS (±1 LU).</div>';
+      }
+
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
-          '<div class="svg-frame" data-live="ex5-svg">' + renderStudioSvg(chk) + '</div>' +
-          '<div class="client-spec" style="margin-top:10px;margin-bottom:0;"><strong>Fictieve klanteis Spoorpark Festival:</strong> Web-loudness <code>-14 LUFS (±1 LU)</code> (broadcast-tv gebruikt doorgaans <code>-23 LUFS</code> EBU R128), spraak ≥ 12 dB boven muziek, gelicentieerde audio, 9:16 safe zone + SRT, dubbele H.264 25fps-export en archief.</div>' +
+          '<div class="svg-frame" data-live="ex5-svg">' + renderMixerSvg(m) + '</div>' +
+          '<div class="client-spec" style="margin-top:10px;margin-bottom:0;"><strong>' + C.esc(src.shortName) + ':</strong> ' + C.esc(src.specText) + '</div>' +
           (!state.done
             ? '<div class="card" style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-                '<div><strong>Oplevering (rechtengate actief):</strong><br><small style="color:#5A6676">Blijft geblokkeerd zolang muziekrechten op A2 openstaan.</small></div>' +
+                '<div><strong>Oplevering (rechtengate &amp; piekcontrole):</strong><br><small style="color:#5A6676">Blijft geblokkeerd bij rechtenfout, CLIP-piek of onverstaanbare spraak.</small></div>' +
                 '<button type="button" class="btn btn-primary" data-action="deliver" data-testid="ex5-deliver">Opleveren &amp; archiveren ✓</button>' +
               '</div>'
             : '') +
@@ -3372,55 +4064,60 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       var rightCol;
       if (state.done) {
+        var otherSrc = state.srcId === 'festival' ? 'reportage' : 'festival';
         rightCol =
-          '<div class="card">' +
-            '<h3 class="card-title">✓ Multi-platform AV-productie foutloos opgeleverd!</h3>' +
-            '<p>Auteursrechten op spoor A2 zijn opgelost, de audiomix zit op ' + chk.lufs.toFixed(1) + ' LUFS met verstaanbare dialoog, 9:16 safe zone + SRT kloppen en beide exports + archiefmap staan klaar.</p>' +
+          '<div class="card" data-testid="ex5-complete">' +
+            '<h3 class="card-title">✓ ' + C.esc(src.shortName) + ' foutloos gemixt en opgeleverd!</h3>' +
+            '<p>Rechten &amp; gebruiksdoel op A2 zijn in orde, de master zit piekvrij op <strong>' + m.lufs.toFixed(1) + ' LUFS</strong> (' + m.masterPeak.toFixed(1) + ' dBTP) met heldere spraak (+' + m.snr + ' dB), 9:16 safe zone + SRT kloppen en exports + archief staan klaar.</p>' +
             '<p><strong>Resultaat:</strong> 5/5 oplevereisen behaald · Fouten: ' + state.errors + '</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="reset-ex">Nogmaals oefenen</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-switch-src="' + otherSrc + '" data-testid="ex5-try-other">Wissel naar ' + C.esc(SOURCES[otherSrc].shortName) + ' →</button>' +
+              '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
       } else {
-        /* Compacte, gebalanceerde 3 kaarten rechts (geen lege witruimte!) */
         rightCol =
           '<div class="card">' +
-            '<h3 class="card-title">1. Rechten A2 &amp; 9:16-check <span class="pill ' + (state.musicLicensed && chk.safeOk ? 'pill-ok' : 'pill-err') + '">' + (state.musicLicensed ? (chk.safeOk ? '✓ OK' : '! Check 9:16') : '✕ Rechtenblokkade') + '</span></h3>' +
-            '<p class="card-sub">Spoor A2: <strong>' + (state.musicLicensed ? 'Spoorpark Groove (Rechtenvrij · Licentie #SM-2026)' : 'Hit-track "Summer Pulse" (GEEN GEBRUIKSRECHT)') + '</strong></p>' +
+            '<h3 class="card-title">1. Rechten &amp; gebruiksdoel op A2 (gesimuleerd) <span class="pill ' + (m.rightsOk ? 'pill-ok' : 'pill-err') + '">' + (m.rightsOk ? '✓ Licentie OK' : '✕ Geblokkeerd') + '</span></h3>' +
+            '<p class="card-sub">Kies het muziekbed waarvan rechten én gebruiksdoel passen bij openbare publicatie (geen bestaande muziek):</p>' +
+            '<div class="choice-list" style="margin-bottom:10px;">' +
+              MUSIC_TRACKS.map(function (tr, idx) {
+                var sel = state.track === tr.id;
+                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-track="' + tr.id + '" data-testid="ex5-track-' + tr.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B', 'C'][idx] + '</span><span><strong>' + C.esc(tr.name) + '</strong> — ' + C.esc(tr.rights) + ' (' + C.esc(tr.usage) + ')</span></button>';
+              }).join('') +
+            '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-              '<button type="button" class="btn btn-sm ' + (state.musicLicensed ? 'btn-ok' : 'btn-warn') + '" data-action="swap-music" data-testid="ex5-swap-music">' +
-                (state.musicLicensed ? '✓ Rechtenvrije track actief' : 'Vervang A2 door rechtenvrije track') +
-              '</button>' +
               '<button type="button" class="btn btn-sm ' + (state.titlePos === 'safe' ? 'btn-ok' : 'btn-secondary') + '" data-action="fix-safe" data-testid="ex5-safe">' + (state.titlePos === 'safe' ? '✓ Titel in safe zone' : '↑ Titel naar safe zone') + '</button>' +
               '<button type="button" class="btn btn-sm ' + (state.srtOn ? 'btn-ok' : 'btn-secondary') + '" data-action="toggle-srt" data-testid="ex5-srt">' + (state.srtOn ? '✓ SRT aan' : 'SRT (NL) aanzetten') + '</button>' +
             '</div>' +
           '</div>' +
 
           '<div class="card">' +
-            '<h3 class="card-title">2. Gesimuleerde audiomix &amp; ducking <span class="pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn') + '" data-live="ex5-lufs-pill">' + chk.lufs.toFixed(1) + ' LUFS</span></h3>' +
+            '<h3 class="card-title">2. Mixer, pieken &amp; spraakverstaanbaarheid <span class="pill ' + (m.mixOk ? 'pill-ok' : 'pill-warn') + '" data-live="ex5-lufs-pill">' + m.lufs.toFixed(1) + ' LUFS · ' + m.masterPeak.toFixed(1) + ' dBTP</span></h3>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-a1">A1 Dialoog <span data-live="val-a1Gain">' + state.a1Gain + ' dB</span></label>' +
-              '<input id="ex5-a1" type="range" min="-8" max="4" step="1" value="' + state.a1Gain + '" data-slider="a1Gain" data-testid="ex5-a1"/>' +
+              '<label class="control-header" for="ex5-a1">A1 Spraak / VO <span data-live="val-a1Gain">' + state.a1Gain + ' dB</span></label>' +
+              '<input id="ex5-a1" type="range" min="-10" max="4" step="1" value="' + state.a1Gain + '" data-slider="a1Gain" data-testid="ex5-a1"/>' +
             '</div>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-a2">A2 Muziek (ducking) <span data-live="val-a2Gain">' + state.a2Gain + ' dB</span></label>' +
-              '<input id="ex5-a2" type="range" min="-24" max="-2" step="1" value="' + state.a2Gain + '" data-slider="a2Gain" data-testid="ex5-a2"/>' +
+              '<label class="control-header" for="ex5-a2">A2 Muziekbed (ducking) <span data-live="val-a2Gain">' + state.a2Gain + ' dB</span></label>' +
+              '<input id="ex5-a2" type="range" min="-28" max="-4" step="1" value="' + state.a2Gain + '" data-slider="a2Gain" data-testid="ex5-a2"/>' +
             '</div>' +
             '<div class="control-group" style="margin-bottom:10px;">' +
-              '<label class="control-header" for="ex5-a3">A3 SFX (publiekssfeer) <span data-live="val-a3Gain">' + state.a3Gain + ' dB</span></label>' +
-              '<input id="ex5-a3" type="range" min="-20" max="-4" step="1" value="' + state.a3Gain + '" data-slider="a3Gain" data-testid="ex5-a3"/>' +
+              '<label class="control-header" for="ex5-a3">' + C.esc(src.a3Label) + ' <span data-live="val-a3Gain">' + state.a3Gain + ' dB</span></label>' +
+              '<input id="ex5-a3" type="range" min="-28" max="-2" step="1" value="' + state.a3Gain + '" data-slider="a3Gain" data-testid="ex5-a3"/>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
-              '<button type="button" class="btn btn-sm btn-tech" data-action="test-mix" data-testid="ex5-test-mix">▶ Testmix beluisteren (gesimuleerd)</button>' +
-              '<small data-live="ex5-mix-hint" style="color:#5A6676;">' + (chk.speechClear ? '✓ Dialoog ruim boven muziek' : '! Muziek overstemt spraak nog') + '</small>' +
+              '<button type="button" class="btn btn-sm ' + (state.limiterOn ? 'btn-ok' : 'btn-secondary') + '" data-action="toggle-limiter" data-testid="ex5-limiter" aria-pressed="' + (state.limiterOn ? 'true' : 'false') + '">' + (state.limiterOn ? '✓ Limiter (-1,2 dBTP) AAN' : 'Limiter (-1,2 dBTP) aanzetten') + '</button>' +
+              '<button type="button" class="btn btn-sm btn-tech" data-action="test-mix" data-testid="ex5-test-mix">▶ Testmix (gesimuleerd)</button>' +
             '</div>' +
+            '<div style="margin-top:6px;"><small data-live="ex5-mix-hint" style="color:#5A6676;">' + (m.clipping ? '✕ CLIP op master! Verlaag piek of schakel limiter in.' : (m.speechClear ? '✓ Spraak helder (+' + m.snr + ' dB)' : '! Achtergrond overstemt spraak (+' + m.snr + ' dB)')) + '</small></div>' +
           '</div>' +
 
           '<div class="card">' +
             '<h3 class="card-title">3. Exportdoelen &amp; archief (fictieve klanteis)</h3>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-p169">YouTube-export (16:9)</label>' +
+              '<label class="control-header" for="ex5-p169">Breedbeeld-export (16:9)</label>' +
               '<select id="ex5-p169" class="input-text" data-select="preset169" data-testid="ex5-p169">' +
                 '<option value="">— Kies preset —</option>' +
                 '<option value="avi-sd"' + (state.preset169 === 'avi-sd' ? ' selected' : '') + '>720×576 · Ongecomprimeerd AVI · 4:3</option>' +
@@ -3428,7 +4125,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
               '</select>' +
             '</div>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-p916">Instagram Reels / TikTok-export (9:16)</label>' +
+              '<label class="control-header" for="ex5-p916">Social-export (9:16)</label>' +
               '<select id="ex5-p916" class="input-text" data-select="preset916" data-testid="ex5-p916">' +
                 '<option value="">— Kies preset —</option>' +
                 '<option value="letterbox"' + (state.preset916 === 'letterbox' ? ' selected' : '') + '>1920×1080 horizontaal met zwarte balken</option>' +
@@ -3448,7 +4145,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { resetState(); render(); },
+        onReset: function () { resetState(state.srcId); render(); },
         onBack: opts.onBack
       });
 
@@ -3461,15 +4158,31 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      var swapBtn = root.querySelector('[data-action="swap-music"]');
-      if (swapBtn) {
-        swapBtn.addEventListener('click', function () {
-          state.musicLicensed = true;
-          C.playTone('ok');
-          state.fb = { type: 'ok', title: 'Rechtenfout op spoor A2 hersteld!', text: 'De rechtenvrije licentietrack (#SM-2026) staat nu op A2.' };
+      var hintBtn = root.querySelector('[data-action="toggle-hint"]');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
+          C.playTone('click');
           render();
         });
       }
+
+      root.querySelectorAll('[data-switch-src]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          C.playTone('click');
+          resetState(btn.getAttribute('data-switch-src'));
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-pick-track]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.track = btn.getAttribute('data-pick-track');
+          var t = curTrack();
+          C.playTone(t.okOnline ? 'ok' : 'click');
+          render();
+        });
+      });
 
       /* Gerichte update zodat slider-focus 100% behouden blijft! */
       root.querySelectorAll('[data-slider]').forEach(function (el) {
@@ -3479,14 +4192,30 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
+      var limBtn = root.querySelector('[data-action="toggle-limiter"]');
+      if (limBtn) {
+        limBtn.addEventListener('click', function () {
+          state.limiterOn = !state.limiterOn;
+          C.playTone('click');
+          render();
+        });
+      }
+
       var testMixBtn = root.querySelector('[data-action="test-mix"]');
       if (testMixBtn) {
         testMixBtn.addEventListener('click', function () {
-          C.playTestMix(state.a1Gain, state.a2Gain);
-          var c = checks();
-          state.fb = c.speechClear && c.lufsOk
-            ? { type: 'ok', title: 'Testmix klinkt in balans (' + c.lufs.toFixed(1) + ' LUFS)', text: 'De gesimuleerde spraakpuls komt duidelijk boven het muziekritme uit.' }
-            : { type: 'warn', title: 'Testmix nog uit balans (' + c.lufs.toFixed(1) + ' LUFS)', text: !c.speechClear ? 'De muziek overstemt de spraak nog; pas ducking toe op A2 (rond -15 dB).' : 'Stel de faders bij naar -14 LUFS (±1 LU).' };
+          C.playTestMix(state.a1Gain, Math.max(state.a2Gain, state.a3Gain));
+          var met = calcMetrics();
+          var s = curSrc();
+          if (met.clipping) {
+            state.fb = { type: 'err', title: 'Testmix clipt (' + met.masterPeak.toFixed(1) + ' dBTP)!', text: 'De master-piek gaat over -1,0 dBTP. Trim A1 of zet de limiter aan.' };
+          } else if (!met.speechClear) {
+            state.fb = { type: 'warn', title: 'Spraak gemaskeerd (+' + met.snr + ' dB)', text: 'Zowel muziek (A2) als sfeer (A3) moeten minimaal 12 dB onder spraak (A1) liggen.' };
+          } else if (!met.lufsOk) {
+            state.fb = { type: 'warn', title: 'Loudness nog buiten norm (' + met.lufs.toFixed(1) + ' LUFS)', text: 'Stel de mix bij richting ' + s.targetLufs + ' LUFS (±1 LU).' };
+          } else {
+            state.fb = { type: 'ok', title: 'Testmix in balans (' + met.lufs.toFixed(1) + ' LUFS · ' + met.masterPeak.toFixed(1) + ' dBTP)', text: 'Spraak komt helder door (+' + met.snr + ' dB) zonder piekvervorming.' };
+          }
           render();
         });
       }
@@ -3527,14 +4256,16 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var delBtn = root.querySelector('[data-action="deliver"]');
       if (delBtn) {
         delBtn.addEventListener('click', function () {
-          var c = checks();
+          var met = calcMetrics();
+          var s = curSrc();
           var blocks = [];
-          if (!c.rightsOk) blocks.push('RECHTENBLOKKADE: vervang eerst de niet-gelicentieerde muziek op spoor A2.');
-          if (!c.speechClear) blocks.push('Dialoog moet ≥ 12 dB boven muziek uitkomen (ducking A2 naar ca. -15 dB en A1 rond 0 dB).');
-          if (!c.lufsOk) blocks.push('Master-loudness is ' + c.lufs.toFixed(1) + ' LUFS; fictieve online klanteis is -14 LUFS (±1 LU).');
-          if (!c.safeOk) blocks.push('Zet de 9:16-titel in de safe zone én schakel SRT-ondertiteling in.');
-          if (!c.exportOk) blocks.push('Selecteer de juiste 16:9 (1920×1080) en 9:16 (1080×1920) H.264 25fps exportpresets.');
-          if (!c.archiveOk) blocks.push('Archiveer alle 3 onderdelen: bronmedia, montageproject én licentie/quitclaims.');
+          if (!met.rightsOk) blocks.push('RECHTENBLOKKADE: het gekozen muziekbed op A2 mag niet openbaar worden gepubliceerd (' + curTrack().usage + ').');
+          if (met.clipping) blocks.push('PIEKBLOKKADE: master piekt op ' + met.masterPeak.toFixed(1) + ' dBTP (CLIP > -1,0 dBTP). Trim de bron of schakel de limiter in.');
+          if (!met.speechClear) blocks.push('Spraakverstaanbaarheid is +' + met.snr + ' dB; spraak moet ≥ 12 dB boven muziek (A2) én sfeer (A3) liggen.');
+          if (!met.lufsOk) blocks.push('Master-loudness is ' + met.lufs.toFixed(1) + ' LUFS; doel voor deze bron is ' + s.targetLufs + ' LUFS (±1 LU).');
+          if (!met.safeOk) blocks.push('Zet de 9:16-titel in de safe zone én schakel SRT-ondertiteling in.');
+          if (!met.exportOk) blocks.push('Selecteer de juiste 16:9 (1920×1080) en 9:16 (1080×1920) H.264 25fps exportpresets.');
+          if (!met.archiveOk) blocks.push('Archiveer alle 3 onderdelen: bronmedia, montageproject én licentie/quitclaims.');
           if (blocks.length) {
             state.errors++;
             C.playTone('err');
@@ -3543,7 +4274,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.done = true;
             C.playTone('win');
             C.markCompleted('ex5', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 5 voltooid!', text: 'Multi-platform exports, rechten, audiomix (-14 LUFS) en archief voldoen volledig aan de klanteisen.' };
+            state.fb = { type: 'ok', title: 'Oefening 5 voltooid!', text: 'Mixer, rechten, piekgrens, spraakverstaanbaarheid, exports en archief zijn volledig op norm.' };
           }
           render();
         });
@@ -3611,17 +4342,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         { id: 't-cam', short: 'Camera & gimbal', text: 'Camera, gimbal & dual-slot back-up' },
         { id: 't-dir', short: 'Regie & schema', text: 'Regie, looplijn & tijdschema zaal' }
       ],
-      targetCrew: { jij: 't-cam', daan: 't-dir', laila: 't-sound' },
-      hints: [
-        'Kijk in de briefing naar het primaire kanaal en wie er herkenbaar in beeld komen.',
-        'Kies een opening die het avondthema direct voelbaar maakt en een vervolgshot met beweging door de zaal.',
-        'Let op kwetsbare schilderijen (warmte) én op een vrije loop- en vluchtroute.',
-        'Koppel elke specialist aan zijn eigen vakrol: camera/opslag, regie/planning en geluid.',
-        'Sluitertijd op 25 fps voorkomt 50 Hz-flicker; vertraagde spreker vraagt slim schakelen met de crew.',
-        'Verwijder het zwarte gat en leg V2 precies over de rode ! JC las.',
-        'Vervang eerst de muziek zonder licentie en breng de master op -14 LUFS met dialoog ruim boven muziek.',
-        'Beide platforms vragen hun eigen beeldverhouding, leesbare tekst/SRT en een compleet archief.'
-      ]
+      targetCrew: { jij: 't-cam', daan: 't-dir', laila: 't-sound' }
     },
     workshop: {
       id: 'workshop',
@@ -3644,17 +4365,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         { id: 't-sound', short: '2 lavaliers & galm', text: '2 lavaliers plaatsen & zaalakoestiek' },
         { id: 't-cam', short: 'Camera & diffusie', text: 'Camera, raamdiffusie & scherpstelling' }
       ],
-      targetCrew: { jij: 't-cam', daan: 't-dir', laila: 't-sound' },
-      hints: [
-        'Let op het primaire platform voor scholen/ouders en de leeftijd van de deelnemers (<16 jr).',
-        'Kies een heldere daglicht-opening van de workshop en een detailshot van het maakproces.',
-        'In een zonnige zaal moet je raamlicht beheersen én de nooduitgang vrijhouden.',
-        'Verdeel camera/licht, interviewregie en dubbele microfoons over het juiste teamlid.',
-        'Sluitertijd op 25 fps voorkomt 50 Hz-flicker; vertraagde spreker vraagt slim schakelen met de crew.',
-        'Verwijder het zwarte gat en leg V2 precies over de rode ! JC las.',
-        'Vervang eerst de muziek zonder licentie en breng de master op -14 LUFS met dialoog ruim boven muziek.',
-        'Beide platforms vragen hun eigen beeldverhouding, leesbare tekst/SRT en een compleet archief.'
-      ]
+      targetCrew: { jij: 't-cam', daan: 't-dir', laila: 't-sound' }
     }
   };
 
@@ -3678,7 +4389,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         idx: 0,
         errors: 0,
         term: null,
-        showHint: false,
         /* Aantal fouten per stap: 0 -> 12.5%, 1 -> 6.25%, >=2 -> 0% (gokken levert nooit een certificaat op!) */
         stepErrors: [0, 0, 0, 0, 0, 0, 0, 0],
         stepDone: [false, false, false, false, false, false, false, false],
@@ -3786,27 +4496,95 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         '<line x1="' + (cx - 14) + '" y1="' + (y + 32) + '" x2="' + (cx + 16) + '" y2="' + (y + 18) + '" stroke="#0D9488" stroke-width="2.5"/>';
     }
 
-    /* Live visueel Opnameplan-bord (Stappen 1 t/m 4 — reageert zichtbaar op elke keuze!) */
+    /* Handgetekende Museum Gooiland Zaal 2 scène die live reageert op kader, licht, planning en export */
+    function drawMuseumSetScene(x, y, w, h, opts) {
+      var o = opts || {};
+      var isDay = state.caseId === 'workshop';
+      var light = state.planLight;
+      var wallBg = isDay ? '#1E3A5F' : '#0F172A';
+      if (light === 'l-none' && !isDay) wallBg = '#030712';
+      if (light === 'l-halo') wallBg = isDay ? '#3B2F2F' : '#2A1810';
+
+      var cx = x + w / 2;
+      var floorY = y + Math.round(h * 0.72);
+      var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="' + wallBg + '"/>';
+
+      /* Achtergrond: daglichtraam (Workshop) of galeriespotrail (Nacht) */
+      if (isDay) {
+        var winOp = light === 'l-none' ? '0.92' : (light === 'l-diff' ? '0.45' : '0.68');
+        out += '<rect x="' + (x + 12) + '" y="' + (y + 8) + '" width="' + (w - 24) + '" height="' + Math.round(h * 0.24) + '" rx="2" fill="#E0F2FE" opacity="' + winOp + '"/>';
+        if (light === 'l-diff') {
+          /* Zichtbaar diffusiedoek over raam */
+          out += '<rect x="' + (x + 12) + '" y="' + (y + 8) + '" width="' + (w - 24) + '" height="' + Math.round(h * 0.24) + '" rx="2" fill="#93C5FD" opacity="0.28" stroke="#E0F2FE" stroke-dasharray="3 2"/>';
+        }
+      } else {
+        out += '<line x1="' + (x + 10) + '" y1="' + (y + 10) + '" x2="' + (x + w - 10) + '" y2="' + (y + 10) + '" stroke="#475569" stroke-width="2"/>';
+      }
+
+      /* Vloer */
+      out += '<rect x="' + x + '" y="' + floorY + '" width="' + w + '" height="' + (y + h - floorY) + '" fill="#1E293B"/>';
+
+      /* Kunstwerk / Workshoptafel in Zaal 2 */
+      var artW = Math.round(w * 0.28);
+      var artH = Math.round(h * 0.32);
+      var artX = x + Math.round(w * 0.16);
+      var artY = y + Math.round(h * 0.26);
+      out += '<rect x="' + artX + '" y="' + artY + '" width="' + artW + '" height="' + artH + '" rx="2" fill="#1E1B4B" stroke="#F59E0B" stroke-width="1.4"/>';
+      out += '<circle cx="' + (artX + artW * 0.5) + '" cy="' + (artY + artH * 0.45) + '" r="' + Math.max(4, Math.round(artH * 0.22)) + '" fill="#38BDF8" opacity="0.75"/>';
+
+      /* Bezoekers / scholieren-silhouet (reageert op lichtkeuze!) */
+      var subjX = x + Math.round(w * 0.66);
+      var subjFill = (light === 'l-none') ? '#0F172A' : '#F3C9A6';
+      var coatFill = (light === 'l-none') ? '#111827' : (isDay ? '#0EA5E9' : '#6366F1');
+      out += '<circle cx="' + subjX + '" cy="' + (floorY - 22) + '" r="8" fill="' + subjFill + '"/>';
+      out += '<path d="M' + (subjX - 13) + ' ' + (floorY + 2) + ' Q' + subjX + ' ' + (floorY - 14) + ' ' + (subjX + 13) + ' ' + (floorY + 2) + ' Z" fill="' + coatFill + '"/>';
+
+      /* Zichtbaar lichteffect op de set */
+      if (light === 'l-halo') {
+        out += '<polygon points="' + (artX + artW + 14) + ',' + (y + 12) + ' ' + (artX - 4) + ',' + (artY + artH + 8) + ' ' + (artX + artW + 10) + ',' + (artY + artH + 8) + '" fill="#F97316" opacity="0.34"/>';
+      } else if (light === 'l-led' || light === 'l-diff') {
+        out += '<polygon points="' + cx + ',' + (y + 10) + ' ' + (x + 14) + ',' + floorY + ' ' + (x + w - 14) + ',' + floorY + '" fill="#BAE6FD" opacity="0.16"/>';
+      } else if (light === 'l-none' && !isDay) {
+        /* Zichtbare ISO 6400 ruis-stippen */
+        for (var n = 0; n < 12; n++) {
+          out += '<circle cx="' + (x + 14 + ((n * 37) % Math.max(20, w - 28))) + '" cy="' + (y + 16 + ((n * 23) % Math.max(20, h - 28))) + '" r="1.2" fill="#94A3B8" opacity="0.55"/>';
+        }
+      }
+
+      /* KADER-MASKER (9:16 / 16:9 / 1:1) als gevraagd */
+      if (o.showFrame && state.planFrame) {
+        var fw = state.planFrame === '9:16' ? Math.round(h * 0.52) : (state.planFrame === '1:1' ? Math.round(h * 0.78) : w - 14);
+        var fh = state.planFrame === '16:9' ? Math.round(fw * 0.56) : h - 14;
+        var fx = x + Math.round((w - fw) / 2);
+        var fy = y + Math.round((h - fh) / 2);
+        out += '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" fill="none" stroke="#38BDF8" stroke-width="1.8"/>';
+        out += '<rect x="' + (fx + 4) + '" y="' + (fy + 4) + '" width="' + (fw - 8) + '" height="' + (fh - 8) + '" fill="none" stroke="#E2E8F0" stroke-opacity="0.45" stroke-dasharray="3 2"/>';
+        out += '<text x="' + (fx + fw / 2) + '" y="' + (fy + 13) + '" fill="#38BDF8" font-size="7.6" font-weight="700" text-anchor="middle">' + C.esc(state.planFrame) + '</text>';
+      }
+
+      /* 50 Hz flicker-banden in stap 5 */
+      if (o.flicker) {
+        for (var fb = 0; fb < 3; fb++) {
+          out += '<rect class="svg-pulse" x="' + x + '" y="' + (y + 16 + fb * Math.round(h / 3)) + '" width="' + w + '" height="14" fill="#000000" opacity="0.55"/>';
+        }
+      }
+      return out;
+    }
+
+    /* Live visuele Museumset + Opnameplan (Stappen 1 t/m 4 — reageert direct op kader, shots, licht & crew!) */
     function renderShootPlanSvg(stepIdx) {
       var cc = curCase();
       var fr = state.planFrame || '?';
-      var is916 = fr === '9:16';
-      var is11 = fr === '1:1';
-      var fw = is916 ? 48 : (is11 ? 66 : 96);
-      var fh = is916 ? 84 : (is11 ? 66 : 54);
-      var fx = 22 + Math.round((102 - fw) / 2);
-      var fy = 36 + Math.round((88 - fh) / 2);
-
       var s0 = PLAN_SHOTS.find(function (s) { return s.id === state.planShots[0]; });
       var s1 = PLAN_SHOTS.find(function (s) { return s.id === state.planShots[1]; });
       var rObj = RIGHTS_OPTS.find(function (r) { return r.id === state.planRights; });
 
-      /* Veiligheids-vloerplan indicatoren (neutraal vóór controle — geen kleur- of tekstweggever!) */
+      /* Neutraal vóór controle — geen kleur- of tekstweggever vóór indienen! */
       var s3Ok = state.stepDone[2];
       var lampColor = s3Ok ? '#22C55E' : (state.planLight ? '#38BDF8' : '#64748B');
       var cableColor = s3Ok ? '#22C55E' : (state.planCable ? '#38BDF8' : '#64748B');
       var exitBlocked = state.planCable === 'c-block';
-      var lightLabel = !state.planLight ? '?' : (state.planLight === 'l-halo' ? 'Halogeen' : (state.planLight === 'l-none' ? 'Geen licht' : (state.planLight === 'l-diff' ? 'Diffusie + LED' : 'Koele LED')));
+      var lightLabel = !state.planLight ? '?' : (state.planLight === 'l-halo' ? 'Halogeen' : (state.planLight === 'l-none' ? (state.caseId === 'workshop' ? 'Tegenlicht' : 'Geen licht') : (state.planLight === 'l-diff' ? 'Diffusie + LED' : 'Koele LED')));
       var cableLabel = !state.planCable ? '?' : (state.planCable === 'c-safe' ? 'Kabelbrug wand' : (state.planCable === 'c-tape' ? 'Tape vloer' : 'Statief uitgang'));
 
       function crewShort(roleKey) {
@@ -3817,80 +4595,68 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       }
 
       return (
-        '<svg viewBox="0 0 640 174" role="img" aria-label="Visueel opnameplan Museum Gooiland: kader, 2 shots, zaalveiligheid en crew">' +
-          '<rect width="640" height="174" fill="#0B1220"/>' +
-          '<text x="16" y="20" fill="#94A3B8" font-size="9.5" font-weight="700">LIVE OPNAMEPLAN · ' + C.esc(cc.projectTitle.toUpperCase()) + '</text>' +
+        '<svg viewBox="0 0 640 206" role="img" aria-label="Live museumset Zaal 2 met kader, lichteffect, twee shots, vloerplan en taakverdeling">' +
+          '<rect width="640" height="206" fill="#0B1220"/>' +
+          '<text x="14" y="19" fill="#94A3B8" font-size="9.2" font-weight="700">MUSEUMSET ZAAL 2 &amp; OPNAMEPLAN · ' + C.esc(cc.projectTitle.toUpperCase()) + '</text>' +
 
-          /* Vak 1: Kader & Rechten */
-          '<rect x="14" y="28" width="118" height="134" rx="6" fill="#111827" stroke="' + (stepIdx === 0 ? '#38BDF8' : '#334155') + '" stroke-width="1.8"/>' +
-          (state.planFrame
-            ? '<rect x="' + fx + '" y="' + fy + '" width="' + fw + '" height="' + fh + '" rx="3" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>' +
-              '<text x="' + (fx + fw / 2) + '" y="' + (fy + fh / 2 + 3) + '" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">' + C.esc(fr) + '</text>'
-            : '<text x="73" y="82" fill="#64748B" font-size="9" text-anchor="middle">Kader: ?</text>') +
-          '<text x="73" y="142" fill="#CBD5E1" font-size="8.2" font-weight="700" text-anchor="middle">1. KADER &amp; RECHT</text>' +
-          '<text x="73" y="155" fill="#94A3B8" font-size="7.5" text-anchor="middle">' + (rObj ? 'Recht gekozen' : 'Recht: ?') + '</text>' +
+          /* Linker live museumset-monitor (toont eigen kader + licht direct op de set!) */
+          '<rect x="12" y="26" width="214" height="168" rx="6" fill="#020617" stroke="' + (stepIdx === 0 || stepIdx === 2 ? '#38BDF8' : '#334155') + '" stroke-width="1.8"/>' +
+          drawMuseumSetScene(18, 34, 202, 114, { showFrame: true }) +
+          '<text x="119" y="164" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">Kader: ' + C.esc(fr) + ' · Licht: ' + C.esc(lightLabel) + '</text>' +
+          '<text x="119" y="179" fill="#94A3B8" font-size="7.6" text-anchor="middle">' + (rObj ? 'Rechtenkeuze vastgelegd' : 'Rechten: nog kiezen') + ' · Kabel: ' + C.esc(cableLabel) + '</text>' +
 
-          /* Vak 2: Twee Shots */
-          '<rect x="140" y="28" width="184" height="134" rx="6" fill="#111827" stroke="' + (stepIdx === 1 ? '#38BDF8' : '#334155') + '" stroke-width="1.8"/>' +
-          '<text x="232" y="44" fill="#CBD5E1" font-size="8.5" font-weight="700" text-anchor="middle">2. TWEE KERNSHOTS</text>' +
-          drawShotThumb(state.planShots[0], 148, 52, 80, 56) +
-          drawShotThumb(state.planShots[1], 236, 52, 80, 56) +
-          '<text x="188" y="124" fill="#E2E8F0" font-size="8" font-weight="700" text-anchor="middle">S1: ' + C.esc(s0 ? s0.short : '—') + '</text>' +
-          '<text x="276" y="124" fill="#E2E8F0" font-size="8" font-weight="700" text-anchor="middle">S2: ' + C.esc(s1 ? s1.short : '—') + '</text>' +
-          '<text x="232" y="150" fill="#94A3B8" font-size="7.8" text-anchor="middle">Kader in storyboard: ' + C.esc(fr) + '</text>' +
+          /* Midden: 2 Kernshots + Vloerplan Zaal 2 */
+          '<rect x="234" y="26" width="256" height="82" rx="6" fill="#111827" stroke="' + (stepIdx === 1 ? '#38BDF8' : '#334155') + '" stroke-width="1.6"/>' +
+          '<text x="244" y="40" fill="#CBD5E1" font-size="8" font-weight="700">2. TWEE KERNSHOTS (KADER ' + C.esc(fr) + ')</text>' +
+          drawShotThumb(state.planShots[0], 244, 46, 112, 46) +
+          drawShotThumb(state.planShots[1], 368, 46, 112, 46) +
+          '<text x="300" y="102" fill="#E2E8F0" font-size="7.5" font-weight="700" text-anchor="middle">S1: ' + C.esc(s0 ? s0.short : '—') + '</text>' +
+          '<text x="424" y="102" fill="#E2E8F0" font-size="7.5" font-weight="700" text-anchor="middle">S2: ' + C.esc(s1 ? s1.short : '—') + '</text>' +
 
-          /* Vak 3: Zaalveiligheid & Vloerplan */
-          '<rect x="332" y="28" width="150" height="134" rx="6" fill="#111827" stroke="' + (stepIdx === 2 ? '#38BDF8' : '#334155') + '" stroke-width="1.8"/>' +
-          '<text x="407" y="44" fill="#CBD5E1" font-size="8.5" font-weight="700" text-anchor="middle">3. VLOERPLAN ZAAL 2</text>' +
-          /* Kunstwerk + lamp + kabel + nooduitgang (fysieke opstelling zonder vooraf goed/fout-kleur) */
-          '<rect x="342" y="54" width="38" height="34" rx="3" fill="#1E293B" stroke="#F59E0B"/>' +
-          '<text x="361" y="74" fill="#FDE047" font-size="7.5" text-anchor="middle">KUNST</text>' +
-          '<circle cx="' + (state.planLight === 'l-halo' ? '392' : '404') + '" cy="70" r="9" fill="' + lampColor + '" stroke="#E2E8F0"/>' +
-          (state.planLight === 'l-halo' ? '<line x1="382" y1="66" x2="388" y2="66" stroke="#F59E0B" stroke-width="2"/><line x1="382" y1="74" x2="388" y2="74" stroke="#F59E0B" stroke-width="2"/>' : '') +
-          '<rect x="430" y="54" width="42" height="38" rx="3" fill="' + (s3Ok ? '#052E16' : '#1E293B') + '" stroke="' + (s3Ok ? '#22C55E' : '#94A3B8') + '"/>' +
-          '<text x="451" y="76" fill="#FFFFFF" font-size="7" font-weight="700" text-anchor="middle">' + (exitBlocked ? 'STATIEF' : 'UITGANG') + '</text>' +
-          '<path d="' + (state.planCable === 'c-safe' ? 'M346 116 L468 116' : (state.planCable ? 'M354 96 L432 108' : 'M354 116 L380 116')) + '" fill="none" stroke="' + cableColor + '" stroke-width="3" stroke-dasharray="' + (state.planCable === 'c-safe' ? '0' : '5 3') + '"/>' +
-          '<text x="407" y="138" fill="#E2E8F0" font-size="7.8" text-anchor="middle">Licht: ' + C.esc(lightLabel) + '</text>' +
-          '<text x="407" y="152" fill="#94A3B8" font-size="7.8" text-anchor="middle">Kabel: ' + C.esc(cableLabel) + '</text>' +
+          '<rect x="234" y="114" width="256" height="80" rx="6" fill="#111827" stroke="' + (stepIdx === 2 ? '#38BDF8' : '#334155') + '" stroke-width="1.6"/>' +
+          '<text x="244" y="128" fill="#CBD5E1" font-size="8" font-weight="700">3. VLOERPLAN ZAAL 2 (VEILIGHEID)</text>' +
+          '<rect x="246" y="136" width="44" height="28" rx="3" fill="#1E293B" stroke="#F59E0B"/>' +
+          '<text x="268" y="153" fill="#FDE047" font-size="7.4" text-anchor="middle">KUNST</text>' +
+          '<circle cx="' + (state.planLight === 'l-halo' ? '304' : '326') + '" cy="150" r="8" fill="' + lampColor + '" stroke="#E2E8F0"/>' +
+          (state.planLight === 'l-halo' ? '<line x1="291" y1="147" x2="297" y2="147" stroke="#F59E0B" stroke-width="2"/><line x1="291" y1="153" x2="297" y2="153" stroke="#F59E0B" stroke-width="2"/>' : '') +
+          '<rect x="426" y="136" width="54" height="30" rx="3" fill="' + (s3Ok ? '#052E16' : '#1E293B') + '" stroke="' + (s3Ok ? '#22C55E' : '#94A3B8') + '"/>' +
+          '<text x="453" y="154" fill="#FFFFFF" font-size="7.2" font-weight="700" text-anchor="middle">' + (exitBlocked ? 'STATIEF' : 'UITGANG') + '</text>' +
+          '<path d="' + (state.planCable === 'c-safe' ? 'M250 179 L474 179' : (state.planCable ? 'M258 168 L424 176' : 'M258 179 L300 179')) + '" fill="none" stroke="' + cableColor + '" stroke-width="3" stroke-dasharray="' + (state.planCable === 'c-safe' ? '0' : '5 3') + '"/>' +
 
-          /* Vak 4: Taakverdeling */
-          '<rect x="490" y="28" width="136" height="134" rx="6" fill="#111827" stroke="' + (stepIdx === 3 ? '#38BDF8' : '#334155') + '" stroke-width="1.8"/>' +
-          '<text x="558" y="44" fill="#CBD5E1" font-size="8.5" font-weight="700" text-anchor="middle">4. TAAKVERDELING</text>' +
-          '<rect x="498" y="54" width="120" height="28" rx="4" fill="#1E293B" stroke="#475569"/>' +
-          '<text x="504" y="66" fill="#38BDF8" font-size="7.8" font-weight="700">Jij (AV)</text>' +
-          '<text x="504" y="77" fill="#E2E8F0" font-size="7.5">' + C.esc(crewShort('jij')) + '</text>' +
-          '<rect x="498" y="88" width="120" height="28" rx="4" fill="#1E293B" stroke="#475569"/>' +
-          '<text x="504" y="100" fill="#FDE047" font-size="7.8" font-weight="700">Daan (Regie)</text>' +
-          '<text x="504" y="111" fill="#E2E8F0" font-size="7.5">' + C.esc(crewShort('daan')) + '</text>' +
-          '<rect x="498" y="122" width="120" height="28" rx="4" fill="#1E293B" stroke="#475569"/>' +
-          '<text x="504" y="134" fill="#4ADE80" font-size="7.8" font-weight="700">Laila (Geluid)</text>' +
-          '<text x="504" y="145" fill="#E2E8F0" font-size="7.5">' + C.esc(crewShort('laila')) + '</text>' +
+          /* Rechts: 4. Taakverdeling crew */
+          '<rect x="498" y="26" width="130" height="168" rx="6" fill="#111827" stroke="' + (stepIdx === 3 ? '#38BDF8' : '#334155') + '" stroke-width="1.6"/>' +
+          '<text x="563" y="42" fill="#CBD5E1" font-size="8.2" font-weight="700" text-anchor="middle">4. PLANNING CREW</text>' +
+          '<rect x="506" y="54" width="114" height="36" rx="4" fill="#1E293B" stroke="#475569"/>' +
+          '<text x="513" y="68" fill="#38BDF8" font-size="8" font-weight="700">Jij (AV)</text>' +
+          '<text x="513" y="81" fill="#E2E8F0" font-size="7.5">' + C.esc(crewShort('jij')) + '</text>' +
+          '<rect x="506" y="98" width="114" height="36" rx="4" fill="#1E293B" stroke="#475569"/>' +
+          '<text x="513" y="112" fill="#FDE047" font-size="8" font-weight="700">Daan (Regie)</text>' +
+          '<text x="513" y="125" fill="#E2E8F0" font-size="7.5">' + C.esc(crewShort('daan')) + '</text>' +
+          '<rect x="506" y="142" width="114" height="36" rx="4" fill="#1E293B" stroke="#475569"/>' +
+          '<text x="513" y="156" fill="#4ADE80" font-size="8" font-weight="700">Laila (Geluid)</text>' +
+          '<text x="513" y="169" fill="#E2E8F0" font-size="7.5">' + C.esc(crewShort('laila')) + '</text>' +
         '</svg>'
       );
     }
 
-    /* Technische SVG-scènes voor tweede helft (stappen 5, 7, 8 — behouden!) */
+    /* Technische SVG-scènes voor tweede helft (stappen 5, 7, 8 — tonen eigen setkeuzes live!) */
     function renderStep5Svg() {
       var flick = state.shutter !== '1/50';
       return (
-        '<svg viewBox="0 0 640 164" role="img" aria-label="Camera-zoeker Museum Gooiland met live 50 Hz flicker controle">' +
-          '<rect width="640" height="164" fill="#020617"/>' +
-          '<rect x="18" y="14" width="374" height="136" rx="6" fill="#1E293B" stroke="' + (flick ? '#F59E0B' : '#22C55E') + '" stroke-width="2"/>' +
-          '<polygon points="130,22 86,142 174,142" fill="#F59E0B" opacity="0.16"/>' +
-          '<rect x="100" y="42" width="60" height="48" rx="3" fill="#0F172A" stroke="#F59E0B" stroke-width="1.5"/>' +
-          '<rect x="236" y="42" width="70" height="48" rx="3" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>' +
+        '<svg viewBox="0 0 640 176" role="img" aria-label="Camera-zoeker op museumset met live 50 Hz flicker, eigen kader en licht">' +
+          '<rect width="640" height="176" fill="#020617"/>' +
+          '<rect x="14" y="12" width="380" height="152" rx="6" fill="#111827" stroke="' + (flick ? '#F59E0B' : '#22C55E') + '" stroke-width="2"/>' +
+          drawMuseumSetScene(20, 18, 368, 120, { showFrame: true, flicker: flick }) +
           (flick
-            ? '<rect class="svg-pulse" x="18" y="34" width="374" height="16" fill="#000000" opacity="0.55"/>' +
-              '<rect class="svg-pulse" x="18" y="74" width="374" height="16" fill="#000000" opacity="0.55"/>' +
-              '<rect class="svg-pulse" x="18" y="114" width="374" height="16" fill="#000000" opacity="0.55"/>' +
-              '<rect x="78" y="64" width="254" height="24" rx="4" fill="#991B1B"/><text x="205" y="80" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">! 50 Hz LED-FLICKER BIJ ' + state.shutter + ' s</text>'
-            : '<rect x="86" y="114" width="238" height="24" rx="4" fill="#15803D"/><text x="205" y="130" fill="#FFFFFF" font-size="10.5" font-weight="700" text-anchor="middle">✓ FLICKERVRIJ BEELD OP 1/50 s (25 FPS)</text>') +
-          '<rect x="408" y="14" width="214" height="136" rx="6" fill="#0F172A" stroke="#334155"/>' +
-          '<text x="422" y="36" fill="#94A3B8" font-size="9.5" font-weight="700">OPNAME &amp; CREW (B1-K1-W2/W5)</text>' +
-          '<text x="422" y="58" fill="' + (flick ? '#FCD34D' : '#4ADE80') + '" font-size="10" font-weight="700">' + (flick ? '! Sluitertijd: ' + state.shutter + ' s' : '✓ Sluitertijd: 1/50 s') + '</text>' +
-          '<text x="422" y="80" fill="' + (state.backupOn ? '#4ADE80' : '#FCA5A5') + '" font-size="10" font-weight="700">' + (state.backupOn ? '✓ Dual-slot + SSD aan' : '✕ Back-up nog uit') + '</text>' +
-          '<text x="422" y="102" fill="#FCD34D" font-size="9.5">• Gastspreker: +20 min vertraagd</text>' +
-          '<text x="422" y="122" fill="' + (state.crewPlan === 'broll' ? '#4ADE80' : '#CBD5E1') + '" font-size="9.5">' + (state.crewPlan === 'broll' ? '✓ Overleg Daan/Laila: eerst B-roll' : '• Stem af met Daan &amp; Laila') + '</text>' +
+            ? '<rect x="74" y="138" width="260" height="20" rx="4" fill="#991B1B"/><text x="204" y="152" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">! 50 Hz LED-FLICKER BIJ ' + state.shutter + ' s</text>'
+            : '<rect x="74" y="138" width="260" height="20" rx="4" fill="#15803D"/><text x="204" y="152" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">✓ FLICKERVRIJ BEELD OP 1/50 s (25 FPS)</text>') +
+          '<rect x="408" y="12" width="218" height="152" rx="6" fill="#0F172A" stroke="#334155"/>' +
+          '<text x="422" y="34" fill="#94A3B8" font-size="9.2" font-weight="700">OPNAME &amp; PLANNING (W2/W5)</text>' +
+          '<text x="422" y="56" fill="#CBD5E1" font-size="9">Kader: ' + C.esc(state.planFrame || curCase().targetFrame) + ' · Licht: ' + (state.caseId === 'workshop' ? 'Diffusie+LED' : 'Koele LED') + '</text>' +
+          '<text x="422" y="78" fill="' + (flick ? '#FCD34D' : '#4ADE80') + '" font-size="9.5" font-weight="700">' + (flick ? '! Sluitertijd: ' + state.shutter + ' s' : '✓ Sluitertijd: 1/50 s') + '</text>' +
+          '<text x="422" y="100" fill="' + (state.backupOn ? '#4ADE80' : '#FCA5A5') + '" font-size="9.5" font-weight="700">' + (state.backupOn ? '✓ Dual-slot SD1+SD2 + SSD' : '✕ Back-up nog uit') + '</text>' +
+          '<text x="422" y="122" fill="#FCD34D" font-size="9">• Gastspreker: +20 min vertraagd</text>' +
+          '<text x="422" y="142" fill="' + (state.crewPlan === 'broll' ? '#4ADE80' : '#CBD5E1') + '" font-size="9">' + (state.crewPlan === 'broll' ? '✓ Planning: eerst B-roll draaien' : '• Stem planning af met crew') + '</text>' +
         '</svg>'
       );
     }
@@ -3934,24 +4700,58 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       );
     }
 
+    /* Stap 8: toont letterlijk hoe eigen kader, licht, planning en export samen het eindbeeld vormen! */
     function renderStep8Svg() {
       var archOk = state.archChoice === 'full';
+      var isSd = state.p169 === 'sd';
+      var isLetterbox = state.p916 === 'letterbox';
+      var lightName = state.caseId === 'workshop' ? 'Diffusie + LED' : 'Koele LED';
       return (
-        '<svg viewBox="0 0 640 150" role="img" aria-label="Multi-platform aflevering 16:9 en 9:16 plus projectarchief">' +
-          '<rect width="640" height="150" fill="#0F172A"/>' +
-          '<rect x="22" y="20" width="190" height="110" rx="6" fill="#1E293B" stroke="' + (state.p169 === '1080p' ? '#22C55E' : '#475569') + '" stroke-width="2"/>' +
-          '<text x="117" y="66" fill="#F8FAFC" font-size="11" font-weight="700" text-anchor="middle">16:9 WEB MASTER</text>' +
-          '<text x="117" y="86" fill="' + (state.p169 === '1080p' ? '#4ADE80' : '#94A3B8') + '" font-size="9.5" text-anchor="middle">' + (state.p169 === '1080p' ? '✓ 1920×1080 H.264 25fps' : 'Kies 16:9 preset') + '</text>' +
-          '<rect x="236" y="14" width="92" height="122" rx="8" fill="#1E293B" stroke="' + (state.p916 === '1080x1920' && state.safeZoneOk && state.srtOk ? '#22C55E' : '#F59E0B') + '" stroke-width="2"/>' +
-          '<text x="282" y="48" fill="#F8FAFC" font-size="9.5" font-weight="700" text-anchor="middle">9:16 REELS</text>' +
-          '<text x="282" y="70" fill="' + (state.p916 === '1080x1920' ? '#4ADE80' : '#FCA5A5') + '" font-size="8.5" text-anchor="middle">' + (state.p916 === '1080x1920' ? '✓ 1080×1920' : '! Formaat') + '</text>' +
-          '<text x="282" y="90" fill="' + (state.safeZoneOk ? '#4ADE80' : '#FCA5A5') + '" font-size="8.5" text-anchor="middle">' + (state.safeZoneOk ? '✓ Safe zone' : '! Safe zone') + '</text>' +
-          '<text x="282" y="110" fill="' + (state.srtOk ? '#4ADE80' : '#FCA5A5') + '" font-size="8.5" text-anchor="middle">' + (state.srtOk ? '✓ SRT NL' : '! SRT') + '</text>' +
-          '<rect x="352" y="20" width="266" height="110" rx="6" fill="#111827" stroke="' + (archOk ? '#22C55E' : '#475569') + '" stroke-width="2"/>' +
-          '<text x="368" y="46" fill="#94A3B8" font-size="10" font-weight="700">PROJECTARCHIEF MUSEUM GOOILAND</text>' +
-          '<text x="368" y="70" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="10">' + (archOk ? '✓' : '•') + ' Bronmedia + Montageproject</text>' +
-          '<text x="368" y="90" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="10">' + (archOk ? '✓' : '•') + ' Quitclaims + Kunstwerkrechten</text>' +
-          '<text x="368" y="110" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="10">' + (archOk ? '✓' : '•') + ' Muzieklicentie #MG-2026</text>' +
+        '<svg viewBox="0 0 640 206" role="img" aria-label="Samenhangend eindbeeld Museum Gooiland: 16:9 en 9:16 exports met eigen kader, licht, planning en archief">' +
+          '<rect width="640" height="206" fill="#0B1220"/>' +
+          '<text x="14" y="19" fill="#94A3B8" font-size="9" font-weight="700">EINDCONTROLE AF TE LEVEREN BEELD · KADER + LICHT + PLANNING + EXPORT</text>' +
+
+          /* 16:9 Website Master met live museumscène */
+          '<rect x="14" y="28" width="218" height="134" rx="6" fill="#111827" stroke="' + (state.p169 === '1080p' ? '#22C55E' : (isSd ? '#EF4444' : '#475569')) + '" stroke-width="1.8"/>' +
+          '<text x="123" y="42" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">16:9 WEBSITE MASTER</text>' +
+          (isSd
+            ? '<rect x="24" y="48" width="198" height="92" rx="3" fill="#000000"/>' +
+              drawMuseumSetScene(60, 50, 126, 88, {}) +
+              '<rect x="44" y="84" width="158" height="20" rx="3" fill="#991B1B"/><text x="123" y="98" fill="#FFFFFF" font-size="8.2" font-weight="700" text-anchor="middle">! 4:3 SD · ZWARTE ZIJBALKEN</text>'
+            : drawMuseumSetScene(24, 48, 198, 92, {})) +
+          '<text x="123" y="155" fill="' + (state.p169 === '1080p' ? '#4ADE80' : '#94A3B8') + '" font-size="8" font-weight="700" text-anchor="middle">' + (state.p169 === '1080p' ? '✓ 1920×1080 H.264 25fps' : (isSd ? '✕ 720×576 AVI 4:3' : 'Kies 16:9 preset')) + '</text>' +
+
+          /* 9:16 Reels Master met live museumscène, letterbox-gevolg, safe zone & SRT */
+          '<rect x="246" y="26" width="112" height="138" rx="8" fill="#111827" stroke="' + (state.p916 === '1080x1920' && state.safeZoneOk && state.srtOk ? '#22C55E' : (isLetterbox ? '#EF4444' : '#475569')) + '" stroke-width="1.8"/>' +
+          '<text x="302" y="40" fill="#E2E8F0" font-size="8.2" font-weight="700" text-anchor="middle">9:16 REELS</text>' +
+          (isLetterbox
+            ? '<rect x="256" y="46" width="92" height="106" rx="3" fill="#000000"/>' +
+              drawMuseumSetScene(258, 76, 88, 46, {}) +
+              '<rect x="258" y="88" width="88" height="18" rx="2" fill="#991B1B"/><text x="302" y="100" fill="#FFFFFF" font-size="7.2" font-weight="700" text-anchor="middle">! LETTERBOX</text>'
+            : drawMuseumSetScene(256, 46, 92, 106, {})) +
+          /* Safe zone & app-UI balk */
+          '<rect x="262" y="52" width="76" height="74" fill="none" stroke="#22C55E" stroke-dasharray="3 2"/>' +
+          '<rect x="256" y="130" width="92" height="22" rx="2" fill="#7F1D1D" opacity="0.72"/>' +
+          (state.safeZoneOk
+            ? '<rect x="266" y="72" width="68" height="15" rx="3" fill="#2563EB"/><text x="300" y="82" fill="#FFFFFF" font-size="7" font-weight="700" text-anchor="middle">GOOILAND</text>'
+            : '<rect class="svg-pulse" x="262" y="132" width="80" height="15" rx="2" fill="#EF4444"/><text x="302" y="142" fill="#FFFFFF" font-size="6.8" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
+          (state.srtOk
+            ? '<rect x="264" y="108" width="72" height="14" rx="2" fill="#020617"/><text x="300" y="118" fill="#FDE047" font-size="6.8" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
+            : '') +
+
+          /* Projectarchief rechts */
+          '<rect x="372" y="28" width="254" height="134" rx="6" fill="#111827" stroke="' + (archOk ? '#22C55E' : '#475569') + '" stroke-width="1.8"/>' +
+          '<text x="386" y="50" fill="#94A3B8" font-size="9.2" font-weight="700">PROJECTARCHIEF MUSEUM GOOILAND</text>' +
+          '<text x="386" y="74" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="9.5">' + (archOk ? '✓' : '•') + ' Bronmedia + Montageproject</text>' +
+          '<text x="386" y="96" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="9.5">' + (archOk ? '✓' : '•') + ' Quitclaims + Kunstwerkrechten</text>' +
+          '<text x="386" y="118" fill="' + (archOk ? '#4ADE80' : '#CBD5E1') + '" font-size="9.5">' + (archOk ? '✓' : '•') + ' Muzieklicentie #MG-2026</text>' +
+          '<text x="386" y="144" fill="#38BDF8" font-size="8.4">Audio: ' + examLufs().toFixed(1) + ' LUFS · V1/V2 vloeiend</text>' +
+
+          /* Ketenbalk onderaan: letterlijk de som van eigen keuzes */
+          '<rect x="14" y="170" width="612" height="26" rx="5" fill="#020617" stroke="#334155"/>' +
+          '<text x="320" y="187" fill="#E2E8F0" font-size="8.4" font-weight="700" text-anchor="middle">' +
+            'KETEN: Kader ' + C.esc(state.planFrame || curCase().targetFrame) + '  →  Licht ' + C.esc(lightName) + '  →  Planning (Crew + 1/50s + V1/V2 + -14 LUFS)  →  Export ' + (state.p169 === '1080p' && state.p916 === '1080x1920' ? '16:9 & 9:16 OK' : 'nog instellen') +
+          '</text>' +
         '</svg>'
       );
     }
@@ -4386,7 +5186,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         onBack: opts.onBack
       });
 
-      /* Briefing-wisselaar + optionele hint (standaard dicht) */
+      /* Briefing-wisselaar (geen antwoordhints in het praktijkexamen!) */
       if (state.idx < 8) {
         html +=
           '<div class="no-print" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
@@ -4394,13 +5194,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
               '<button type="button" class="btn btn-sm ' + (state.caseId === 'nacht' ? 'btn-tech' : 'btn-secondary') + '" data-ex6-case="nacht" data-testid="ex6-case-nacht">' + C.esc(EXAM_CASES.nacht.tabLabel) + '</button>' +
               '<button type="button" class="btn btn-sm ' + (state.caseId === 'workshop' ? 'btn-tech' : 'btn-secondary') + '" data-ex6-case="workshop" data-testid="ex6-case-workshop">' + C.esc(EXAM_CASES.workshop.tabLabel) + '</button>' +
             '</div>' +
-            '<button type="button" class="btn btn-sm btn-secondary" data-ex6-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex6-hint-btn">' +
-              (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
-            '</button>' +
+            '<span class="pill">Zelfstandige eindproef · Geen hints · Grens ≥ 80%</span>' +
           '</div>';
-        if (state.showHint) {
-          html += '<div class="term-panel no-print" style="margin:0 0 10px;" data-testid="ex6-hint-panel"><strong>Hint stap ' + (state.idx + 1) + ':</strong> ' + C.esc(cc.hints[state.idx]) + '</div>';
-        }
       }
 
       html += renderStepBar();
@@ -4458,15 +5253,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      var hBtn = root.querySelector('[data-ex6-action="toggle-hint"]');
-      if (hBtn) {
-        hBtn.addEventListener('click', function () {
-          state.showHint = !state.showHint;
-          C.playTone('click');
-          render();
-        });
-      }
-
       /* Stap 1 handlers */
       root.querySelectorAll('[data-p1-frame]').forEach(function (btn) {
         btn.addEventListener('click', function () {
@@ -4499,7 +5285,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Stap 1 nog niet op orde — herstel vereist', text: msg };
           } else {
             state.stepDone[0] = true;
-            state.showHint = false;
             state.idx = 1;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Stap 1 vastgelegd op het opnameplan!', text: 'Kader en rechten staan. Plaats nu twee passende kernshots op het opnameplan.' };
@@ -4537,7 +5322,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Shotkeuze past nog niet bij deze briefing', text: msg };
           } else {
             state.stepDone[1] = true;
-            state.showHint = false;
             state.idx = 2;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Twee kernshots geplaatst!', text: 'Stel nu de lichtopstelling en kabel-/uitgangsveiligheid in op het vloerplan.' };
@@ -4578,7 +5362,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Setveiligheid nog niet op orde — herstel verplicht', text: msg };
           } else {
             state.stepDone[2] = true;
-            state.showHint = false;
             state.idx = 3;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Vloerplan veilig vrijgegeven!', text: 'Verdeel nu de drie draaidagtaken logisch over Jij, Daan en Laila.' };
@@ -4610,7 +5393,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Taakverdeling nog niet logisch', text: msg };
           } else {
             state.stepDone[3] = true;
-            state.showHint = false;
             state.idx = 4;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Opnameplan compleet! Door naar de technische uitvoering (stap 5–8)', text: 'Los op de set eerst de 50 Hz-flicker, back-up en teamafstemming op.' };
@@ -4656,7 +5438,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Stap 5 nog niet in orde — herstel vereist', text: msg };
           } else {
             state.stepDone[4] = true;
-            state.showHint = false;
             state.idx = 5;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Stap 5 geslaagd! Door naar de eindtijdlijn (beeld)', text: 'Los nu het zwarte gat en de jump cut op de bewerkbare tijdlijn op.' };
@@ -4695,7 +5476,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Beeldmontage nog niet foutloos', text: msg };
           } else {
             state.stepDone[5] = true;
-            state.showHint = false;
             state.idx = 6;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Stap 6 geslaagd! Door naar gesimuleerde audio & rechten', text: 'Herstel nu de auteursrechten op A2 en mix naar -14 LUFS.' };
@@ -4742,7 +5522,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
           } else {
             state.rightsStep7Resolved = true;
             state.stepDone[6] = true;
-            state.showHint = false;
             state.idx = 7;
             C.playTone('ok');
             state.fb = { type: 'ok', title: 'Stap 7 geslaagd! Laatste stap: aflevering & archief', text: 'Kies de juiste 16:9- en 9:16-presets, safe zone/SRT en projectarchief.' };
@@ -4782,7 +5561,6 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.fb = { type: 'err', title: 'Oplevering nog niet compleet', text: msg };
           } else {
             state.stepDone[7] = true;
-            state.showHint = false;
             state.idx = 8;
             var sc = calcScore();
             if (sc >= 80) {
@@ -4831,8 +5609,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       code: 'P4-K1-W1 · P4-K1-W2',
       page: 'p. 20–21',
       title: 'Briefing → debriefing & AV-concept',
-      casus: 'Stichting Spoorpark Festival',
-      desc: 'Vertaal de briefing naar doelgroep, doel, strategie en verhelderingsvragen, en bouw de 3-fasen concept-tijdlijn (hook, verhaal, CTA) met look & feel.'
+      casus: 'Spoorpark Festival & TechniekHuis Gooi',
+      desc: 'Vertaal de briefing naar een eigen storyboard met zichtbare kadrering (9:16/16:9), pas volgorde en opnamekeuze aan bij gewijzigde speelduur en kies de ontbrekende klantvraag.'
     },
     {
       id: 'ex2',
@@ -4840,8 +5618,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       code: 'B1-K1-W1 · B1-K1-W5',
       page: 'p. 8–9, 11',
       title: 'Preproductie, locatie & setveiligheid',
-      casus: 'Hal B – Spoorpark',
-      desc: 'Inspecteer de SVG-locatieplattegrond, herstel kabelveiligheid (Arbo) en portretrecht (AVG) verplicht vóór vrijgave, los akoestiek/tegenlicht op en stem de callsheet-tijdlijn af.'
+      casus: 'Hal B Spoorpark & Werkplaats Gooi',
+      desc: 'Verplaats de camera bij een tweede opname op de plattegrond, pas het kabelverloop aan, controleer de looproute en borg portretrecht (AVG) en callsheet vóór vrijgave.'
     },
     {
       id: 'ex3',
@@ -4867,8 +5645,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       code: 'B1-K1-W3 · B1-K1-W4',
       page: 'p. 10–11',
       title: 'Audiomix, rechten & multi-platform oplevering',
-      casus: 'Spoorpark 16:9 & 9:16',
-      desc: 'Herstel verplichte muziekrechten op A2, mix gesimuleerde sporen naar -14 LUFS met ducking, controleer 9:16 safe zone + SRT en lever beide exports + projectarchief op.'
+      casus: 'Buiteninterview (-14 LUFS) & Voice-over (-23 LUFS)',
+      desc: 'Stuur niveau, rechten en gebruiksdoel in een live mixer met zichtbare pieken (CLIP) en spraakverstaanbaarheid, wissel de bron en lever 16:9/9:16 + archief op.'
     },
     {
       id: 'ex6',
@@ -4876,8 +5654,8 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       code: 'P4-K1-W1/W2 · B1-K1-W1 t/m W5',
       page: 'p. 8–11, 20–21',
       title: 'Praktijkexamen: volledige AV-keten (≥ 80%)',
-      casus: 'Museum Gooiland – Nachtopenstelling',
-      desc: 'Doorloop 8 opeenvolgende praktijkschakels met verplichte veiligheids- en rechtengates en bewerkbare eindtijdlijn. Vanaf 80% ontvang je een printbaar oefencertificaat.'
+      casus: 'Museum Gooiland – Nacht & Jeugdworkshop',
+      desc: 'Zelfstandige eindproef zonder hints: zie live op de museumset hoe kader, licht, planning en export samen het eindbeeld bepalen. Printbaar oefencertificaat vanaf 80%.'
     }
   ];
 

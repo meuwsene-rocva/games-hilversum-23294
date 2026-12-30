@@ -4,9 +4,6 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Oefening 5 — Audiomix, rechten & multi-platform oplevering · MBO College Hilversum</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 /* MBO College Hilversum — AV-productie (KD 23294 · P4 AV-specialist 25717) */
 :root {
@@ -60,7 +57,7 @@ html, body {
   padding: 0;
   background: var(--brand-bg);
   color: var(--brand-text);
-  font-family: 'Figtree', Helvetica, Arial, sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.48;
   -webkit-font-smoothing: antialiased;
@@ -1398,28 +1395,70 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 })();
 
 
-/* Oefening 5: Audiomix, rechten & multi-platform oplevering (B1-K1-W3, B1-K1-W4 · PDF p. 10-11) */
+/* Oefening 5: Audiomix, rechten & multi-platform oplevering (B1-K1-W3, B1-K1-W4 · PDF p. 10-11) — H87 */
 (function () {
   'use strict';
   var C = window.AVCore;
 
   var TERMS = [
-    { k: 'lufs', label: 'LUFS (loudness)', desc: 'Loudness Units Full Scale: meet hoe luid audio gemiddeld klinkt. Fictieve klanteis online hier: -14 LUFS (±1 LU). Voor Nederlandse broadcast-tv geldt vaak -23 LUFS (EBU R128).' },
-    { k: 'ducking', label: 'Audio ducking', desc: 'De muziek automatisch of met keyframes zachter zetten (bijv. -15 dB) zodra er gesproken wordt, zodat dialoog altijd goed verstaanbaar blijft.' },
-    { k: 'rechten', label: 'Auteurs- & gebruiksrechten', desc: 'Commerciële muziek zonder licentie mag niet worden gepubliceerd; platforms blokkeren de video of er volgt een claim. Gebruik altijd gelicentieerde/rechtenvrije audio.' }
+    { k: 'lufs', label: 'LUFS & True Peak', desc: 'LUFS meet de gemiddelde luidheid (-14 LUFS online klanteis; -23 LUFS EBU R128 broadcast). True Peak (dBTP) moet onder -1,0 dBTP blijven om hoorbare vervorming (CLIP) te voorkomen.' },
+    { k: 'verstaanbaarheid', label: 'Spraakverstaanbaarheid', desc: 'Dialoog moet ruim (≥ 12 dB) boven muziekbed en omgevingsgeluid uitkomen, zonder oversturing op de pieken.' },
+    { k: 'rechten', label: 'Rechten & gebruiksdoel', desc: 'Controleer naast of audio een licentie heeft ook het toegestane gebruiksdoel (intern vs. openbaar online/broadcast). Alle sporen hier zijn lokaal gesimuleerd.' }
   ];
+
+  /* 3 fictieve gesimuleerde A2-muziekbedjes met verschillende rechten & gebruiksdoelen (geen bestaande muziek) */
+  var MUSIC_TRACKS = [
+    { id: 'none', short: '“Neon Pulse”', name: 'Synth-demo “Neon Pulse”', rights: 'Geen gebruiksrecht', usage: 'Publicatie verboden', okOnline: false, okBroadcast: false },
+    { id: 'internal', short: '“Foyer Bed”', name: 'Synth-loop “Foyer Bed”', rights: 'Licentie: alleen intern', usage: 'Geen openbare uitgave', okOnline: false, okBroadcast: false },
+    { id: 'cleared', short: '“Gooi Pulse”', name: 'Eigen synth-bed “Gooi Pulse”', rights: 'Vrijgegeven (#AV-2026)', usage: 'Online & broadcast OK', okOnline: true, okBroadcast: true }
+  ];
+
+  /* Twee wisselbare fictieve audiobronnen met totaal ander startniveau, piekgedrag, ruis en doelluidheid */
+  var SOURCES = {
+    festival: {
+      id: 'festival',
+      tabLabel: 'Bron A: Buiteninterview Festival (-14 LUFS)',
+      shortName: 'Buiteninterview (Online)',
+      targetLufs: -14,
+      lufsTol: 1.0,
+      specText: 'Fictieve online klanteis Spoorpark Festival: -14 LUFS (±1 LU), piek ≤ -1,0 dBTP (geen CLIP), spraak ≥ 12 dB boven muziek én publieksruis, openbare muzieklicentie, 9:16 safe zone + SRT, 16:9 & 9:16 H.264 25fps + archief.',
+      init: { track: 'none', a1: 3, a2: -5, a3: -4, limiter: false },
+      a1PeakOffset: -2.2,  // Buiteninterview heeft felle pieken -> bij +3 dB = +0.8 dBTP CLIP!
+      a1BaseLufs: -14.0,
+      a3Label: 'A3 Publiek/wind',
+      usageType: 'online'
+    },
+    reportage: {
+      id: 'reportage',
+      tabLabel: 'Bron B: Voice-over Museum (-23 LUFS Broadcast)',
+      shortName: 'Voice-over (Broadcast)',
+      targetLufs: -23,
+      lufsTol: 1.0,
+      specText: 'Fictieve broadcast-eis Museum Gooiland (EBU R128): -23 LUFS (±1 LU), piek ≤ -1,0 dBTP (geen CLIP), spraak ≥ 12 dB boven muziek én zaalgalm, openbare broadcast-licentie (intern volstaat niet), 9:16 safe zone + SRT, 16:9 & 9:16 H.264 25fps + archief.',
+      init: { track: 'internal', a1: -8, a2: -10, a3: -14, limiter: false },
+      a1PeakOffset: -5.0,
+      a1BaseLufs: -19.0,
+      a3Label: 'A3 Zaalgalm',
+      usageType: 'broadcast'
+    }
+  };
 
   C.exercises.ex5 = function mountEx5(root, opts) {
     var state;
-    function resetState() {
+    function resetState(srcId) {
+      var sid = srcId || (state ? state.srcId : 'festival');
+      var src = SOURCES[sid];
       state = {
+        srcId: sid,
         errors: 0,
         term: null,
+        showHint: false,
         done: false,
-        musicLicensed: false, // VERPLICHTE RECHTENGATE
-        a1Gain: -2,
-        a2Gain: -4,
-        a3Gain: -10,
+        track: src.init.track,
+        a1Gain: src.init.a1,
+        a2Gain: src.init.a2,
+        a3Gain: src.init.a3,
+        limiterOn: src.init.limiter,
         titlePos: 'bottom',
         srtOn: false,
         preset169: '',
@@ -1429,138 +1468,233 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         archiveRights: false,
         fb: {
           type: 'info',
-          title: 'Audiomix, rechten & multi-platform oplevering (B1-K1-W3 & B1-K1-W4)',
-          text: 'Herstel de muziekrechten op A2 (verplicht), mix de gesimuleerde sporen naar -14 LUFS (±1 LU, fictieve online klanteis), zet de 9:16-titel in de safe zone met SRT en stel exports + archief in.'
+          title: 'AV-audiomixer & aflevering — ' + src.shortName,
+          text: 'Controleer rechten & gebruiksdoel op A2, los zichtbare pieken (CLIP) op, breng loudness en spraakverstaanbaarheid op norm en stel 9:16 safe zone + exports in.'
         }
       };
     }
-    resetState();
+    resetState('festival');
 
-    function calcLufs() {
-      var base = -14 + (state.a1Gain * 0.65) + ((state.a2Gain + 15) * 0.45) + ((state.a3Gain + 10) * 0.15);
-      return Math.round(base * 10) / 10;
-    }
+    function curSrc() { return SOURCES[state.srcId]; }
+    function curTrack() { return MUSIC_TRACKS.find(function (t) { return t.id === state.track; }) || MUSIC_TRACKS[0]; }
 
-    function checks() {
-      var lufs = calcLufs();
-      var lufsOk = lufs >= -15 && lufs <= -13;
-      var speechClear = (state.a1Gain - state.a2Gain) >= 12 && state.a1Gain >= -2 && state.a1Gain <= 3;
-      var mixOk = lufsOk && speechClear;
+    function calcMetrics() {
+      var src = curSrc();
+      var tr = curTrack();
+
+      /* Kanaalpieken in dBFS (met realistische dynamiek per bron) */
+      var p1 = Math.round((state.a1Gain + src.a1PeakOffset) * 10) / 10;
+      var p2 = Math.round((state.a2Gain + 0.5) * 10) / 10;
+      var p3 = Math.round((state.a3Gain - 0.5) * 10) / 10;
+
+      /* Master True Peak (dBTP): combinatie van hoogste piek + sommatie; limiter begrenst veilig op -1.2 dBTP */
+      var rawMasterPeak = Math.max(p1, p2, p3) + (state.a2Gain > -10 || state.a3Gain > -10 ? 0.9 : 0.3);
+      var masterPeak = state.limiterOn ? Math.min(-1.2, rawMasterPeak) : rawMasterPeak;
+      masterPeak = Math.round(masterPeak * 10) / 10;
+      var clipping = masterPeak > -1.0;
+
+      /* Master LUFS (reageert op alle 3 faders + bronbasis) */
+      var lufs = src.a1BaseLufs + (state.a1Gain * 0.7) + ((state.a2Gain + 16) * 0.35) + ((state.a3Gain + 14) * 0.2);
+      lufs = Math.round(lufs * 10) / 10;
+      var lufsOk = Math.abs(lufs - src.targetLufs) <= src.lufsTol;
+
+      /* Spraakverstaanbaarheid (SNR: A1 minus hoogste achtergrondspoor A2/A3) */
+      var bgMax = Math.max(state.a2Gain, state.a3Gain);
+      var snr = Math.round((state.a1Gain - bgMax) * 10) / 10;
+      var speechClear = snr >= 12 && state.a1Gain >= -6;
+
+      var rightsOk = src.usageType === 'broadcast' ? tr.okBroadcast : tr.okOnline;
+      var mixOk = lufsOk && speechClear && !clipping;
       var safeOk = state.titlePos === 'safe' && state.srtOn;
       var exportOk = state.preset169 === 'h264-1080p-25' && state.preset916 === 'h264-1080x1920-25';
       var archiveOk = state.archiveRaw && state.archiveProj && state.archiveRights;
-      var count = (state.musicLicensed ? 1 : 0) + (mixOk ? 1 : 0) + (safeOk ? 1 : 0) + (exportOk ? 1 : 0) + (archiveOk ? 1 : 0);
+      var count = (rightsOk ? 1 : 0) + (mixOk ? 1 : 0) + (safeOk ? 1 : 0) + (exportOk ? 1 : 0) + (archiveOk ? 1 : 0);
+
       return {
-        lufs: lufs, lufsOk: lufsOk, speechClear: speechClear, mixOk: mixOk,
-        safeOk: safeOk, exportOk: exportOk, archiveOk: archiveOk, rightsOk: state.musicLicensed, count: count
+        p1: p1, p2: p2, p3: p3,
+        masterPeak: masterPeak, clipping: clipping,
+        lufs: lufs, lufsOk: lufsOk,
+        snr: snr, speechClear: speechClear,
+        rightsOk: rightsOk, mixOk: mixOk,
+        safeOk: safeOk, exportOk: exportOk, archiveOk: archiveOk,
+        count: count
       };
     }
 
-    function waveformSvg(y, h, ampScale, color, count, phase) {
-      var out = '';
-      for (var i = 0; i < count; i++) {
-        var raw = (Math.sin(i * 1.15 + phase) * 0.45 + 0.55) * h * ampScale;
-        var bh = Math.max(3, Math.min(h, Math.round(raw)));
-        var bx = 122 + i * 10.5;
-        var delay = ((i % 8) * 0.12).toFixed(2);
-        out += '<rect class="svg-wave-bar" style="animation-delay:' + delay + 's" x="' + bx + '" y="' + (y + Math.round((h - bh) / 2)) + '" width="6.5" height="' + bh + '" rx="2" fill="' + color + '"/>';
-      }
-      return out;
+    /* Compacte verticale LED-piekmeter per mixerkanaal */
+    function peakBarSvg(x, y, w, h, peakDb, isClip) {
+      var norm = Math.max(0.06, Math.min(1, (peakDb + 30) / 31));
+      var fillH = Math.round(h * norm);
+      var fy = y + h - fillH;
+      var col = isClip || peakDb > -1 ? '#EF4444' : (peakDb > -6 ? '#F59E0B' : '#22C55E');
+      var peakLineY = Math.max(y + 1, fy - 2);
+      return (
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="3" fill="#020617" stroke="#334155"/>' +
+        '<rect x="' + (x + 2) + '" y="' + fy + '" width="' + (w - 4) + '" height="' + Math.max(3, fillH - 1) + '" rx="2" fill="' + col + '"/>' +
+        '<rect class="svg-pulse" x="' + (x + 1) + '" y="' + peakLineY + '" width="' + (w - 2) + '" height="2.5" fill="#F8FAFC"/>'
+      );
     }
 
-    function renderStudioSvg(chk) {
-      var a1Amp = Math.max(0.25, Math.min(1, (state.a1Gain + 12) / 15));
-      var a2Amp = Math.max(0.15, Math.min(1, (state.a2Gain + 24) / 22));
-      var a3Amp = Math.max(0.15, Math.min(1, (state.a3Gain + 24) / 22));
-      var lufsPct = Math.max(6, Math.min(100, Math.round(((chk.lufs + 26) / 18) * 100)));
-      var lufsCol = chk.lufsOk ? '#22C55E' : (chk.lufs > -13 ? '#EF4444' : '#F59E0B');
+    function renderMixerSvg(m) {
+      var src = curSrc();
+      var tr = curTrack();
+
+      var lufsDelta = m.lufs - src.targetLufs;
+      var lufsPct = Math.max(5, Math.min(100, Math.round(((m.lufs + 32) / 24) * 100)));
+      var targetPct = Math.max(8, Math.min(92, Math.round(((src.targetLufs + 32) / 24) * 100)));
+      var lufsCol = m.lufsOk ? '#22C55E' : (lufsDelta > src.lufsTol ? '#EF4444' : '#F59E0B');
+
+      var snrPct = Math.max(4, Math.min(100, Math.round(((m.snr + 4) / 22) * 100)));
+      var snrCol = m.speechClear ? '#22C55E' : (m.snr >= 6 ? '#F59E0B' : '#EF4444');
+      var snrLabel = m.speechClear ? 'HELDER (+' + m.snr + ' dB)' : (m.snr >= 6 ? 'MATIG (+' + m.snr + ' dB)' : 'GEMASKEERD (' + m.snr + ' dB)');
+
+      var rightStroke = m.rightsOk ? '#22C55E' : '#EF4444';
+      var rightFill = m.rightsOk ? '#052E16' : '#450A0A';
 
       return (
-        '<svg viewBox="0 0 640 245" role="img" aria-label="Gesimuleerde audiosporen A1-A3, LUFS-meter en 9:16 safe-zone preview">' +
-          '<rect width="640" height="245" fill="#0B1220"/>' +
-          '<text x="16" y="24" fill="#94A3B8" font-size="10" font-weight="700">GESIMULEERDE AUDIOSPOREN (ZONDER MUZIEKBESTANDEN)</text>' +
+        '<svg viewBox="0 0 640 278" role="img" aria-label="Interactieve AV-mixer met piekmeters, spraakverstaanbaarheid, rechtenstatus en 9:16 preview">' +
+          '<rect width="640" height="278" fill="#0B1220"/>' +
+          '<text x="16" y="22" fill="#94A3B8" font-size="9.5" font-weight="700">AV-MIXER (GESIMULEERDE SPOREN) · ' + C.esc(src.shortName.toUpperCase()) + '</text>' +
 
-          '<rect x="14" y="34" width="440" height="44" rx="6" fill="#111827" stroke="#16A34A"/>' +
-          '<text x="22" y="54" fill="#4ADE80" font-size="10" font-weight="700">A1 DIALOOG</text>' +
-          '<text x="22" y="68" fill="#CBD5E1" font-size="9.5">' + state.a1Gain + ' dB</text>' +
-          waveformSvg(41, 30, a1Amp, '#22C55E', 30, 0) +
+          /* 4 Mixer-kanaalstrips links (A1, A2+Rechten, A3, Master Peak) */
+          /* CH1: A1 Spraak */
+          '<rect x="14" y="32" width="96" height="148" rx="6" fill="#111827" stroke="#16A34A"/>' +
+          '<text x="62" y="48" fill="#4ADE80" font-size="9" font-weight="700" text-anchor="middle">CH1 · A1</text>' +
+          '<text x="62" y="60" fill="#CBD5E1" font-size="7.8" text-anchor="middle">Spraak / VO</text>' +
+          peakBarSvg(34, 68, 18, 72, m.p1, m.p1 > -1) +
+          '<text x="76" y="92" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + state.a1Gain + ' dB</text>' +
+          '<text x="76" y="106" fill="' + (m.p1 > -1 ? '#FCA5A5' : '#94A3B8') + '" font-size="7.5" text-anchor="middle">Piek ' + m.p1.toFixed(1) + '</text>' +
+          '<rect x="22" y="152" width="80" height="19" rx="3" fill="#052E16" stroke="#16A34A"/>' +
+          '<text x="62" y="164" fill="#86EFAC" font-size="7.2" font-weight="700" text-anchor="middle">Eigen opname ✓</text>' +
 
-          '<rect x="14" y="86" width="440" height="44" rx="6" fill="' + (state.musicLicensed ? '#111827' : '#450A0A') + '" stroke="' + (state.musicLicensed ? '#0284C7' : '#EF4444') + '" stroke-width="1.8"/>' +
-          '<text x="22" y="105" fill="' + (state.musicLicensed ? '#38BDF8' : '#FCA5A5') + '" font-size="10" font-weight="700">A2 MUZIEK</text>' +
-          '<text x="22" y="120" fill="#E2E8F0" font-size="9">' + (state.musicLicensed ? '✓ Licentie' : '✕ GEEN RECHT') + ' · ' + state.a2Gain + ' dB</text>' +
-          waveformSvg(93, 30, a2Amp, state.musicLicensed ? '#38BDF8' : '#F87171', 30, 1.2) +
+          /* CH2: A2 Muziekbed + Rechten & Gebruik */
+          '<rect x="118" y="32" width="122" height="148" rx="6" fill="#111827" stroke="' + rightStroke + '" stroke-width="1.6"/>' +
+          '<text x="179" y="48" fill="#38BDF8" font-size="9" font-weight="700" text-anchor="middle">CH2 · A2 MUZIEK</text>' +
+          '<text x="179" y="60" fill="#CBD5E1" font-size="7.5" text-anchor="middle">' + C.esc(tr.short) + '</text>' +
+          peakBarSvg(130, 68, 18, 62, m.p2, m.p2 > -1) +
+          '<text x="192" y="90" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + state.a2Gain + ' dB</text>' +
+          '<text x="192" y="104" fill="#94A3B8" font-size="7.5" text-anchor="middle">Piek ' + m.p2.toFixed(1) + '</text>' +
+          '<rect x="125" y="136" width="108" height="36" rx="4" fill="' + rightFill + '" stroke="' + rightStroke + '"/>' +
+          '<text x="179" y="151" fill="#FFFFFF" font-size="7.4" font-weight="700" text-anchor="middle">' + C.esc(tr.rights) + '</text>' +
+          '<text x="179" y="164" fill="#E2E8F0" font-size="7" text-anchor="middle">' + C.esc(tr.usage) + '</text>' +
 
-          '<rect x="14" y="138" width="440" height="44" rx="6" fill="#111827" stroke="#D97706"/>' +
-          '<text x="22" y="158" fill="#FBBF24" font-size="10" font-weight="700">A3 SFX</text>' +
-          '<text x="22" y="172" fill="#CBD5E1" font-size="9.5">' + state.a3Gain + ' dB</text>' +
-          waveformSvg(145, 30, a3Amp, '#F59E0B', 30, 2.4) +
+          /* CH3: A3 Sfeer/Ruis */
+          '<rect x="248" y="32" width="96" height="148" rx="6" fill="#111827" stroke="#D97706"/>' +
+          '<text x="296" y="48" fill="#FBBF24" font-size="9" font-weight="700" text-anchor="middle">CH3 · A3</text>' +
+          '<text x="296" y="60" fill="#CBD5E1" font-size="7.5" text-anchor="middle">' + C.esc(src.a3Label.replace('A3 ', '')) + '</text>' +
+          peakBarSvg(264, 68, 18, 72, m.p3, m.p3 > -1) +
+          '<text x="312" y="92" fill="#E2E8F0" font-size="8.5" font-weight="700" text-anchor="middle">' + state.a3Gain + ' dB</text>' +
+          '<text x="312" y="106" fill="#94A3B8" font-size="7.5" text-anchor="middle">Piek ' + m.p3.toFixed(1) + '</text>' +
+          '<rect x="256" y="152" width="80" height="19" rx="3" fill="#1E293B" stroke="#475569"/>' +
+          '<text x="296" y="164" fill="#CBD5E1" font-size="7.2" text-anchor="middle">Locatiesfeer</text>' +
 
-          '<rect x="14" y="192" width="440" height="42" rx="6" fill="#020617" stroke="#334155"/>' +
-          '<text x="24" y="209" fill="#94A3B8" font-size="9.2" font-weight="700">MASTER LOUDNESS (FICTIEVE ONLINE KLANTEIS: -14 LUFS ±1 LU)</text>' +
-          '<rect x="24" y="216" width="310" height="10" rx="4" fill="#1E293B"/>' +
-          '<rect x="24" y="216" width="' + Math.round(3.1 * lufsPct) + '" height="10" rx="4" fill="' + lufsCol + '"/>' +
-          '<text x="444" y="225" fill="' + lufsCol + '" font-size="12" font-weight="700" text-anchor="end">' + chk.lufs.toFixed(1) + ' LUFS</text>' +
+          /* MASTER BUS met zichtbare CLIP-LED & True Peak */
+          '<rect x="352" y="32" width="108" height="148" rx="6" fill="#020617" stroke="' + (m.clipping ? '#EF4444' : '#38BDF8') + '" stroke-width="1.8"/>' +
+          '<text x="406" y="48" fill="#F8FAFC" font-size="9" font-weight="700" text-anchor="middle">MASTER BUS</text>' +
+          '<rect class="' + (m.clipping ? 'svg-pulse' : '') + '" x="366" y="54" width="80" height="16" rx="3" fill="' + (m.clipping ? '#DC2626' : '#052E16') + '" stroke="' + (m.clipping ? '#FCA5A5' : '#22C55E') + '"/>' +
+          '<text x="406" y="65" fill="#FFFFFF" font-size="7.6" font-weight="700" text-anchor="middle">' + (m.clipping ? '✕ CLIP PIEK!' : '✓ PEAK OK') + '</text>' +
+          peakBarSvg(368, 76, 20, 68, m.masterPeak, m.clipping) +
+          '<text x="424" y="100" fill="' + (m.clipping ? '#FCA5A5' : '#F8FAFC') + '" font-size="9.5" font-weight="700" text-anchor="middle">' + m.masterPeak.toFixed(1) + '</text>' +
+          '<text x="424" y="113" fill="#94A3B8" font-size="7.5" text-anchor="middle">dBTP</text>' +
+          '<text x="424" y="132" fill="#38BDF8" font-size="7.2" font-weight="700" text-anchor="middle">' + (state.limiterOn ? 'Limiter: AAN' : 'Limiter: UIT') + '</text>' +
+          '<text x="406" y="166" fill="#94A3B8" font-size="7.4" text-anchor="middle">Grens ≤ -1,0 dBTP</text>' +
 
-          '<rect x="472" y="14" width="154" height="220" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
-          '<text x="549" y="32" fill="#E2E8F0" font-size="10" font-weight="700" text-anchor="middle">9:16 REELS PREVIEW</text>' +
-          '<rect x="484" y="42" width="110" height="128" fill="none" stroke="#22C55E" stroke-dasharray="4 3"/>' +
-          '<rect x="598" y="96" width="20" height="78" rx="4" fill="#0F172A" opacity="0.85"/>' +
-          '<circle cx="608" cy="112" r="5" fill="#94A3B8"/><circle cx="608" cy="134" r="5" fill="#94A3B8"/><circle cx="608" cy="156" r="5" fill="#94A3B8"/>' +
-          '<rect x="480" y="182" width="138" height="42" rx="4" fill="#7F1D1D" opacity="0.7"/>' +
-          '<text x="549" y="217" fill="#FECACA" font-size="8.5" text-anchor="middle">App-UI / onderschrift</text>' +
+          /* Onderste 2 meters: Spraakverstaanbaarheid (SNR) + Master Loudness (LUFS) */
+          '<rect x="14" y="188" width="446" height="36" rx="6" fill="#111827" stroke="#334155"/>' +
+          '<text x="24" y="203" fill="#CBD5E1" font-size="8.5" font-weight="700">SPRAAKVERSTAANBAARHEID (A1 BOVEN MUZIEK &amp; SFEER · EIS ≥ +12 dB)</text>' +
+          '<rect x="24" y="209" width="286" height="9" rx="4" fill="#1E293B"/>' +
+          '<rect x="24" y="209" width="' + Math.round(2.86 * snrPct) + '" height="9" rx="4" fill="' + snrCol + '"/>' +
+          '<text x="450" y="217" fill="' + snrCol + '" font-size="9.2" font-weight="700" text-anchor="end">' + snrLabel + '</text>' +
+
+          '<rect x="14" y="232" width="446" height="36" rx="6" fill="#020617" stroke="#334155"/>' +
+          '<text x="24" y="247" fill="#94A3B8" font-size="8.5" font-weight="700">MASTER LOUDNESS (DOEL: ' + src.targetLufs + ' LUFS ±1 LU)</text>' +
+          '<rect x="24" y="253" width="286" height="9" rx="4" fill="#1E293B"/>' +
+          '<rect x="24" y="253" width="' + Math.round(2.86 * lufsPct) + '" height="9" rx="4" fill="' + lufsCol + '"/>' +
+          '<line x1="' + (24 + Math.round(2.86 * targetPct)) + '" y1="250" x2="' + (24 + Math.round(2.86 * targetPct)) + '" y2="265" stroke="#F8FAFC" stroke-width="2"/>' +
+          '<text x="450" y="261" fill="' + lufsCol + '" font-size="10.5" font-weight="700" text-anchor="end">' + m.lufs.toFixed(1) + ' LUFS</text>' +
+
+          /* Rechter 9:16 Safe-zone Preview */
+          '<rect x="474" y="14" width="152" height="254" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>' +
+          '<text x="550" y="34" fill="#E2E8F0" font-size="9.5" font-weight="700" text-anchor="middle">9:16 SAFE ZONE</text>' +
+          '<rect x="486" y="44" width="108" height="146" fill="none" stroke="#22C55E" stroke-dasharray="4 3"/>' +
+          '<rect x="598" y="102" width="20" height="84" rx="4" fill="#0F172A" opacity="0.85"/>' +
+          '<circle cx="608" cy="118" r="5" fill="#94A3B8"/><circle cx="608" cy="140" r="5" fill="#94A3B8"/><circle cx="608" cy="162" r="5" fill="#94A3B8"/>' +
+          '<rect x="482" y="206" width="136" height="48" rx="4" fill="#7F1D1D" opacity="0.72"/>' +
+          '<text x="550" y="245" fill="#FECACA" font-size="8.2" text-anchor="middle">App-UI / onderschrift</text>' +
           (state.titlePos === 'safe'
-            ? '<rect x="490" y="88" width="98" height="26" rx="4" fill="#2563EB"/><text x="539" y="105" fill="#FFFFFF" font-size="9.5" font-weight="700" text-anchor="middle">SPOORPARK 2027</text>'
-            : '<rect class="svg-pulse" x="490" y="186" width="110" height="22" rx="4" fill="#EF4444"/><text x="545" y="201" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
+            ? '<rect x="492" y="96" width="96" height="26" rx="4" fill="#2563EB"/><text x="540" y="113" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">' + (state.srcId === 'festival' ? 'SPOORPARK' : 'GOOILAND') + '</text>'
+            : '<rect class="svg-pulse" x="492" y="210" width="108" height="22" rx="4" fill="#EF4444"/><text x="546" y="224" fill="#FFFFFF" font-size="8.5" font-weight="700" text-anchor="middle">! TITEL OVER UI</text>') +
           (state.srtOn
-            ? '<rect x="490" y="142" width="98" height="18" rx="3" fill="#020617"/><text x="539" y="154" fill="#FDE047" font-size="8.5" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
-            : '<text x="539" y="154" fill="#FCA5A5" font-size="8.5" font-weight="700" text-anchor="middle">✕ Geen SRT</text>') +
+            ? '<rect x="492" y="158" width="96" height="19" rx="3" fill="#020617"/><text x="540" y="171" fill="#FDE047" font-size="8.2" font-weight="700" text-anchor="middle">✓ SRT ondertitel</text>'
+            : '<text x="540" y="171" fill="#FCA5A5" font-size="8.2" font-weight="700" text-anchor="middle">✕ Geen SRT</text>') +
         '</svg>'
       );
     }
 
-    /* Gerichte update bij slider-beweging zodat focus 100% behouden blijft! */
+    /* Gerichte update bij slider-beweging zodat toetsenbordfocus 100% behouden blijft! */
     function updateLiveMix() {
-      var chk = checks();
+      var m = calcMetrics();
       var svgBox = root.querySelector('[data-live="ex5-svg"]');
-      if (svgBox) svgBox.innerHTML = renderStudioSvg(chk);
+      if (svgBox) svgBox.innerHTML = renderMixerSvg(m);
       ['a1Gain', 'a2Gain', 'a3Gain'].forEach(function (k) {
         var el = root.querySelector('[data-live="val-' + k + '"]');
         if (el) el.textContent = state[k] + ' dB';
       });
       var pill = root.querySelector('[data-live="ex5-lufs-pill"]');
       if (pill) {
-        pill.className = 'pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn');
-        pill.textContent = chk.lufs.toFixed(1) + ' LUFS' + (chk.mixOk ? ' ✓' : '');
+        pill.className = 'pill ' + (m.mixOk ? 'pill-ok' : 'pill-warn');
+        pill.textContent = m.lufs.toFixed(1) + ' LUFS · ' + m.masterPeak.toFixed(1) + ' dBTP' + (m.mixOk ? ' ✓' : '');
       }
       var hint = root.querySelector('[data-live="ex5-mix-hint"]');
-      if (hint) hint.textContent = chk.speechClear ? '✓ Dialoog ruim boven muziek' : '! Muziek overstemt spraak nog';
+      if (hint) {
+        hint.textContent = m.clipping
+          ? '✕ CLIP op master! Verlaag piek of schakel limiter in.'
+          : (m.speechClear ? '✓ Spraak helder (+' + m.snr + ' dB)' : '! Achtergrond overstemt spraak (+' + m.snr + ' dB)');
+      }
       var prog = root.querySelector('[data-testid="progress-stat"]');
-      if (prog) prog.textContent = 'Voortgang: ' + chk.count + '/5';
+      if (prog) prog.textContent = 'Voortgang: ' + m.count + '/5';
       var fill = root.querySelector('[data-role="progress-fill"]');
-      if (fill) fill.style.width = Math.round((chk.count / 5) * 100) + '%';
+      if (fill) fill.style.width = Math.round((m.count / 5) * 100) + '%';
     }
 
     function render() {
-      var chk = checks();
+      var src = curSrc();
+      var m = calcMetrics();
       var html = C.renderChrome({
         code: 'B1-K1-W3 · B1-K1-W4',
         pdfPage: 'p. 10–11',
         title: 'Oefening 5 — Audiomix, rechten & multi-platform oplevering',
-        done: chk.count,
+        done: m.count,
         total: 5,
         errors: state.errors,
         onBack: opts.onBack
       });
 
+      /* Bron-schakelaar (Wissel de bron!) + optionele hint */
+      html +=
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Wissel audiobron">' +
+            '<button type="button" class="btn btn-sm ' + (state.srcId === 'festival' ? 'btn-tech' : 'btn-secondary') + '" data-switch-src="festival" data-testid="ex5-src-festival">' + C.esc(SOURCES.festival.tabLabel) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (state.srcId === 'reportage' ? 'btn-tech' : 'btn-secondary') + '" data-switch-src="reportage" data-testid="ex5-src-reportage">' + C.esc(SOURCES.reportage.tabLabel) + '</button>' +
+          '</div>' +
+          '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-hint" aria-expanded="' + (state.showHint ? 'true' : 'false') + '" data-testid="ex5-hint-btn">' +
+            (state.showHint ? '− Hint verbergen' : '+ Optionele hint') +
+          '</button>' +
+        '</div>';
+
+      if (state.showHint) {
+        html += '<div class="term-panel" style="margin:0 0 10px;" data-testid="ex5-hint-panel"><strong>Hint:</strong> Kies een A2-muziekbed met licentie voor openbaar gebruik, houd zowel A2 als A3 minimaal 12 dB onder A1, voorkom CLIP (> -1,0 dBTP) met faders/limiter en stuur Master Loudness op ' + src.targetLufs + ' LUFS (±1 LU).</div>';
+      }
+
       html += C.feedbackHtml(state.fb.type, state.fb.title, state.fb.text);
 
       var leftCol =
         '<div class="studio-sticky">' +
-          '<div class="svg-frame" data-live="ex5-svg">' + renderStudioSvg(chk) + '</div>' +
-          '<div class="client-spec" style="margin-top:10px;margin-bottom:0;"><strong>Fictieve klanteis Spoorpark Festival:</strong> Web-loudness <code>-14 LUFS (±1 LU)</code> (broadcast-tv gebruikt doorgaans <code>-23 LUFS</code> EBU R128), spraak ≥ 12 dB boven muziek, gelicentieerde audio, 9:16 safe zone + SRT, dubbele H.264 25fps-export en archief.</div>' +
+          '<div class="svg-frame" data-live="ex5-svg">' + renderMixerSvg(m) + '</div>' +
+          '<div class="client-spec" style="margin-top:10px;margin-bottom:0;"><strong>' + C.esc(src.shortName) + ':</strong> ' + C.esc(src.specText) + '</div>' +
           (!state.done
             ? '<div class="card" style="margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-                '<div><strong>Oplevering (rechtengate actief):</strong><br><small style="color:#5A6676">Blijft geblokkeerd zolang muziekrechten op A2 openstaan.</small></div>' +
+                '<div><strong>Oplevering (rechtengate &amp; piekcontrole):</strong><br><small style="color:#5A6676">Blijft geblokkeerd bij rechtenfout, CLIP-piek of onverstaanbare spraak.</small></div>' +
                 '<button type="button" class="btn btn-primary" data-action="deliver" data-testid="ex5-deliver">Opleveren &amp; archiveren ✓</button>' +
               '</div>'
             : '') +
@@ -1569,55 +1703,60 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       var rightCol;
       if (state.done) {
+        var otherSrc = state.srcId === 'festival' ? 'reportage' : 'festival';
         rightCol =
-          '<div class="card">' +
-            '<h3 class="card-title">✓ Multi-platform AV-productie foutloos opgeleverd!</h3>' +
-            '<p>Auteursrechten op spoor A2 zijn opgelost, de audiomix zit op ' + chk.lufs.toFixed(1) + ' LUFS met verstaanbare dialoog, 9:16 safe zone + SRT kloppen en beide exports + archiefmap staan klaar.</p>' +
+          '<div class="card" data-testid="ex5-complete">' +
+            '<h3 class="card-title">✓ ' + C.esc(src.shortName) + ' foutloos gemixt en opgeleverd!</h3>' +
+            '<p>Rechten &amp; gebruiksdoel op A2 zijn in orde, de master zit piekvrij op <strong>' + m.lufs.toFixed(1) + ' LUFS</strong> (' + m.masterPeak.toFixed(1) + ' dBTP) met heldere spraak (+' + m.snr + ' dB), 9:16 safe zone + SRT kloppen en exports + archief staan klaar.</p>' +
             '<p><strong>Resultaat:</strong> 5/5 oplevereisen behaald · Fouten: ' + state.errors + '</p>' +
-            '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">' +
-              '<button type="button" class="btn btn-primary" data-action="reset-ex">Nogmaals oefenen</button>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">' +
+              '<button type="button" class="btn btn-primary" data-switch-src="' + otherSrc + '" data-testid="ex5-try-other">Wissel naar ' + C.esc(SOURCES[otherSrc].shortName) + ' →</button>' +
+              '<button type="button" class="btn btn-secondary" data-action="reset-ex">Opnieuw</button>' +
               (opts.onBack ? '<button type="button" class="btn btn-secondary" data-action="back-menu">Terug naar spelmenu</button>' : '') +
             '</div>' +
           '</div>';
       } else {
-        /* Compacte, gebalanceerde 3 kaarten rechts (geen lege witruimte!) */
         rightCol =
           '<div class="card">' +
-            '<h3 class="card-title">1. Rechten A2 &amp; 9:16-check <span class="pill ' + (state.musicLicensed && chk.safeOk ? 'pill-ok' : 'pill-err') + '">' + (state.musicLicensed ? (chk.safeOk ? '✓ OK' : '! Check 9:16') : '✕ Rechtenblokkade') + '</span></h3>' +
-            '<p class="card-sub">Spoor A2: <strong>' + (state.musicLicensed ? 'Spoorpark Groove (Rechtenvrij · Licentie #SM-2026)' : 'Hit-track "Summer Pulse" (GEEN GEBRUIKSRECHT)') + '</strong></p>' +
+            '<h3 class="card-title">1. Rechten &amp; gebruiksdoel op A2 (gesimuleerd) <span class="pill ' + (m.rightsOk ? 'pill-ok' : 'pill-err') + '">' + (m.rightsOk ? '✓ Licentie OK' : '✕ Geblokkeerd') + '</span></h3>' +
+            '<p class="card-sub">Kies het muziekbed waarvan rechten én gebruiksdoel passen bij openbare publicatie (geen bestaande muziek):</p>' +
+            '<div class="choice-list" style="margin-bottom:10px;">' +
+              MUSIC_TRACKS.map(function (tr, idx) {
+                var sel = state.track === tr.id;
+                return '<button type="button" class="choice-btn' + (sel ? ' selected' : '') + '" data-pick-track="' + tr.id + '" data-testid="ex5-track-' + tr.id + '" aria-pressed="' + (sel ? 'true' : 'false') + '"><span class="choice-marker">' + ['A', 'B', 'C'][idx] + '</span><span><strong>' + C.esc(tr.name) + '</strong> — ' + C.esc(tr.rights) + ' (' + C.esc(tr.usage) + ')</span></button>';
+              }).join('') +
+            '</div>' +
             '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-              '<button type="button" class="btn btn-sm ' + (state.musicLicensed ? 'btn-ok' : 'btn-warn') + '" data-action="swap-music" data-testid="ex5-swap-music">' +
-                (state.musicLicensed ? '✓ Rechtenvrije track actief' : 'Vervang A2 door rechtenvrije track') +
-              '</button>' +
               '<button type="button" class="btn btn-sm ' + (state.titlePos === 'safe' ? 'btn-ok' : 'btn-secondary') + '" data-action="fix-safe" data-testid="ex5-safe">' + (state.titlePos === 'safe' ? '✓ Titel in safe zone' : '↑ Titel naar safe zone') + '</button>' +
               '<button type="button" class="btn btn-sm ' + (state.srtOn ? 'btn-ok' : 'btn-secondary') + '" data-action="toggle-srt" data-testid="ex5-srt">' + (state.srtOn ? '✓ SRT aan' : 'SRT (NL) aanzetten') + '</button>' +
             '</div>' +
           '</div>' +
 
           '<div class="card">' +
-            '<h3 class="card-title">2. Gesimuleerde audiomix &amp; ducking <span class="pill ' + (chk.mixOk ? 'pill-ok' : 'pill-warn') + '" data-live="ex5-lufs-pill">' + chk.lufs.toFixed(1) + ' LUFS</span></h3>' +
+            '<h3 class="card-title">2. Mixer, pieken &amp; spraakverstaanbaarheid <span class="pill ' + (m.mixOk ? 'pill-ok' : 'pill-warn') + '" data-live="ex5-lufs-pill">' + m.lufs.toFixed(1) + ' LUFS · ' + m.masterPeak.toFixed(1) + ' dBTP</span></h3>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-a1">A1 Dialoog <span data-live="val-a1Gain">' + state.a1Gain + ' dB</span></label>' +
-              '<input id="ex5-a1" type="range" min="-8" max="4" step="1" value="' + state.a1Gain + '" data-slider="a1Gain" data-testid="ex5-a1"/>' +
+              '<label class="control-header" for="ex5-a1">A1 Spraak / VO <span data-live="val-a1Gain">' + state.a1Gain + ' dB</span></label>' +
+              '<input id="ex5-a1" type="range" min="-10" max="4" step="1" value="' + state.a1Gain + '" data-slider="a1Gain" data-testid="ex5-a1"/>' +
             '</div>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-a2">A2 Muziek (ducking) <span data-live="val-a2Gain">' + state.a2Gain + ' dB</span></label>' +
-              '<input id="ex5-a2" type="range" min="-24" max="-2" step="1" value="' + state.a2Gain + '" data-slider="a2Gain" data-testid="ex5-a2"/>' +
+              '<label class="control-header" for="ex5-a2">A2 Muziekbed (ducking) <span data-live="val-a2Gain">' + state.a2Gain + ' dB</span></label>' +
+              '<input id="ex5-a2" type="range" min="-28" max="-4" step="1" value="' + state.a2Gain + '" data-slider="a2Gain" data-testid="ex5-a2"/>' +
             '</div>' +
             '<div class="control-group" style="margin-bottom:10px;">' +
-              '<label class="control-header" for="ex5-a3">A3 SFX (publiekssfeer) <span data-live="val-a3Gain">' + state.a3Gain + ' dB</span></label>' +
-              '<input id="ex5-a3" type="range" min="-20" max="-4" step="1" value="' + state.a3Gain + '" data-slider="a3Gain" data-testid="ex5-a3"/>' +
+              '<label class="control-header" for="ex5-a3">' + C.esc(src.a3Label) + ' <span data-live="val-a3Gain">' + state.a3Gain + ' dB</span></label>' +
+              '<input id="ex5-a3" type="range" min="-28" max="-2" step="1" value="' + state.a3Gain + '" data-slider="a3Gain" data-testid="ex5-a3"/>' +
             '</div>' +
             '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">' +
-              '<button type="button" class="btn btn-sm btn-tech" data-action="test-mix" data-testid="ex5-test-mix">▶ Testmix beluisteren (gesimuleerd)</button>' +
-              '<small data-live="ex5-mix-hint" style="color:#5A6676;">' + (chk.speechClear ? '✓ Dialoog ruim boven muziek' : '! Muziek overstemt spraak nog') + '</small>' +
+              '<button type="button" class="btn btn-sm ' + (state.limiterOn ? 'btn-ok' : 'btn-secondary') + '" data-action="toggle-limiter" data-testid="ex5-limiter" aria-pressed="' + (state.limiterOn ? 'true' : 'false') + '">' + (state.limiterOn ? '✓ Limiter (-1,2 dBTP) AAN' : 'Limiter (-1,2 dBTP) aanzetten') + '</button>' +
+              '<button type="button" class="btn btn-sm btn-tech" data-action="test-mix" data-testid="ex5-test-mix">▶ Testmix (gesimuleerd)</button>' +
             '</div>' +
+            '<div style="margin-top:6px;"><small data-live="ex5-mix-hint" style="color:#5A6676;">' + (m.clipping ? '✕ CLIP op master! Verlaag piek of schakel limiter in.' : (m.speechClear ? '✓ Spraak helder (+' + m.snr + ' dB)' : '! Achtergrond overstemt spraak (+' + m.snr + ' dB)')) + '</small></div>' +
           '</div>' +
 
           '<div class="card">' +
             '<h3 class="card-title">3. Exportdoelen &amp; archief (fictieve klanteis)</h3>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-p169">YouTube-export (16:9)</label>' +
+              '<label class="control-header" for="ex5-p169">Breedbeeld-export (16:9)</label>' +
               '<select id="ex5-p169" class="input-text" data-select="preset169" data-testid="ex5-p169">' +
                 '<option value="">— Kies preset —</option>' +
                 '<option value="avi-sd"' + (state.preset169 === 'avi-sd' ? ' selected' : '') + '>720×576 · Ongecomprimeerd AVI · 4:3</option>' +
@@ -1625,7 +1764,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
               '</select>' +
             '</div>' +
             '<div class="control-group">' +
-              '<label class="control-header" for="ex5-p916">Instagram Reels / TikTok-export (9:16)</label>' +
+              '<label class="control-header" for="ex5-p916">Social-export (9:16)</label>' +
               '<select id="ex5-p916" class="input-text" data-select="preset916" data-testid="ex5-p916">' +
                 '<option value="">— Kies preset —</option>' +
                 '<option value="letterbox"' + (state.preset916 === 'letterbox' ? ' selected' : '') + '>1920×1080 horizontaal met zwarte balken</option>' +
@@ -1645,7 +1784,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
 
       C.bindChrome(root, {
         rerender: render,
-        onReset: function () { resetState(); render(); },
+        onReset: function () { resetState(state.srcId); render(); },
         onBack: opts.onBack
       });
 
@@ -1658,15 +1797,31 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
-      var swapBtn = root.querySelector('[data-action="swap-music"]');
-      if (swapBtn) {
-        swapBtn.addEventListener('click', function () {
-          state.musicLicensed = true;
-          C.playTone('ok');
-          state.fb = { type: 'ok', title: 'Rechtenfout op spoor A2 hersteld!', text: 'De rechtenvrije licentietrack (#SM-2026) staat nu op A2.' };
+      var hintBtn = root.querySelector('[data-action="toggle-hint"]');
+      if (hintBtn) {
+        hintBtn.addEventListener('click', function () {
+          state.showHint = !state.showHint;
+          C.playTone('click');
           render();
         });
       }
+
+      root.querySelectorAll('[data-switch-src]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          C.playTone('click');
+          resetState(btn.getAttribute('data-switch-src'));
+          render();
+        });
+      });
+
+      root.querySelectorAll('[data-pick-track]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.track = btn.getAttribute('data-pick-track');
+          var t = curTrack();
+          C.playTone(t.okOnline ? 'ok' : 'click');
+          render();
+        });
+      });
 
       /* Gerichte update zodat slider-focus 100% behouden blijft! */
       root.querySelectorAll('[data-slider]').forEach(function (el) {
@@ -1676,14 +1831,30 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
         });
       });
 
+      var limBtn = root.querySelector('[data-action="toggle-limiter"]');
+      if (limBtn) {
+        limBtn.addEventListener('click', function () {
+          state.limiterOn = !state.limiterOn;
+          C.playTone('click');
+          render();
+        });
+      }
+
       var testMixBtn = root.querySelector('[data-action="test-mix"]');
       if (testMixBtn) {
         testMixBtn.addEventListener('click', function () {
-          C.playTestMix(state.a1Gain, state.a2Gain);
-          var c = checks();
-          state.fb = c.speechClear && c.lufsOk
-            ? { type: 'ok', title: 'Testmix klinkt in balans (' + c.lufs.toFixed(1) + ' LUFS)', text: 'De gesimuleerde spraakpuls komt duidelijk boven het muziekritme uit.' }
-            : { type: 'warn', title: 'Testmix nog uit balans (' + c.lufs.toFixed(1) + ' LUFS)', text: !c.speechClear ? 'De muziek overstemt de spraak nog; pas ducking toe op A2 (rond -15 dB).' : 'Stel de faders bij naar -14 LUFS (±1 LU).' };
+          C.playTestMix(state.a1Gain, Math.max(state.a2Gain, state.a3Gain));
+          var met = calcMetrics();
+          var s = curSrc();
+          if (met.clipping) {
+            state.fb = { type: 'err', title: 'Testmix clipt (' + met.masterPeak.toFixed(1) + ' dBTP)!', text: 'De master-piek gaat over -1,0 dBTP. Trim A1 of zet de limiter aan.' };
+          } else if (!met.speechClear) {
+            state.fb = { type: 'warn', title: 'Spraak gemaskeerd (+' + met.snr + ' dB)', text: 'Zowel muziek (A2) als sfeer (A3) moeten minimaal 12 dB onder spraak (A1) liggen.' };
+          } else if (!met.lufsOk) {
+            state.fb = { type: 'warn', title: 'Loudness nog buiten norm (' + met.lufs.toFixed(1) + ' LUFS)', text: 'Stel de mix bij richting ' + s.targetLufs + ' LUFS (±1 LU).' };
+          } else {
+            state.fb = { type: 'ok', title: 'Testmix in balans (' + met.lufs.toFixed(1) + ' LUFS · ' + met.masterPeak.toFixed(1) + ' dBTP)', text: 'Spraak komt helder door (+' + met.snr + ' dB) zonder piekvervorming.' };
+          }
           render();
         });
       }
@@ -1724,14 +1895,16 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
       var delBtn = root.querySelector('[data-action="deliver"]');
       if (delBtn) {
         delBtn.addEventListener('click', function () {
-          var c = checks();
+          var met = calcMetrics();
+          var s = curSrc();
           var blocks = [];
-          if (!c.rightsOk) blocks.push('RECHTENBLOKKADE: vervang eerst de niet-gelicentieerde muziek op spoor A2.');
-          if (!c.speechClear) blocks.push('Dialoog moet ≥ 12 dB boven muziek uitkomen (ducking A2 naar ca. -15 dB en A1 rond 0 dB).');
-          if (!c.lufsOk) blocks.push('Master-loudness is ' + c.lufs.toFixed(1) + ' LUFS; fictieve online klanteis is -14 LUFS (±1 LU).');
-          if (!c.safeOk) blocks.push('Zet de 9:16-titel in de safe zone én schakel SRT-ondertiteling in.');
-          if (!c.exportOk) blocks.push('Selecteer de juiste 16:9 (1920×1080) en 9:16 (1080×1920) H.264 25fps exportpresets.');
-          if (!c.archiveOk) blocks.push('Archiveer alle 3 onderdelen: bronmedia, montageproject én licentie/quitclaims.');
+          if (!met.rightsOk) blocks.push('RECHTENBLOKKADE: het gekozen muziekbed op A2 mag niet openbaar worden gepubliceerd (' + curTrack().usage + ').');
+          if (met.clipping) blocks.push('PIEKBLOKKADE: master piekt op ' + met.masterPeak.toFixed(1) + ' dBTP (CLIP > -1,0 dBTP). Trim de bron of schakel de limiter in.');
+          if (!met.speechClear) blocks.push('Spraakverstaanbaarheid is +' + met.snr + ' dB; spraak moet ≥ 12 dB boven muziek (A2) én sfeer (A3) liggen.');
+          if (!met.lufsOk) blocks.push('Master-loudness is ' + met.lufs.toFixed(1) + ' LUFS; doel voor deze bron is ' + s.targetLufs + ' LUFS (±1 LU).');
+          if (!met.safeOk) blocks.push('Zet de 9:16-titel in de safe zone én schakel SRT-ondertiteling in.');
+          if (!met.exportOk) blocks.push('Selecteer de juiste 16:9 (1920×1080) en 9:16 (1080×1920) H.264 25fps exportpresets.');
+          if (!met.archiveOk) blocks.push('Archiveer alle 3 onderdelen: bronmedia, montageproject én licentie/quitclaims.');
           if (blocks.length) {
             state.errors++;
             C.playTone('err');
@@ -1740,7 +1913,7 @@ window.MBO_HILVERSUM_LOGO_DATA_URL = (document.querySelector('.college-logo') ||
             state.done = true;
             C.playTone('win');
             C.markCompleted('ex5', { passed: true, errors: state.errors });
-            state.fb = { type: 'ok', title: 'Oefening 5 voltooid!', text: 'Multi-platform exports, rechten, audiomix (-14 LUFS) en archief voldoen volledig aan de klanteisen.' };
+            state.fb = { type: 'ok', title: 'Oefening 5 voltooid!', text: 'Mixer, rechten, piekgrens, spraakverstaanbaarheid, exports en archief zijn volledig op norm.' };
           }
           render();
         });
